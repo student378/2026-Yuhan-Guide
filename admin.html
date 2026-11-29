@@ -94,6 +94,36 @@ table.grid input[type=text]{width:100%}
 .ok{background:#ecfdf3;border:1px solid #abefc6;color:#067647;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6}
 .loading{position:fixed;inset:0;background:rgba(244,246,251,.92);display:flex;align-items:center;justify-content:center;z-index:200;flex-direction:column;gap:14px;text-align:center;padding:20px}
 .loading .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;max-width:460px}
+/* 로그인 */
+.auth{position:fixed;inset:0;background:linear-gradient(135deg,#1a3fa8,#2a56c6);display:flex;align-items:center;justify-content:center;z-index:300;padding:16px}
+.auth .box{background:#fff;border-radius:18px;padding:26px 24px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.auth h2{margin:0 0 4px;font-size:19px}
+.auth label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;color:#344054}
+.auth input{width:100%;padding:10px 12px;font-size:15px}
+.auth .btn{width:100%;margin-top:16px;padding:11px;font-size:15px}
+.auth .msg{margin-top:12px;font-size:13px;color:var(--red);min-height:18px;line-height:1.5}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:250;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:400px}
+.modal label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+.modal input{width:100%}
+/* 규정 */
+.drop{border:2px dashed #b6c3e8;border-radius:14px;padding:22px;text-align:center;background:#f8faff;cursor:pointer}
+.drop.over{background:#eef2ff;border-color:var(--blue)}
+.up-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.up-item.err{border-color:#fecdca;background:#fef3f2}
+.up-item .row input[type=text]{flex:1;min-width:160px}
+.art-list{font-size:12.5px;color:#475467;line-height:1.7;max-height:160px;overflow:auto;background:#f8faff;border-radius:8px;padding:8px 10px;margin-top:8px}
+.sc-item{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#fff}
+.sc-item.past{background:#f8f9fb;opacity:.75}
+.sc-item .row{margin-bottom:6px;gap:6px}
+.sc-item input[type=text]{flex:1;min-width:120px}
+.sc-item input[type=date]{width:140px}
+.sc-item input[type=time]{width:100px}
+.sc-pv{color:#475467}
+.rule-view{font-size:13px;line-height:1.75;max-height:60vh;overflow:auto}
+.rule-view table{border-collapse:collapse;font-size:11.5px;margin:6px 0}
+.rule-view td{border:1px solid #cfd8f0;padding:3px 5px}
 @media (max-width:900px){
   .layout{flex-direction:column}
   .nav{width:auto;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}
@@ -117,6 +147,8 @@ table.grid input[type=text]{width:100%}
   <span id="chg-count-wrap" style="display:none">변경 <span class="badge" id="chg-count">0</span></span>
   <button class="tb-btn" onclick="openPreview()">📱 학생 화면 미리보기</button>
   <button class="tb-btn primary" onclick="go('save')">💾 저장하기</button>
+  <button class="tb-btn" onclick="openPwModal()" title="관리자 비밀번호 바꾸기">🔒 비밀번호</button>
+  <button class="tb-btn" onclick="logout()">로그아웃</button>
 </div>
 
 <div class="layout">
@@ -126,6 +158,8 @@ table.grid input[type=text]{width:100%}
     <button data-p="tuition">💰 등록금</button>
     <button data-p="kb">🤖 챗봇 답변</button>
     <button data-p="dept">🎓 학과 연락처</button>
+    <button data-p="rules">📖 규정</button>
+    <button data-p="sched">📅 학사일정</button>
     <button data-p="replace">🔍 찾아 바꾸기</button>
     <button data-p="info">🏷 앱 제목</button>
     <button data-p="save">💾 저장·올리기</button>
@@ -272,12 +306,81 @@ table.grid input[type=text]{width:100%}
       <div class="card" id="rp-res" style="display:none"><div id="rp-list"></div></div>
     </section>
 
+    <!-- 학사일정 -->
+    <section class="panel" id="p-sched">
+      <div class="card">
+        <h2>📅 학사일정 (학사안내 탭 · 챗봇)</h2>
+        <p class="desc">학교에서 받은 학기별 <b>학사일정 파일(HWPX 또는 PDF)</b>을 올리면 날짜를 읽어 <b>학사안내 탭 맨 위 '학사일정' 카드</b>와 <b>챗봇 답변</b>(예: "기말고사 언제야?")에 씁니다.<br>
+        한국어 앱과 영어 앱이 같은 파일 <b>schedule.json</b>을 함께 씁니다. 영어 앱에는 아래 <b>영어 이름</b>과 영어 날짜(예: Mon, Dec 7, 2026)로 나옵니다.</p>
+        <div id="sched-sum" class="small"></div>
+      </div>
+      <div class="card">
+        <h2>학사일정 파일 올리기</h2>
+        <div class="drop" id="sched-drop" onclick="$('sched-file').click()">
+          <div style="font-size:30px">📅</div>
+          <b>여기를 눌러 파일 선택</b> 또는 파일을 끌어다 놓기<br>
+          <span class="small">HWPX 또는 PDF · 예: 2026학년도 2학기 학기말 학사일정(학생용).hwpx</span>
+        </div>
+        <input type="file" id="sched-file" accept=".hwpx,.pdf,.hwp" multiple style="display:none" onchange="schedFiles(this.files); this.value=''">
+        <p class="small" style="margin-top:10px">• 날짜는 <b>2026. 12. 7.(월)</b>처럼 <b>요일이 함께 적힌 날짜</b>를 읽습니다. (연도가 빠진 날짜는 요일로 연도를 맞춥니다)<br>
+        • 읽은 결과를 <b>원본과 꼭 비교</b>해 주세요. 표의 합쳐진 칸, 여러 줄로 나뉜 칸은 이름·설명이 조금 다르게 들어갈 수 있습니다. 반영한 뒤 아래 목록에서 고칠 수 있습니다.<br>
+        • HWP 파일은 읽을 수 없습니다. 한글에서 <b>파일 → 다른 이름으로 저장 → HWPX(또는 PDF)</b>로 저장해 올려 주세요. 스캔(사진) PDF도 읽을 수 없습니다.</p>
+        <div id="sched-up"></div>
+      </div>
+      <div class="card">
+        <h2>일정표</h2>
+        <p class="desc">일정 카드 위에 나오는 일정표 이름과, 카드·챗봇 답변 아래에 나오는 <b>※ 안내 문구</b>입니다.</p>
+        <div id="sched-src"></div>
+      </div>
+      <div class="card">
+        <h2>일정 목록</h2>
+        <div class="row" style="margin-bottom:10px">
+          <button class="btn blue sm" onclick="schedAdd()">＋ 일정 직접 추가</button>
+          <button class="btn sm" onclick="schedClearPast()">지난 일정 지우기</button>
+          <label class="small"><input type="checkbox" id="sched-past" checked onchange="renderSchedAdmin()"> 지난 일정도 보기</label>
+          <span style="flex:1"></span>
+          <button class="btn red sm" onclick="schedDiscard()">학사일정 변경 취소</button>
+        </div>
+        <div id="sched-body"></div>
+      </div>
+    </section>
+
     <!-- 7. 앱 제목 -->
     <section class="panel" id="p-info">
       <div class="card">
         <h2>🏷 앱 제목·소개 문구</h2>
         <p class="desc">브라우저 탭 제목, 카카오톡 등에 링크를 보냈을 때 미리보기, 홈 화면 아이콘 이름에 쓰입니다. (화면 맨 위 큰 제목은 <b>화면 내용 → 머리글</b>에서 고칩니다.)</p>
         <table class="grid"><tbody id="info-body"></tbody></table>
+      </div>
+    </section>
+
+    <!-- 규정 -->
+    <section class="panel" id="p-rules">
+      <div class="card">
+        <h2>📖 규정 원문 (챗봇)</h2>
+        <p class="desc">학생이 챗봇에 물으면 <b>앱 안내를 먼저</b> 보여 주고, 관련 규정 원문을 아래에 접어서 붙입니다. 앱에서 답을 못 찾은 질문은 규정 원문으로 대신 답합니다. <b>영어 앱에는 나오지 않습니다.</b><br>
+        규정이 개정되면 새 파일을 아래에 올려 주세요. 같은 이름의 규정은 새 내용으로 바뀝니다.</p>
+        <div id="rules-sum" class="small"></div>
+      </div>
+      <div class="card">
+        <h2>개정된 규정 파일 올리기</h2>
+        <div class="drop" id="rule-drop" onclick="$('rule-file').click()">
+          <div style="font-size:30px">📄</div>
+          <b>여기를 눌러 파일 선택</b> 또는 파일을 끌어다 놓기 (여러 개 가능)<br>
+          <span class="small">HWPX 또는 PDF · 파일 이름은 규정집에서 받은 그대로 두세요 (예: 3-5-1. 장학 규정(20260622)_일부개정.hwpx)</span>
+        </div>
+        <input type="file" id="rule-file" accept=".hwpx,.pdf,.hwp" multiple style="display:none" onchange="ruleFiles(this.files); this.value=''">
+        <p class="small" style="margin-top:10px">• <b>HWPX를 권장합니다.</b> PDF는 표가 칸 없이 글자로 들어가고, 줄이 바뀐 곳의 띄어쓰기가 어긋날 수 있습니다.<br>
+        • HWP 파일은 읽을 수 없습니다. 한글에서 <b>파일 → 다른 이름으로 저장 → 파일 형식 HWPX(또는 PDF)</b>로 저장해 올려 주세요.<br>
+        • 글자를 복사할 수 없는 스캔 PDF(사진)는 읽을 수 없습니다.</p>
+        <div id="rule-up"></div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2 style="margin:0">규정 목록</h2>
+          <div class="row"><input type="search" id="rule-q" placeholder="규정 이름 검색" oninput="renderRules()"><button class="btn red" onclick="rulesDiscard()">규정 변경 취소</button></div>
+        </div>
+        <table class="grid" style="margin-top:10px"><thead><tr><th>규정 이름</th><th style="width:110px">개정일</th><th style="width:70px">조문</th><th style="width:130px"></th></tr></thead><tbody id="rule-body"></tbody></table>
       </div>
     </section>
 
@@ -291,6 +394,8 @@ table.grid input[type=text]{width:100%}
         <div class="row" style="margin-top:12px">
           <button class="btn blue" onclick="downloadMain()" id="dl-main">⬇ 파일 내려받기</button>
           <button class="btn" onclick="downloadManifest()" id="dl-mani" style="display:none">⬇ manifest.json 내려받기</button>
+          <button class="btn blue" onclick="downloadRules()" id="dl-rules" style="display:none">⬇ rules.json 내려받기 (규정)</button>
+          <button class="btn blue" onclick="downloadSched()" id="dl-sched" style="display:none">⬇ schedule.json 내려받기 (학사일정)</button>
           <button class="btn" onclick="openPreview()">📱 학생 화면 미리보기</button>
           <button class="btn red" onclick="discardAll()">처음 상태로 되돌리기</button>
         </div>
@@ -300,7 +405,7 @@ table.grid input[type=text]{width:100%}
         <ol class="steps-list">
           <li><a href="https://github.com/student378/2026-Yuhan-Guide" target="_blank" rel="noopener">GitHub 저장소</a>에 로그인한 상태로 들어갑니다.</li>
           <li>오른쪽 위 <b>Add file → Upload files</b>를 누릅니다.</li>
-          <li>방금 내려받은 파일(<b id="fname1">index.html</b>)을 끌어다 놓습니다. 같은 이름의 파일이 새 것으로 바뀝니다.</li>
+          <li>방금 내려받은 파일(<b id="fname1">index.html</b>, 규정을 바꿨다면 <b>rules.json</b>도, 학사일정을 바꿨다면 <b>schedule.json</b>도)을 끌어다 놓습니다. 같은 이름의 파일이 새 것으로 바뀝니다.</li>
           <li>아래 <b>Commit changes</b> 버튼을 누릅니다.</li>
           <li>1~5분 뒤 학생 앱 주소에서 바뀐 내용이 보입니다. 홈 화면에 설치한 앱은 한 번 껐다 켜면 새 내용이 나옵니다.</li>
         </ol>
@@ -327,6 +432,43 @@ table.grid input[type=text]{width:100%}
 </div>
 <div class="toast" id="toast"></div>
 
+<div class="auth" id="auth">
+  <div class="box">
+    <div style="font-size:32px">🔒</div>
+    <h2 id="auth-title">관리자 로그인</h2>
+    <p class="desc" id="auth-desc">대학생활 안내 관리자 비밀번호를 입력해 주세요.</p>
+    <form id="auth-login" onsubmit="doLogin(event)" style="display:none">
+      <label for="pw-login">비밀번호</label><input type="password" id="pw-login" autocomplete="current-password">
+      <button class="btn blue" type="submit">로그인</button>
+    </form>
+    <form id="auth-setup" onsubmit="doSetup(event)" style="display:none">
+      <label for="pw-admin">로그 대시보드 비밀번호 <span class="small">(본인 확인용, 처음 한 번만)</span></label><input type="password" id="pw-admin" autocomplete="off">
+      <label for="pw-new1">새 관리자 비밀번호 <span class="small">(8자 이상)</span></label><input type="password" id="pw-new1" autocomplete="new-password">
+      <label for="pw-new2">새 비밀번호 확인</label><input type="password" id="pw-new2" autocomplete="new-password">
+      <button class="btn blue" type="submit">비밀번호 만들고 시작하기</button>
+    </form>
+    <div class="msg" id="auth-msg"></div>
+  </div>
+</div>
+
+<div class="modal" id="pw-modal">
+  <form class="box" onsubmit="doChangePw(event)">
+    <h2 style="margin:0 0 6px">🔒 비밀번호 바꾸기</h2>
+    <label for="pw-cur">현재 비밀번호</label><input type="password" id="pw-cur" autocomplete="current-password">
+    <label for="pw-c1">새 비밀번호 <span class="small">(8자 이상)</span></label><input type="password" id="pw-c1" autocomplete="new-password">
+    <label for="pw-c2">새 비밀번호 확인</label><input type="password" id="pw-c2" autocomplete="new-password">
+    <div class="msg" id="pw-msg" style="color:var(--red);font-size:13px;margin-top:8px;min-height:18px"></div>
+    <div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="btn" onclick="$('pw-modal').classList.remove('on')">취소</button><button class="btn blue" type="submit">바꾸기</button></div>
+  </form>
+</div>
+
+<div class="modal" id="rule-modal">
+  <div class="box" style="max-width:760px">
+    <div class="row" style="justify-content:space-between"><h2 id="rv-title" style="margin:0;font-size:16px"></h2><button class="btn" onclick="$('rule-modal').classList.remove('on')">닫기</button></div>
+    <div class="rule-view" id="rv-body" style="margin-top:10px"></div>
+  </div>
+</div>
+
 <script>
 'use strict';
 // ════════════════════════════════════════════════════════════
@@ -338,7 +480,7 @@ const FILES = { ko: 'index.html', en: 'en.html' };
 const DRAFT_KEY = l => 'yg_admin_draft_' + l;
 // 앱 실행 중에 자동으로 채워지는 칸 (여기서 고쳐도 덮어써짐)
 const LOCK_IDS = ['store-modal-icon','store-modal-title','store-modal-body','founder-quiz-box','mbti-content',
-  'w-last','w-kpi','w-fac','w-karaoke','w-ch','w-leg','noticeList','liveChips'];
+  'w-last','w-kpi','w-fac','w-karaoke','w-ch','w-leg','noticeList','liveChips','schedBox'];
 const DAY_KO = ['일','월','화','수','목','금','토'];
 
 let S = null;               // 현재 편집 상태
@@ -359,6 +501,8 @@ function go(p){
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
   document.querySelectorAll('.panel').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
   if (p === 'save') renderSave();
+  if (p === 'rules') openRules();
+  if (p === 'sched') openSched();
   window.scrollTo(0, 0);
 }
 
@@ -1051,7 +1195,7 @@ function summary(){
 }
 function manifestChanged(){ if (!S.manifest || !S.manifestBase) return false; try { return JSON.stringify(S.manifest) !== JSON.stringify(JSON.parse(S.manifestBase)); } catch (e) { return false; } }
 function updateCount(){
-  const n = S ? summary().length : 0;
+  const n = (S ? summary().length : 0) + rulesSummary().length + schedSummary().length;
   $('chg-count').textContent = n; $('chg-count-wrap').style.display = n ? 'inline' : 'none';
 }
 function jsonForScript(o){ return '\n' + JSON.stringify(o, null, 1).replace(/<\//g, '<\\/') + '\n'; }
@@ -1088,6 +1232,14 @@ function renderSave(){
   $('save-state').innerHTML = (p.length ? '<div class="warn">⚠ 저장 전에 확인해 주세요<br>' + p.map(esc).join('<br>') + '</div>' : '<div class="ok">✔ 점검 결과 문제가 없습니다.</div>') +
     '<p class="desc" style="margin-top:10px">편집 중인 파일: <b>' + FILES[lang] + '</b> (' + (lang === 'ko' ? '한국어' : '영어') + ' 앱)</p>';
   $('dl-mani').style.display = manifestChanged() ? 'inline-block' : 'none';
+  const rs = rulesSummary();
+  if (rs.length) $('chg-list').innerHTML += rs.map(x => '<li>' + esc(x) + ' <span class="small">→ rules.json</span></li>').join('');
+  $('dl-rules').style.display = rs.length ? 'inline-block' : 'none';
+  const ss = schedSummary();
+  if (ss.length) $('chg-list').innerHTML += ss.map(x => '<li>' + esc(x) + ' <span class="small">→ schedule.json</span></li>').join('');
+  $('dl-sched').style.display = ss.length ? 'inline-block' : 'none';
+  const sp = ss.length ? schedProblems() : [];
+  if (sp.length) $('save-state').innerHTML += '<div class="warn" style="margin-top:8px">⚠ 학사일정 확인<br>' + sp.map(esc).join('<br>') + '</div>';
 }
 function download(name, text, type){
   const b = new Blob([text], { type: type || 'text/html;charset=utf-8' });
@@ -1114,9 +1266,1048 @@ function discardAll(){
   try { localStorage.removeItem(DRAFT_KEY(lang)); } catch (e) {}
   S = null; boot(lang);
 }
-window.addEventListener('beforeunload', e => { if (S && summary().length) { saveDraft(true); e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => {
+  const a = S && summary().length, b = rulesSummary().length, c = schedSummary().length;
+  if (a) saveDraft(true);
+  if (b) rulesSaveDraft();
+  if (c) schedSaveDraft();
+  if (a || b || c) { e.preventDefault(); e.returnValue = ''; }
+});
 
-boot('ko');
+// ════════════ 로그인 · 비밀번호 (서버: 유한봇 GAS의 guide* 기능) ════════════
+const TOKEN_KEY = 'yg_admin_token';
+let GAS_URL = '', TOKEN = '';
+async function findGasUrl(){
+  try {
+    const r = await fetch(FILES.ko + '?t=' + Date.now(), { cache: 'no-store' });
+    const t = await r.text();
+    const m = t.match(/const\s+GAS_LOG_URL\s*=\s*['"](https:\/\/script\.google\.com\/[^'"]+)['"]/);
+    return m ? m[1] : '';
+  } catch (e) { return ''; }
+}
+async function api(body){
+  const r = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(body) });   // text/plain (사전 확인 요청 없음)
+  return r.json();
+}
+function authMsg(m){ $('auth-msg').textContent = m || ''; }
+function showAuth(mode){
+  $('auth').style.display = 'flex';
+  $('auth-login').style.display = mode === 'login' ? 'block' : 'none';
+  $('auth-setup').style.display = mode === 'setup' ? 'block' : 'none';
+  $('auth-title').textContent = mode === 'setup' ? '관리자 비밀번호 만들기' : '관리자 로그인';
+  $('auth-desc').textContent = mode === 'setup' ? '처음 사용하시는군요. 관리자 비밀번호를 만들어 주세요. 본인 확인을 위해 유한봇 로그 대시보드 비밀번호가 한 번 필요합니다.' : '대학생활 안내 관리자 비밀번호를 입력해 주세요.';
+  setTimeout(() => { const f = mode === 'setup' ? $('pw-admin') : $('pw-login'); if (f) f.focus(); }, 50);
+}
+function startApp(token, hours){
+  TOKEN = token;
+  try { sessionStorage.setItem(TOKEN_KEY, JSON.stringify({ t: token, exp: Date.now() + (hours || 4) * 3600 * 1000 })); } catch (e) {}
+  $('auth').style.display = 'none';
+  ['pw-login', 'pw-admin', 'pw-new1', 'pw-new2'].forEach(id => { $(id).value = ''; });
+  if (!S) boot('ko');
+}
+async function authStart(){
+  $('loading').style.display = 'none';
+  $('auth').style.display = 'flex';
+  authMsg('서버에 연결하는 중입니다...');
+  GAS_URL = await findGasUrl();
+  if (!GAS_URL) { authMsg('학생 앱(index.html)에서 서버 주소를 찾지 못했습니다. 관리자 앱이 학생 앱과 같은 주소에 올라가 있는지 확인해 주세요.'); return; }
+  let saved = null; try { saved = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || 'null'); } catch (e) {}
+  try {
+    if (saved && saved.exp > Date.now()) {
+      const c = await api({ action: 'guideCheck', token: saved.t });
+      if (c.result === 'success') { authMsg(''); return startApp(saved.t, (saved.exp - Date.now()) / 3600000); }
+    }
+    const st = await api({ action: 'guideStatus' });
+    authMsg('');
+    if (st.result !== 'success') { authMsg('서버가 관리자 로그인을 지원하지 않습니다. 유한봇 GAS(Code.gs)를 최신 버전으로 바꿨는지 확인해 주세요.'); return; }
+    showAuth(st.hasPassword ? 'login' : 'setup');
+  } catch (e) { authMsg('서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.'); }
+}
+async function doLogin(e){
+  e.preventDefault();
+  const pw = $('pw-login').value; if (!pw) return authMsg('비밀번호를 입력해 주세요.');
+  authMsg('확인 중...');
+  try {
+    const r = await api({ action: 'guideLogin', password: pw });
+    if (r.result === 'success') { authMsg(''); return startApp(r.token, r.hours); }
+    if (r.code === 'NO_PASSWORD') { authMsg(''); return showAuth('setup'); }
+    authMsg(r.message || '로그인하지 못했습니다.'); $('pw-login').select();
+  } catch (err) { authMsg('서버에 연결하지 못했습니다.'); }
+}
+async function doSetup(e){
+  e.preventDefault();
+  const a = $('pw-admin').value, n1 = $('pw-new1').value, n2 = $('pw-new2').value;
+  if (!a) return authMsg('로그 대시보드 비밀번호를 입력해 주세요.');
+  if (n1.length < 8) return authMsg('새 비밀번호는 8자 이상으로 정해 주세요.');
+  if (n1 !== n2) return authMsg('새 비밀번호 두 칸이 서로 다릅니다.');
+  authMsg('만드는 중...');
+  try {
+    const r = await api({ action: 'guideSetup', adminPassword: a, newPassword: n1 });
+    if (r.result === 'success') { authMsg(''); toast('관리자 비밀번호를 만들었습니다'); return startApp(r.token, r.hours); }
+    authMsg(r.message || '만들지 못했습니다.');
+  } catch (err) { authMsg('서버에 연결하지 못했습니다.'); }
+}
+function openPwModal(){ ['pw-cur', 'pw-c1', 'pw-c2'].forEach(id => { $(id).value = ''; }); $('pw-msg').textContent = ''; $('pw-modal').classList.add('on'); setTimeout(() => $('pw-cur').focus(), 50); }
+async function doChangePw(e){
+  e.preventDefault();
+  const c = $('pw-cur').value, n1 = $('pw-c1').value, n2 = $('pw-c2').value, m = $('pw-msg');
+  if (!c) { m.textContent = '현재 비밀번호를 입력해 주세요.'; return; }
+  if (n1.length < 8) { m.textContent = '새 비밀번호는 8자 이상으로 정해 주세요.'; return; }
+  if (n1 !== n2) { m.textContent = '새 비밀번호 두 칸이 서로 다릅니다.'; return; }
+  m.textContent = '바꾸는 중...';
+  try {
+    const r = await api({ action: 'guideChangePw', token: TOKEN, currentPassword: c, newPassword: n1 });
+    if (r.result === 'success') { $('pw-modal').classList.remove('on'); toast('비밀번호를 바꿨습니다. 다음 로그인부터 새 비밀번호를 쓰세요'); return; }
+    if (r.code === 'AUTH') { m.textContent = '로그인 시간이 지났습니다. 저장한 뒤 다시 로그인해 주세요.'; return; }
+    m.textContent = r.message || '바꾸지 못했습니다.';
+  } catch (err) { m.textContent = '서버에 연결하지 못했습니다.'; }
+}
+async function logout(){
+  if ((S && summary().length) || rulesSummary().length || schedSummary().length) {
+    if (!confirm('저장하지 않은 내용은 이 컴퓨터에 임시 저장됩니다. 로그아웃할까요?')) return;
+    if (S && summary().length) saveDraft(true);
+    if (rulesSummary().length) rulesSaveDraft();
+    if (schedSummary().length) schedSaveDraft();
+  }
+  try { await api({ action: 'guideLogout', token: TOKEN }); } catch (e) {}
+  try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  location.reload();
+}
+
+// ════════════ 규정 (rules.json) ════════════
+/* ruleparse.js — 규정 파일(HWP 변환본·HWPX·PDF)을 조문 단위로 나누는 공통 코드
+ * 관리자 앱(admin.html)과 최초 일괄 정리(node)에서 똑같이 사용합니다.
+ *
+ * 블록 형식: { t:'p', s:'문단 글자' } | { t:'tbl', rows:[[{s, rs?, cs?}, ...], ...] }
+ * 결과 형식: { name, file, revised, articles:[{ no, title, chapter, body:[문자열 | {t:'tbl',rows}] }], warn:[] }
+ */
+(function (root) {
+  'use strict';
+
+  // ── 파일 이름에서 규정 이름·날짜·폐지 여부 ──
+  function metaFromFileName(fileName) {
+    let n = String(fileName || '').replace(/\.(hwpx?|pdf)$/i, '').trim();
+    const dates = (n.match(/\((\d{8})\)/g) || []).map(x => x.slice(1, 9));
+    const abolished = /_폐지/.test(n);
+    n = n.replace(/^[\d-]+\.\s*/, '')                  // 앞의 분류번호 (3-4-1.)
+         .replace(/\s*\(\d+\)\s*$/, '')                // 내려받기 중복 표시 (1)
+         .replace(/(\(\d{8}\)_[^()]*)+$/, '')          // (20260101)_일부개정
+         .replace(/_(신규제정|일부개정|전부개정|폐지)$/, '')
+         .replace(/\s*\(\d+\)\s*$/, '')
+         .trim();
+    return { name: n, fileDates: dates, abolished };
+  }
+  function ymdDots(y, m, d) { return y + '.' + Number(m) + '.' + Number(d) + '.'; }
+  function dateKey(s) { const m = String(s).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? m[1] + String(m[2]).padStart(2, '0') + String(m[3]).padStart(2, '0') : ''; }
+
+  const RE_ART = /^제\s*(\d+)\s*조(?:\s*의\s*(\d+))?\s*(?:\(((?:[^()]|\([^()]*\))*)\)|【([^】]*)】)?/;
+  const RE_CH = /^제\s*(\d+)\s*(장|절)\s*(.*)$/;
+  const RE_BUCHIK = /^부\s*칙(\s*\(.*\))?\s*$/;
+  const RE_BYEOLPYO = /^[\[<【]?\s*별\s*표\s*(\d*)\s*[\]>】]?\s*(.*)$/;
+  const RE_BYEOLJI = /^[\[<【]\s*별\s*지|^별지\s*제?\s*\d*\s*호/;
+
+  function parseRegulation(blocks, fileName) {
+    const meta = metaFromFileName(fileName);
+    const warn = [];
+    const arts = [];
+    let cur = null, chapter = '', mode = 'pre', lastNum = 0;
+    const docDates = [];
+
+    for (const b of blocks) {
+      if (b.t === 'tbl') {
+        if (cur && (mode === 'body' || mode === 'pyo')) cur.body.push({ t: 'tbl', rows: b.rows });
+        continue;
+      }
+      const s = String(b.s || '').replace(/\s+/g, ' ').trim();
+      if (!s) continue;
+      // 개정 연혁 / 부칙 시행일 → 개정일 후보
+      let m;
+      if (mode === 'pre' && (m = s.match(/^(제정|개정|전부개정|일부개정)\s*:?\s*(\d{4})\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})/))) { docDates.push(ymdDots(m[2], m[3], m[4])); continue; }
+      const sm = s.match(/(?:이\s*)?\S*(?:은|는)\s*(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*부터\s*시행/);
+      if (sm && mode === 'buchik') docDates.push(ymdDots(sm[1], sm[2], sm[3]));
+
+      if (RE_BUCHIK.test(s)) { mode = 'buchik'; cur = null; continue; }
+      if (RE_BYEOLJI.test(s)) { mode = 'skip'; cur = null; continue; }
+      const bp = s.match(RE_BYEOLPYO);
+      if (bp && /^[\[<【]?\s*별\s*표/.test(s) && (mode === 'buchik' || mode === 'pyo' || mode === 'skip' || /^[\[<【]/.test(s))) {
+        mode = 'pyo';
+        let title = (bp[2] || '').replace(/\(\s*(개정|신설)[^)]*\)?/g, '').replace(/^[\]>】]\s*/, '').trim();
+        if (title.length > 60) title = title.slice(0, 60);
+        cur = { no: '별표' + (bp[1] ? ' ' + bp[1] : ''), title: title, chapter: '별표', body: [] };
+        arts.push(cur);
+        continue;
+      }
+      if (mode === 'buchik' || mode === 'skip') continue;
+      if (mode === 'pyo') {
+        if (!cur.title) { cur.title = s.length > 60 ? s.slice(0, 60) : s; }
+        cur.body.push(s);
+        continue;
+      }
+      const ch = s.match(RE_CH);
+      if (ch && s.length < 60 && !/[.。]$/.test(s)) {
+        if (ch[2] === '장') chapter = '제' + ch[1] + '장 ' + ch[3].replace(/\s+/g, ' ').replace(/^(\S)\s(\S)(\s(\S))?(\s(\S))?$/, (x) => x.replace(/\s/g, ''));
+        mode = 'body'; cur = null; continue;
+      }
+      const a = s.match(RE_ART);
+      if (a) {
+        const num = Number(a[1]) + (a[2] ? Number(a[2]) / 1000 : 0);
+        const title = (a[3] || a[4] || '').trim();
+        // 문단 첫머리의 "제5조에 따라…" 같은 인용은 조문 시작이 아님: 제목 괄호가 있거나 번호가 이어질 때만
+        if (title || (num > lastNum && num <= lastNum + 1.5)) {
+          if (num < lastNum && title) warn.push('조 번호가 거꾸로 감: ' + s.slice(0, 30));
+          lastNum = Math.max(lastNum, num);
+          mode = 'body';
+          cur = { no: '제' + a[1] + '조' + (a[2] ? '의' + a[2] : ''), title: title, chapter: chapter, body: [s] };
+          arts.push(cur);
+          continue;
+        }
+      }
+      if (cur && mode === 'body') cur.body.push(s);
+    }
+
+    arts.forEach(x => {
+      const txt = x.body.filter(v => typeof v === 'string').join(' ');
+      // 삭제된 조: 제목이 '삭제'이거나, 머리 뒤 내용이 모두 '삭제(날짜)' 뿐인 경우
+      const rest = [txt.replace(RE_ART, '').trim()].concat([]).join(' ');
+      const items = [].concat(...x.body.map((v, i) => typeof v === 'string' ? (i === 0 ? v.replace(RE_ART, '').trim() : v.trim()).split(/(?=[①-⑳])/) : ['TABLE']))
+        .map(v => v.trim()).filter(v => v && !/^[\[(]\s*(본조신설|제목개정|개정|신설|종전)[^\])]*[\])]$/.test(v));   // [본조신설 …] 같은 표시는 내용이 아님
+      x.deleted = x.no.startsWith('제') && (/^삭제/.test(x.title) || !items.length ||
+        items.every(v => /^([①-⑳]|\d+\.)?\s*[\(<]?\s*삭제/.test(v) || /^\(\d{4}[.\d\s]*\)$/.test(v)));
+      void rest;
+      if (x.no.startsWith('별표') && !x.title) x.title = '별표';
+    });
+    const all = docDates.concat(meta.fileDates.map(d => ymdDots(d.slice(0, 4), d.slice(4, 6), d.slice(6, 8))));
+    const revised = all.sort((p, q) => dateKey(p) < dateKey(q) ? -1 : 1).pop() || '';
+    if (!arts.filter(x => x.no.startsWith('제')).length) warn.push('조문(제○조)을 하나도 찾지 못했습니다');
+    return { name: meta.name, file: String(fileName || ''), revised: revised, abolished: meta.abolished,
+             articles: arts.filter(x => !x.deleted).map(x => ({ no: x.no, title: x.title, chapter: x.chapter, body: x.body })), warn: warn };
+  }
+
+  // ── HWPX (한글 2014 이후 기본 저장 형식, zip 안의 XML) → 블록 ──
+  async function hwpxToBlocks(buf, JSZip, DOMParserImpl) {
+    const zip = await JSZip.loadAsync(buf);
+    const secs = Object.keys(zip.files).filter(n => /^Contents\/section\d+\.xml$/i.test(n))
+      .sort((a, b) => Number(a.match(/(\d+)\.xml/)[1]) - Number(b.match(/(\d+)\.xml/)[1]));
+    if (!secs.length) throw new Error('HWPX 본문(Contents/section*.xml)을 찾지 못했습니다');
+    const out = [];
+    const local = el => (el.localName || el.nodeName || '').replace(/^.*:/, '');
+    const kids = el => Array.from(el.childNodes || []).filter(n => n.nodeType === 1);
+    function textOf(el) {   // hp:t 글자만 (표 안 글자는 제외)
+      let s = '';
+      (function walk(n) {
+        for (const c of kids(n)) {
+          const ln = local(c);
+          if (ln === 'tbl') continue;
+          if (ln === 't') s += Array.from(c.childNodes).map(x => x.nodeType === 3 ? x.nodeValue : (local(x) === 'tab' ? ' ' : '')).join('');
+          else walk(c);
+        }
+      })(el);
+      return s;
+    }
+    function cellText(tc) { const ps = []; (function walk(n) { for (const c of kids(n)) { if (local(c) === 'p') ps.push(textOf(c)); else if (local(c) !== 'tbl') walk(c); } })(tc); return ps.join(' ').replace(/\s+/g, ' ').trim(); }
+    function tblOf(tbl) {
+      const rows = [];
+      for (const tr of kids(tbl).filter(n => local(n) === 'tr')) {
+        const r = [];
+        for (const tc of kids(tr).filter(n => local(n) === 'tc')) {
+          const span = kids(tc).find(n => local(n) === 'cellSpan');
+          const c = { s: cellText(tc) };
+          if (span) { const cs = Number(span.getAttribute('colSpan') || 1), rs = Number(span.getAttribute('rowSpan') || 1); if (cs > 1) c.cs = cs; if (rs > 1) c.rs = rs; }
+          r.push(c);
+        }
+        if (r.length) rows.push(r);
+      }
+      return { t: 'tbl', rows };
+    }
+    function walkP(p) {
+      out.push({ t: 'p', s: textOf(p) });
+      // 문단 안에 들어 있는 표
+      (function find(n) { for (const c of kids(n)) { if (local(c) === 'tbl') out.push(tblOf(c)); else if (local(c) !== 'p') find(c); } })(p);
+    }
+    for (const name of secs) {
+      const xml = await zip.file(name).async('string');
+      const doc = new DOMParserImpl().parseFromString(xml, 'application/xml');
+      const sec = doc.documentElement;
+      for (const p of kids(sec).filter(n => local(n) === 'p')) walkP(p);
+    }
+    return out;
+  }
+
+  // ── PDF (글자가 들어 있는 PDF) → 블록. 표는 칸 구분 없이 글자 줄로 들어옵니다 ──
+  async function pdfToBlocks(buf, pdfjsLib) {
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+    const pages = [];
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const tc = await page.getTextContent();
+      const lines = [];
+      for (const it of tc.items) {
+        if (!it.str || !it.str.trim()) { if (it.str === ' ' && lines.length) lines[lines.length - 1].s += ' '; continue; }
+        const y = Math.round(it.transform[5]), x = it.transform[4];
+        let ln = lines.find(l => Math.abs(l.y - y) <= 2);
+        if (!ln) { ln = { y, parts: [] }; lines.push(ln); }
+        ln.parts.push({ x, s: it.str, w: it.width || 0 });
+      }
+      lines.sort((a, b) => b.y - a.y);
+      pages.push(lines.map(l => {
+        l.parts.sort((a, b) => a.x - b.x);
+        let s = '', end = null;
+        for (const p of l.parts) { if (end !== null && p.x - end > 2 && !/\s$/.test(s)) s += ' '; s += p.s; end = p.x + p.w; }
+        return s.replace(/\s+/g, ' ').trim();
+      }).filter(Boolean));
+    }
+    // 여러 쪽에 똑같이 반복되는 머리글·바닥글, 쪽 번호 제거
+    const cnt = {};
+    pages.forEach(ls => new Set(ls).forEach(s => { cnt[s] = (cnt[s] || 0) + 1; }));
+    const rep = s => (pages.length >= 3 && cnt[s] >= Math.max(3, pages.length * 0.6)) || /^[-–\s]*\d+\s*(\/\s*\d+)?[-–\s]*$/.test(s);
+    // 줄을 문단으로 묶기: 새 항목(제○조, ①, 1., 가., 부칙, 별표, 장) 앞에서 끊음
+    const NEW = /^(제\s*\d+\s*(조|장|절)|[①-⑳]|\d+\.\s|\d+\)|[가-하]\.\s|부\s*칙\s*$|[\[<【]\s*별\s*[표지]|\(시행일\)|※)/;
+    const out = [];
+    const HEAD = /^[\[<【]?\s*별\s*[표지]\s*\d*\s*[\]>】]|^부\s*칙\s*$|^제\s*\d+\s*[장절]\s/;   // 혼자 한 줄인 머리
+    let closed = false, openHead = false, titleNext = false;   // 별표 머리 다음 한 줄은 별표 제목
+    const bal = s => (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
+    pages.forEach(ls => ls.filter(s => !rep(s)).forEach(s => {
+      const last = out[out.length - 1];
+      if (openHead && last) {                      // 별표 머리의 (개정 …) 괄호가 이어지는 중
+        const k = s.indexOf(')');
+        if (bal(last.s) > 0 && k >= 0 && bal(last.s + s.slice(0, k + 1)) <= 0) {
+          last.s += ' ' + s.slice(0, k + 1); openHead = false; closed = true; titleNext = true;
+          const rest = s.slice(k + 1).trim(); if (rest) { out.push({ t: 'p', s: rest }); titleNext = false; }
+          return;
+        }
+        last.s += ' ' + s; return;
+      }
+      if (last && !closed && !NEW.test(s)) last.s += ' ' + s; else out.push({ t: 'p', s });
+      const head = HEAD.test(s), wasTitle = titleNext;
+      openHead = head && bal(s) > 0;
+      titleNext = head && !openHead && /별\s*[표지]/.test(s) && !/[)\]>】]\s*\S{2,}/.test(s.replace(/^[\[<【]\s*별\s*[표지]\s*\d*\s*[\]>】]/, '').replace(/\([^)]*\)/g, ''));
+      closed = head || wasTitle || /^\(\s*(개정|신설)[^)]*\)\s*$/.test(s);
+    }));
+    return out;
+  }
+
+  const api = { metaFromFileName, parseRegulation, hwpxToBlocks, pdfToBlocks, dateKey };
+  root.RuleParse = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+const LIBS = {
+  jszip: 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+  pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  pdfWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+};
+const RULES_DRAFT_KEY = 'yg_admin_rules_draft';
+let RS = null;   // { data:{updated, regs}, base:문자열, log:[] }
+const _libs = {};
+function loadLib(url){
+  if (!_libs[url]) _libs[url] = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = url; sc.onload = ok; sc.onerror = () => { delete _libs[url]; no(new Error('도구를 불러오지 못했습니다 (인터넷 연결 확인)')); }; document.head.appendChild(sc); });
+  return _libs[url];
+}
+function normName(n){ return String(n || '').replace(/\s+/g, ''); }
+function rulesTotal(d){ return (d.regs || []).reduce((x, r) => x + (r.articles || []).length, 0); }
+async function openRules(){
+  if (RS) return renderRules();
+  $('rules-sum').textContent = '규정 자료(rules.json)를 불러오는 중...';
+  let base = null;
+  try { const r = await fetch('rules.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) base = await r.text(); } catch (e) {}
+  if (!base) base = JSON.stringify({ updated: '', regs: [] });
+  let draft = null; try { draft = JSON.parse(localStorage.getItem(RULES_DRAFT_KEY) || 'null'); } catch (e) {}
+  if (draft && draft.data && draft.base === base && draft.log && draft.log.length &&
+      confirm('저장하지 않은 규정 변경이 있습니다 (' + draft.log.length + '건, ' + new Date(draft.at).toLocaleString('ko-KR') + ').\n이어서 하시겠습니까?')) {
+    RS = { data: draft.data, base, log: draft.log };
+  } else {
+    if (draft) { try { localStorage.removeItem(RULES_DRAFT_KEY); } catch (e) {} }
+    let data; try { data = JSON.parse(base); } catch (e) { data = { updated: '', regs: [] }; }
+    if (!Array.isArray(data.regs)) data.regs = [];
+    RS = { data, base, log: [] };
+  }
+  renderRules();
+}
+function rulesSummary(){ return RS ? RS.log.slice() : []; }
+function rulesChanged(msg){ RS.log.push(msg); updateCount(); rulesSaveDraft(); renderRules(); }
+function rulesSaveDraft(){
+  if (!RS) return;
+  try { if (RS.log.length) localStorage.setItem(RULES_DRAFT_KEY, JSON.stringify({ at: Date.now(), base: RS.base, data: RS.data, log: RS.log })); else localStorage.removeItem(RULES_DRAFT_KEY); } catch (e) { toast('브라우저 임시 저장 공간이 부족해 규정 변경을 임시 저장하지 못했습니다. 바로 rules.json을 내려받아 주세요'); }
+}
+function rulesDiscard(){
+  if (!RS || !RS.log.length) { toast('바꾼 규정이 없습니다'); return; }
+  if (!confirm('이번에 바꾼 규정 ' + RS.log.length + '건을 모두 취소할까요?')) return;
+  try { localStorage.removeItem(RULES_DRAFT_KEY); } catch (e) {}
+  RS = null; $('rule-up').innerHTML = ''; openRules(); updateCount();
+}
+function renderRules(){
+  if (!RS) return;
+  const d = RS.data, q = normName($('rule-q').value);
+  $('rules-sum').innerHTML = '규정 <b>' + d.regs.length + '</b>개 · 조문·별표 <b>' + rulesTotal(d) + '</b>개' + (d.updated ? ' · 자료 기준일 ' + esc(d.updated) : '') +
+    (RS.log.length ? ' · <b style="color:#c2410c">저장하지 않은 변경 ' + RS.log.length + '건</b>' : '');
+  const tb = $('rule-body'); tb.innerHTML = '';
+  d.regs.map((r, i) => ({ r, i })).filter(x => !q || normName(x.r.name).includes(q)).sort((a, b) => a.r.name.localeCompare(b.r.name, 'ko'))
+    .forEach(({ r, i }) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + esc(r.name) + '</td><td>' + esc(r.revised || '-') + '</td><td>' + (r.articles || []).length + '</td><td><button class="btn sm" data-a="view">보기</button> <button class="btn sm red" data-a="del">삭제</button></td>';
+      tr.querySelector('[data-a=view]').onclick = () => viewRule(r);
+      tr.querySelector('[data-a=del]').onclick = () => { if (confirm('「' + r.name + '」을(를) 챗봇 규정에서 뺄까요?\n(폐지된 규정일 때 사용하세요)')) { d.regs.splice(i, 1); rulesChanged('「' + r.name + '」 삭제'); } };
+      tb.appendChild(tr);
+    });
+  if (!tb.children.length) tb.innerHTML = '<tr><td colspan="4" class="empty">' + (d.regs.length ? '찾는 규정이 없습니다.' : '아직 규정이 없습니다. 규정 파일을 올려 주세요.') + '</td></tr>';
+}
+function ruleBodyHtml(a){
+  return a.body.map(b => typeof b === 'string' ? '<p style="margin:0 0 4px">' + esc(b) + '</p>' :
+    '<table>' + b.rows.map(r => '<tr>' + r.map(c => '<td' + (c.rs > 1 ? ' rowspan="' + Number(c.rs) + '"' : '') + (c.cs > 1 ? ' colspan="' + Number(c.cs) + '"' : '') + '>' + esc(c.s) + '</td>').join('') + '</tr>').join('') + '</table>').join('');
+}
+function viewRule(r){
+  $('rv-title').textContent = '「' + r.name + '」 ' + (r.revised ? r.revised + ' 개정' : '');
+  $('rv-body').innerHTML = (r.articles || []).map(a => '<div style="border-bottom:1px solid #eef1f7;padding:8px 0"><b>' + esc(a.no) + (a.title ? '(' + esc(a.title) + ')' : '') + '</b>' + ruleBodyHtml(a) + '</div>').join('') || '<div class="empty">조문이 없습니다.</div>';
+  $('rule-modal').classList.add('on');
+}
+// 끌어다 놓기
+(function(){
+  const dz = document.getElementById('rule-drop');
+  ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
+  dz.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) ruleFiles(e.dataTransfer.files); });
+})();
+async function parseRuleFile(file){
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (ext === 'hwp') throw new Error('HWP 파일은 읽을 수 없습니다. 한글에서 다른 이름으로 저장 → HWPX(또는 PDF)로 저장해 올려 주세요.');
+  const buf = await file.arrayBuffer();
+  let blocks;
+  if (ext === 'hwpx') { await loadLib(LIBS.jszip); blocks = await RuleParse.hwpxToBlocks(buf, window.JSZip, DOMParser); }
+  else if (ext === 'pdf') {
+    await loadLib(LIBS.pdf);
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = LIBS.pdfWorker;
+    blocks = await RuleParse.pdfToBlocks(buf, window.pdfjsLib);
+    if (!blocks.length) throw new Error('PDF에서 글자를 찾지 못했습니다. 스캔(사진) PDF는 읽을 수 없습니다. HWPX로 올려 주세요.');
+  } else throw new Error('HWPX 또는 PDF 파일만 올릴 수 있습니다.');
+  return RuleParse.parseRegulation(blocks, file.name);
+}
+async function ruleFiles(files){
+  if (!RS) await openRules();
+  const box = $('rule-up');
+  for (const f of Array.from(files)) {
+    const div = document.createElement('div'); div.className = 'up-item';
+    div.innerHTML = '<b>' + esc(f.name) + '</b> <span class="small">읽는 중...</span>';
+    box.appendChild(div);
+    try { const r = await parseRuleFile(f); showParsed(div, r); }
+    catch (e) { div.classList.add('err'); div.innerHTML = '<b>' + esc(f.name) + '</b><br><span style="color:#b42318">' + esc(e.message || String(e)) + '</span> <button class="btn sm" style="margin-left:6px">닫기</button>'; div.querySelector('button').onclick = () => div.remove(); }
+  }
+}
+function showParsed(div, r){
+  const regs = RS.data.regs;
+  const n = r.articles.filter(a => a.no.indexOf('제') === 0).length, pyo = r.articles.length - n;
+  const sample = r.articles.slice(0, 40).map(a => esc(a.no) + (a.title ? '(' + esc(a.title) + ')' : '')).join(' · ') + (r.articles.length > 40 ? ' …' : '');
+  div.innerHTML = '<div class="row"><b>📄 ' + esc(r.file) + '</b></div>' +
+    '<div class="row" style="margin-top:8px">규정 이름 <input type="text" data-k="name"> 개정일 <input type="text" data-k="rev" style="width:120px;flex:none" placeholder="2026.3.1."></div>' +
+    '<div class="small" style="margin-top:6px">찾은 조문 <b>' + n + '</b>개' + (pyo ? ', 별표 <b>' + pyo + '</b>개' : '') + (r.warn.length ? ' · <span style="color:#b42318">⚠ ' + esc(r.warn.join(' / ')) + '</span>' : '') + '</div>' +
+    '<div class="art-list">' + (sample || '없음') + '</div>' +
+    '<div class="small" data-k="match" style="margin-top:8px"></div>' +
+    '<div class="row" style="margin-top:8px"><button class="btn sm" data-a="view">조문 미리보기</button><span class="sp" style="flex:1"></span><button class="btn sm" data-a="cancel">취소</button><button class="btn blue sm" data-a="ok"></button></div>';
+  const nm = div.querySelector('[data-k=name]'), rv = div.querySelector('[data-k=rev]'), mt = div.querySelector('[data-k=match]'), ok = div.querySelector('[data-a=ok]');
+  nm.value = r.name; rv.value = r.revised;
+  const upd = () => {
+    const ex = regs.find(x => normName(x.name) === normName(nm.value));
+    if (r.abolished) { mt.innerHTML = ex ? '⚠ 파일 이름에 <b>폐지</b>가 있습니다. 기존 「' + esc(ex.name) + '」을(를) 챗봇 규정에서 <b>뺍니다</b>.' : '⚠ 폐지된 규정 파일입니다. 목록에 같은 규정이 없어 할 일이 없습니다.'; ok.textContent = '폐지 반영'; ok.disabled = !ex; return; }
+    if (!n) { mt.innerHTML = '⚠ 조문을 찾지 못해 반영할 수 없습니다. 다른 형식(HWPX)으로 올려 주세요.'; ok.textContent = '반영'; ok.disabled = true; return; }
+    ok.disabled = false;
+    if (ex) { mt.innerHTML = '기존 「' + esc(ex.name) + '」(' + esc(ex.revised || '개정일 없음') + ', 조문 ' + ex.articles.length + '개)을 이 파일 내용으로 <b>바꿉니다</b>.' + (ex.revised && rv.value && RuleParse.dateKey(rv.value) < RuleParse.dateKey(ex.revised) ? ' <b style="color:#b42318">이 파일의 개정일이 지금 것보다 이전입니다.</b>' : ''); ok.textContent = '바꾸기'; }
+    else { mt.innerHTML = '목록에 없는 규정입니다. <b>새 규정으로 추가</b>합니다. (이름이 조금 달라 새로 잡혔다면 위 규정 이름을 목록과 똑같이 고쳐 주세요)'; ok.textContent = '추가'; }
+  };
+  nm.oninput = upd; rv.oninput = upd; upd();
+  div.querySelector('[data-a=view]').onclick = () => viewRule({ name: nm.value, revised: rv.value, articles: r.articles });
+  div.querySelector('[data-a=cancel]').onclick = () => div.remove();
+  ok.onclick = () => {
+    const name = nm.value.trim(); if (!name) { toast('규정 이름을 입력해 주세요'); return; }
+    const i = regs.findIndex(x => normName(x.name) === normName(name));
+    if (r.abolished) { if (i >= 0) { const old = regs[i]; regs.splice(i, 1); rulesChanged('「' + old.name + '」 폐지 반영(삭제)'); } div.remove(); return; }
+    const item = { name, revised: rv.value.trim(), file: r.file, articles: r.articles };
+    if (i >= 0) { const old = regs[i]; regs[i] = item; rulesChanged('「' + name + '」 바꿈 (' + (old.revised || '-') + ' → ' + (item.revised || '-') + ')'); }
+    else { regs.push(item); rulesChanged('「' + name + '」 추가'); }
+    div.innerHTML = '✔ <b>' + esc(name) + '</b> ' + (i >= 0 ? '바꿨습니다' : '추가했습니다') + '. 저장하기에서 <b>rules.json</b>을 내려받아 올려 주세요.';
+    setTimeout(() => div.remove(), 6000);
+  };
+}
+function downloadRules(){
+  if (!RS) return;
+  const d = new Date();
+  RS.data.updated = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  download('rules.json', JSON.stringify(RS.data), 'application/json');
+  toast('rules.json을 내려받았습니다. GitHub에 올려 주세요');
+}
+
+// ════════ 학사일정 파일(HWPX·PDF) → 일정 목록 ════════
+// 관리자 앱과 테스트(node)에서 함께 씁니다.
+(function (root) {
+  'use strict';
+  const WD = ['일', '월', '화', '수', '목', '금', '토'];
+  const WD_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = (y, m, d) => y + '-' + pad(m) + '-' + pad(d);
+  const wdOf = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  const validDate = (y, m, d) => { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d; };
+
+  // ── PDF → 줄(칸 나눔 포함) ──
+  async function pdfToRows(buf, pdfjsLib) {
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+    const rows = [];
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const tc = await page.getTextContent();
+      const lines = [];
+      for (const it of tc.items) {
+        if (!it.str || !it.str.trim()) continue;
+        const y = Math.round(it.transform[5]), x = it.transform[4];
+        let ln = lines.find(l => Math.abs(l.y - y) <= 2);
+        if (!ln) { ln = { y, parts: [] }; lines.push(ln); }
+        ln.parts.push({ x, s: it.str, w: it.width || 0 });
+      }
+      lines.sort((a, b) => b.y - a.y);
+      for (const l of lines) {
+        l.parts.sort((a, b) => a.x - b.x);
+        const cells = []; let cur = null, end = null;
+        for (const p of l.parts) {
+          const gap = end === null ? 0 : p.x - end;
+          if (!cur || gap > 18) { cur = { x: p.x, s: '' }; cells.push(cur); }
+          else if (gap > 1.5 && !/\s$/.test(cur.s)) cur.s += ' ';
+          cur.s += p.s; end = p.x + p.w;
+        }
+        cells.forEach(c => { c.s = c.s.replace(/\s+/g, ' ').trim(); });
+        const cs = cells.filter(c => c.s);
+        if (cs.length) rows.push({ cells: cs, x: cs[0].x, pdf: true });
+      }
+    }
+    return rows;
+  }
+
+  // ── HWPX → 줄 (문단은 한 칸, 표는 행마다 칸으로. 아래로 합친 칸은 아래 행에도 채움) ──
+  async function hwpxToRows(buf, JSZip, DOMParserImpl) {
+    const zip = await JSZip.loadAsync(buf);
+    const secs = Object.keys(zip.files).filter(n => /^Contents\/section\d+\.xml$/i.test(n))
+      .sort((a, b) => Number(a.match(/(\d+)\.xml/)[1]) - Number(b.match(/(\d+)\.xml/)[1]));
+    if (!secs.length) throw new Error('HWPX 본문(Contents/section*.xml)을 찾지 못했습니다');
+    const rows = [];
+    const local = el => (el.localName || el.nodeName || '').replace(/^.*:/, '');
+    const kids = el => Array.from(el.childNodes || []).filter(n => n.nodeType === 1);
+    function textOf(el) {
+      let s = '';
+      (function walk(n) {
+        for (const c of kids(n)) {
+          const ln = local(c);
+          if (ln === 'tbl') continue;
+          if (ln === 't') s += Array.from(c.childNodes).map(x => x.nodeType === 3 ? x.nodeValue : (local(x) === 'tab' ? ' ' : '')).join('');
+          else walk(c);
+        }
+      })(el);
+      return s;
+    }
+    function cellText(tc) { const ps = []; (function walk(n) { for (const c of kids(n)) { if (local(c) === 'p') ps.push(textOf(c)); else if (local(c) !== 'tbl') walk(c); } })(tc); return ps.join(' ').replace(/\s+/g, ' ').trim(); }
+    function addTable(tbl) {
+      // 칸 주소(cellAddr)가 있으면 그대로, 없으면 왼쪽부터 차례로 자리 잡기
+      const grid = [];
+      kids(tbl).filter(n => local(n) === 'tr').forEach((tr, ri) => {
+        let col = 0;
+        for (const tc of kids(tr).filter(n => local(n) === 'tc')) {
+          const addr = kids(tc).find(n => local(n) === 'cellAddr');
+          const span = kids(tc).find(n => local(n) === 'cellSpan');
+          let r = ri, c;
+          if (addr && addr.getAttribute('rowAddr') != null) { r = Number(addr.getAttribute('rowAddr')); c = Number(addr.getAttribute('colAddr')); }
+          else { grid[r] = grid[r] || []; while (grid[r][col] !== undefined) col++; c = col; }
+          const cs = span ? Number(span.getAttribute('colSpan') || 1) : 1, rs = span ? Number(span.getAttribute('rowSpan') || 1) : 1;
+          const s = cellText(tc);
+          for (let i = 0; i < rs; i++) for (let j = 0; j < cs; j++) {
+            grid[r + i] = grid[r + i] || [];
+            grid[r + i][c + j] = j === 0 ? { s, x: c, span: i > 0 } : null;   // 옆으로 합친 칸은 한 번만
+          }
+          col = c + cs;
+        }
+      });
+      for (const g of grid) {
+        if (!g) continue;
+        const cells = g.filter(Boolean).filter(c => c.s).map(c => ({ s: c.s, x: c.x, span: c.span }));
+        if (cells.length) rows.push({ cells, x: cells[0].x, tbl: true });
+      }
+    }
+    function walkP(p) {
+      const s = textOf(p).replace(/\s+/g, ' ').trim();
+      if (s) rows.push({ cells: [{ s, x: 0 }], x: 0 });
+      (function find(n) { for (const c of kids(n)) { if (local(c) === 'tbl') addTable(c); else if (local(c) !== 'p') find(c); } })(p);
+    }
+    for (const name of secs) {
+      const xml = await zip.file(name).async('string');
+      const doc = new DOMParserImpl().parseFromString(xml, 'application/xml');
+      for (const p of kids(doc.documentElement).filter(n => local(n) === 'p')) walkP(p);
+    }
+    return rows;
+  }
+
+  // ── 날짜 찾기 ──
+  // 2026. 12. 7.(월) / 12. 11.(금) / 2026.12.7 / 12월 7일(월) — 요일이 있거나, 연도+마지막 점이 있어야 날짜로 봄
+  const RE_D = /(?:(\d{4})\s*[.년]\s*)?(\d{1,2})\s*[.월]\s*(\d{1,2})\s*(\.|일)?\s*(?:\(\s*([월화수목금토일])\s*\))?/g;
+  const RE_T = /^\s*(\d{1,2}):(\d{2})/;
+  function findDates(s) {
+    const out = []; let m; RE_D.lastIndex = 0;
+    while ((m = RE_D.exec(s))) {
+      const hasY = !!m[1], wd = m[5], dot = m[4];
+      if (!wd && !(hasY && dot)) { RE_D.lastIndex = m.index + 1; continue; }
+      const mo = Number(m[2]), d = Number(m[3]);
+      if (mo < 1 || mo > 12 || d < 1 || d > 31) { RE_D.lastIndex = m.index + 1; continue; }
+      let endIdx = m.index + m[0].length, t = '';
+      const tm = s.slice(endIdx).match(RE_T);
+      if (tm && Number(tm[1]) < 25) { t = pad(tm[1]) + ':' + tm[2]; endIdx += tm[0].length; }
+      out.push({ i: m.index, e: endIdx, y: hasY ? Number(m[1]) : null, m: mo, d, wd: wd || '', t });
+      RE_D.lastIndex = endIdx;
+    }
+    return out;
+  }
+  // 한 칸 글자 → [글자, 기간, 글자, 기간 ...]
+  function tokenize(s) {
+    const ds = findDates(s), toks = [];
+    let pos = 0, k = 0;
+    while (k < ds.length) {
+      const a = ds[k];
+      if (a.i > pos) toks.push({ text: s.slice(pos, a.i) });
+      const r = { a, b: null, et: '', open: '' };
+      let p = a.e;
+      const tl = s.slice(p).match(/^\s*(부터)?\s*[~∼～〜]\s*/) || (ds[k + 1] && s.slice(p, ds[k + 1].i).match(/^\s*[-–]\s*$/) ? [s.slice(p, ds[k + 1].i)] : null);
+      if (tl) {
+        p += tl[0].length;
+        const nb = ds[k + 1];
+        if (nb && nb.i === p) { r.b = nb; p = nb.e; k++; }
+        else { const tm = s.slice(p).match(RE_T); if (tm) { r.et = pad(tm[1]) + ':' + tm[2]; p += tm[0].length; } else r.open = 'from'; }
+      }
+      const tail = s.slice(p).match(/^\s*(까지|이후|부터)/);
+      if (tail) { if (tail[1] === '이후') r.open = 'after'; else if (tail[1] === '부터' && !r.b && !r.et) r.open = 'from'; p += tail[0].length; }
+      toks.push({ range: r });
+      pos = p; k++;
+    }
+    if (pos < s.length) toks.push({ text: s.slice(pos) });
+    return toks;
+  }
+
+  const clean = s => String(s || '').replace(/^\s*[*※·•\-–:|]+\s*/, '').replace(/\s*[:：|]\s*$/, '').replace(/\s+/g, ' ').trim();
+  const RE_NUM = /^\s*(\d{1,2})\s*[.)]?\s+(?=\S)/;   // "1. ", "3 " 같은 번호
+  const RE_NOTE = /^\s*※/;
+
+  function parseRows(rows, fileName) {
+    const warn = [], skipped = [], notes = [], items = [];
+    let title = '', group = '', lastY = null, secStartX = null;
+    const titles = [];
+    const ydoc = (String(fileName || '') + ' ' + rows.slice(0, 3).map(r => r.cells.map(c => c.s).join(' ')).join(' ')).match(/(20\d\d)\s*학년도/);
+    // 1) 줄마다 토큰
+    const R = rows.map((row, ri) => {
+      const toks = [];
+      row.cells.forEach((c, ci) => { tokenize(c.s).forEach(t => { t.cell = ci; t.x = c.x; toks.push(t); }); });
+      return { row, ri, toks, hasDate: toks.some(t => t.range), text: row.cells.map(c => c.s).join(' ').trim() };
+    });
+    // 2) 연도 맞추기 (요일로 확인)
+    function resolve(dt, ref) {
+      if (dt.y) return dt.y;
+      const base = ref != null ? ref : (lastY != null ? lastY : (ydoc ? Number(ydoc[1]) : new Date().getFullYear()));
+      if (dt.wd) { for (const y of [base, base + 1, base - 1]) if (validDate(y, dt.m, dt.d) && WD[wdOf(y, dt.m, dt.d)] === dt.wd) return y; }
+      return base;
+    }
+    // 3) 읽기
+    let pendSub = null;   // PDF 표에서 가운데에 놓인 '합친 칸' 이름
+    R.forEach((r, idx) => {
+      const t0 = r.text;
+      if (!t0) return;
+      if (!r.hasDate) {
+        if (RE_NOTE.test(t0)) { notes.push(clean(t0)); return; }
+        const nm = t0.match(RE_NUM);
+        if (nm && !r.row.tbl) { group = clean(t0.slice(nm[0].length)); secStartX = r.row.x; return; }
+        if (!items.length && !r.row.tbl && !group) { titles.push(clean(t0)); return; }
+        // PDF: 왼쪽 칸에 있고, 위·아래 줄이 더 안쪽에서 시작하면 → 그 줄들을 묶는 이름
+        if (r.row.pdf && r.row.cells.length === 1) {
+          const ind = q => q && q.hasDate && q.row.x > r.row.x + 30;
+          if (ind(R[idx - 1]) || ind(R[idx + 1])) { pendSub = { name: clean(t0), x: r.row.x, idx }; applySub(idx); return; }
+        }
+        skipped.push(t0); return;
+      }
+      const isNote = RE_NOTE.test(t0);
+      const nm = !isNote && !r.row.tbl ? t0.match(RE_NUM) : null;
+      let localGroup = group;
+      if (nm || (r.row.pdf && secStartX != null && r.row.x <= secStartX + 2 && !isNote)) { group = ''; localGroup = ''; }
+      if (isNote) localGroup = '';
+      // 토큰 → 일정
+      let label = [], prev = null;
+      const made = [];
+      r.toks.forEach((t, ti) => {
+        if (t.text != null) {
+          let s = t.text; if (ti === 0 && nm) s = s.replace(RE_NUM, '');
+          if (/^\s*(\d{1,2}\s*월|구분|일자|날짜|일정|내용|비고)\s*$/.test(s)) return;   // '3월' 같은 칸 이름은 일정 이름이 아님
+          if (prev) {
+            // 앞 일정 바로 뒤 글자: 다음에 날짜가 또 오면 다음 일정 이름, 아니면 앞 일정의 설명
+            const moreDate = r.toks.slice(ti + 1).some(z => z.range);
+            if (moreDate) label.push(s); else prev.noteParts.push({ s, x: t.x, cell: t.cell });
+          } else label.push(s);
+          return;
+        }
+        const g = t.range;
+        const ya = resolve(g.a); lastY = ya;
+        let yb = null;
+        if (g.b) { yb = g.b.y || resolve(g.b, (g.b.m < g.a.m ? ya + 1 : ya)); }
+        const it = {
+          group: localGroup,
+          title: clean(label.map(clean).filter(Boolean).join(' · ')),
+          start: ymd(ya, g.a.m, g.a.d), st: g.a.t,
+          end: g.b ? ymd(yb, g.b.m, g.b.d) : (g.et ? ymd(ya, g.a.m, g.a.d) : ''), et: g.b ? g.b.t : g.et,
+          open: g.open, note: '', noteParts: [], _row: idx, _cell: t.cell
+        };
+        [[g.a, ya], [g.b, yb]].forEach(([dt, y]) => {
+          if (!dt) return;
+          if (!validDate(y, dt.m, dt.d)) warn.push('없는 날짜: ' + y + '.' + dt.m + '.' + dt.d + ' (' + t0.slice(0, 30) + ')');
+          else if (dt.wd && WD[wdOf(y, dt.m, dt.d)] !== dt.wd) warn.push('요일이 맞지 않음: ' + y + '.' + dt.m + '.' + dt.d + '(' + dt.wd + ') → 실제 ' + WD[wdOf(y, dt.m, dt.d)] + '요일 (' + (it.title || t0.slice(0, 20)) + ')');
+        });
+        if (it.end && it.end < it.start) warn.push('끝나는 날이 시작일보다 앞: ' + (it.title || t0.slice(0, 20)));
+        if (isNote) it.title = it.title.replace(/^※\s*/, '');
+        if (!it.title) it.title = localGroup || '';
+        made.push(it); prev = it; label = [];
+      });
+      if (isNote && made.some(m => !m.title)) { notes.push(clean(t0)); return; }   // ※ 문장 속 날짜는 안내 문구로
+      made.forEach(it => { it._sub = null; items.push(it); });
+    });
+    function applySub(idx) {
+      // idx 위아래로 붙어 있는, 더 안쪽에서 시작하는 일정 줄에 이름을 붙임
+      const x = R[idx].row.x;
+      const inRun = q => q && q.hasDate && q.row.x > x + 30;
+      let a = idx - 1; while (inRun(R[a])) a--;
+      let b = idx + 1; while (inRun(R[b])) b++;
+      R[idx]._run = [a + 1, b - 1];
+    }
+    // 묶음 이름 붙이기 (PDF)
+    R.forEach((r, idx) => {
+      if (!r._run) return;
+      const name = clean(r.text);
+      items.forEach(it => { if (it._row >= r._run[0] && it._row <= r._run[1]) it.title = name + ' · ' + it.title; });
+    });
+    // 설명(오른쪽 칸) 정리: PDF에서 여러 줄에 걸친 합친 칸은 이어 붙여 해당 줄 모두에 넣음
+    items.forEach(it => {
+      it.note = clean(it.noteParts.map(p => p.s).join(' '));
+      // 날짜가 앞 칸, 내용이 뒤 칸인 표(예: 03.02(월) | 1학기 개강)
+      if (!it.title || it.title === it.group) { if (it.note) { it.title = it.note; it.note = ''; it.noteParts = []; } }
+    });
+    items.forEach(it => { it._nx = it.noteParts.length ? it.noteParts[0].x : null; it._ncell = it.noteParts.length ? it.noteParts[0].cell : null; });
+    for (let i = 0; i < items.length; i++) {
+      const a = items[i];
+      if (!rows[0] || !rows[a._row].pdf || !a.note || a._ncell === a._cell) continue;
+      const run = [a];
+      let j = i + 1;
+      while (j < items.length && items[j]._row === run[run.length - 1]._row + 1 && items[j].note && items[j]._ncell !== items[j]._cell && !/[.다음요)]$/.test(run[run.length - 1].note)) { run.push(items[j]); j++; }
+      if (run.length > 1) { const s = run.map(x => x.note).join(' '); run.forEach(x => { x.note = s; }); i = j - 1; }
+    }
+    title = titles.find(t => /학사|일정/.test(t)) || titles[0] || String(fileName || '').replace(/\.[^.]+$/, '');
+    items.forEach(it => { if (!it.title) warn.push('이름을 찾지 못한 일정: ' + it.start + ' (미리보기에서 이름을 적어 주세요)'); });
+    const out = items.map(it => ({ group: it.group, title: it.title, start: it.start, st: it.st, end: it.end === it.start && !it.et ? '' : it.end, et: it.et, open: it.open, note: it.note }));
+    if (!out.length) warn.push('날짜를 하나도 찾지 못했습니다 (요일이 함께 적힌 날짜를 찾습니다. 예: 2026. 12. 7.(월))');
+    return { title, file: String(fileName || ''), items: out, notes, warn, skipped };
+  }
+
+  // ── 보여 주기 ──
+  function p(s) { const a = String(s || '').split('-').map(Number); return { y: a[0], m: a[1], d: a[2] }; }
+  function fmtRange(it, lang) {
+    const en = lang === 'en';
+    const A = p(it.start);
+    const one = (D, withY, t) => en
+      ? WD_EN[wdOf(D.y, D.m, D.d)] + ', ' + MON_EN[D.m - 1] + ' ' + D.d + (withY ? ', ' + D.y : '') + (t ? ' ' + t : '')
+      : (withY ? D.y + '. ' : '') + D.m + '. ' + D.d + '.(' + WD[wdOf(D.y, D.m, D.d)] + ')' + (t ? ' ' + t : '');
+    let s = one(A, true, it.st);
+    if (it.end && (it.end !== it.start)) { const B = p(it.end); s += ' ~ ' + one(B, B.y !== A.y, it.et); }
+    else if (it.et) s += ' ~ ' + it.et;
+    if (it.open === 'after') s += en ? ' onward' : ' 이후';
+    else if (it.open === 'from') s += en ? ' ~' : ' ~';
+    else if ((it.et || (it.end && it.et)) && !en) s += '까지';
+    return s;
+  }
+
+  // ── 영어 자동 번역(용어집). 모르는 말이 남으면 빈칸으로 돌려 사람이 채우게 함 ──
+  const GLOSS = [
+    [/(\d{4})\s*학년도\s*(\d)\s*학기/g, (m, y, s) => (s === '1' ? '1st' : '2nd') + ' Semester ' + y],
+    [/(\d{4})\s*학년도/g, 'Academic Year $1'],
+    [/(\d)\s*학기/g, (m, s) => (s === '1' ? '1st' : '2nd') + ' Semester'],
+    [/전기\s*학위수여식/g, 'Commencement (February)'], [/후기\s*학위수여식/g, 'Commencement (August)'], [/학위수여식/g, 'Commencement'],
+    [/학위취득\(졸업\)유예/g, 'graduation deferral'], [/졸업유예/g, 'graduation deferral'],
+    [/수강신청\s*정정기간/g, 'Course registration change period'], [/수강신청\s*정정/g, 'Course registration change'], [/수강신청/g, 'Course registration'],
+    [/본\s*수강신청/g, 'Main course registration'],
+    [/중간고사/g, 'Midterm exams'], [/기말고사/g, 'Final exams'], [/강의평가/g, 'Course evaluation'],
+    [/성적표\s*조회\s*및\s*발급/g, 'Transcript viewing and issuance'], [/성적열람\s*및\s*정정/g, 'Grade viewing and correction'],
+    [/성적\s*재이의신청/g, 'Second grade appeal'], [/성적\s*이의신청/g, 'Grade appeal'], [/성적/g, 'Grades'],
+    [/휴학[‧·ㆍ.]?복학/g, 'Leave of absence / return'], [/휴학/g, 'Leave of absence'], [/복학/g, 'Return to school'],
+    [/전과\s*및\s*재입학/g, 'Change of major and readmission'], [/재입학/g, 'Readmission'], [/전과/g, 'Change of major'],
+    [/강의시간표\s*발표/g, 'Class timetable release'], [/등록금\s*고지서\s*조회/g, 'Tuition bill available'], [/등록기간/g, 'Tuition payment period'],
+    [/개강/g, 'First day of classes'], [/종강/g, 'Last day of classes'], [/하계방학/g, 'Summer vacation'], [/동계방학/g, 'Winter vacation'], [/방학/g, 'Vacation'],
+    [/동계\s*집중휴무기간/g, 'Winter campus closure'], [/집중휴무기간/g, 'Campus closure'],
+    [/동계현장실습/g, 'Winter field practice'], [/하계현장실습/g, 'Summer field practice'], [/\s*현장실습기간/g, ' field practice period'], [/현장실습/g, 'Field practice'],
+    [/졸업예정자/g, 'Prospective graduates'], [/장애학생/g, 'Students with disabilities'], [/신입생/g, 'freshmen'], [/재학생/g, 'current students'],
+    [/계절학기/g, 'Seasonal session'], [/\s*신청기간/g, ' application period'], [/신청/g, ' application'], [/관련\s*일정/g, 'schedule'], [/\s*실습기간/g, ' practice period'],
+    [/\s*기간/g, ' period'], [/(\d)\s*학년/g, 'Year $1'], [/전\s*학년/g, 'All years'], [/및/g, 'and']
+  ];
+  function autoEn(s) {
+    let t = String(s || '');
+    if (!t) return '';
+    GLOSS.forEach(([re, to]) => { t = t.replace(re, to); });
+    t = t.replace(/\s*·\s*/g, ' – ').replace(/\s+/g, ' ').trim();
+    if (/[가-힣]/.test(t)) return '';
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
+  root.SchedParse = { pdfToRows, hwpxToRows, parseRows, findDates, tokenize, fmtRange, autoEn, wdOf };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// ════════════ 학사일정 (schedule.json) ════════════
+//  · 학사일정 파일(HWPX·PDF)을 읽어 일정 목록을 만들고, 사람이 확인·수정한 뒤 schedule.json으로 내려받음
+//  · 한국어·영어 학생 앱이 같은 schedule.json을 씀 (영어 앱은 영어 이름 칸 사용)
+const SCHED_DRAFT_KEY = 'yg_admin_sched_draft';
+let SC = null;   // { data:{updated, sources, items}, base:문자열, log:[] }
+const SC_NOTE_EN = { '상기 일정은 대학사정 및 상황에 따라 변경될 수 있음.': 'The schedule above may change depending on university circumstances.',
+                     '상기 일정은 대학사정 및 상황에 따라 변경될 수 있음': 'The schedule above may change depending on university circumstances.' };
+function scTodayStr(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function scNorm(d){
+  if (!d || typeof d !== 'object') d = {};
+  if (!Array.isArray(d.sources)) d.sources = [];
+  if (!Array.isArray(d.items)) d.items = [];
+  d.items.forEach(it => ['src','group','group_en','title','title_en','start','st','end','et','open','note','note_en'].forEach(k => { if (it[k] == null) it[k] = ''; }));
+  d.sources.forEach(s => { if (!Array.isArray(s.notes)) s.notes = []; ['title','title_en','file'].forEach(k => { if (s[k] == null) s[k] = ''; }); });
+  return d;
+}
+async function openSched(){
+  if (SC) return renderSchedAdmin();
+  $('sched-sum').textContent = '학사일정 자료(schedule.json)를 불러오는 중...';
+  let base = null;
+  try { const r = await fetch('schedule.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) base = await r.text(); } catch (e) {}
+  if (!base) base = JSON.stringify({ updated: '', sources: [], items: [] });
+  let draft = null; try { draft = JSON.parse(localStorage.getItem(SCHED_DRAFT_KEY) || 'null'); } catch (e) {}
+  if (draft && draft.data && draft.base === base && draft.log && draft.log.length &&
+      confirm('저장하지 않은 학사일정 변경이 있습니다 (' + draft.log.length + '건, ' + new Date(draft.at).toLocaleString('ko-KR') + ').\n이어서 하시겠습니까?')) {
+    SC = { data: scNorm(draft.data), base, log: draft.log };
+  } else {
+    if (draft) { try { localStorage.removeItem(SCHED_DRAFT_KEY); } catch (e) {} }
+    let data; try { data = JSON.parse(base); } catch (e) { data = {}; }
+    SC = { data: scNorm(data), base, log: [] };
+  }
+  renderSchedAdmin();
+}
+function schedSummary(){ return SC ? SC.log.slice() : []; }
+let _scDraftT = null;
+function schedChanged(msg, noRender){
+  if (!SC.log.includes(msg)) SC.log.push(msg);
+  updateCount();
+  clearTimeout(_scDraftT); _scDraftT = setTimeout(schedSaveDraft, 800);
+  if (noRender) schedSumLine(); else renderSchedAdmin();
+}
+function schedSaveDraft(){
+  if (!SC) return;
+  try { if (SC.log.length) localStorage.setItem(SCHED_DRAFT_KEY, JSON.stringify({ at: Date.now(), base: SC.base, data: SC.data, log: SC.log })); else localStorage.removeItem(SCHED_DRAFT_KEY); } catch (e) { toast('임시 저장 공간이 부족합니다. 바로 schedule.json을 내려받아 주세요'); }
+}
+function schedDiscard(){
+  if (!SC || !SC.log.length) { toast('바꾼 학사일정이 없습니다'); return; }
+  if (!confirm('이번에 바꾼 학사일정 ' + SC.log.length + '건을 모두 취소할까요?')) return;
+  try { localStorage.removeItem(SCHED_DRAFT_KEY); } catch (e) {}
+  SC = null; $('sched-up').innerHTML = ''; openSched(); updateCount();
+}
+function schedProblems(){
+  if (!SC) return [];
+  const p = [], its = SC.data.items;
+  const noEn = its.filter(it => !String(it.title_en).trim()).length;
+  if (noEn) p.push('학사일정: 영어 이름이 비어 있는 일정 ' + noEn + '개 (영어 앱에는 한국어 이름이 그대로 나옵니다)');
+  its.forEach(it => {
+    if (!String(it.title).trim()) p.push('학사일정: 이름이 비어 있는 일정이 있습니다 (' + (it.start || '날짜 없음') + ')');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(it.start)) p.push('학사일정: 시작일이 비어 있는 일정이 있습니다 (' + (it.title || '') + ')');
+    if (it.end && it.end < it.start) p.push('학사일정: 끝나는 날이 시작일보다 앞입니다 (' + it.title + ')');
+  });
+  return p;
+}
+function schedSumLine(){
+  if (!SC) return;
+  const d = SC.data, t = scTodayStr();
+  const up = d.items.filter(it => (it.end || it.start) >= t || it.open).length;
+  $('sched-sum').innerHTML = '일정 <b>' + d.items.length + '</b>개 (오늘 이후 <b>' + up + '</b>개) · 일정표 ' + d.sources.length + '개' + (d.updated ? ' · 자료 기준일 ' + esc(d.updated) : '') +
+    (SC.log.length ? ' · <b style="color:#c2410c">저장하지 않은 변경 ' + SC.log.length + '건</b> → 저장하기에서 schedule.json 내려받기' : '');
+}
+function renderSchedAdmin(){
+  if (!SC) return;
+  schedSumLine();
+  const d = SC.data, t = scTodayStr();
+  // 일정표(출처)
+  const sb = $('sched-src'); sb.innerHTML = '';
+  if (!d.sources.length) sb.innerHTML = '<div class="empty">아직 일정표가 없습니다. 위에서 학사일정 파일을 올려 주세요.</div>';
+  d.sources.forEach((s, si) => {
+    const n = d.items.filter(it => it.src === s.id).length;
+    const box = document.createElement('div'); box.className = 'up-item';
+    box.innerHTML = '<div class="row"><span class="small" style="width:70px">이름</span><input type="text" data-k="title"><span class="small" style="width:70px">영어 이름</span><input type="text" data-k="title_en"></div>' +
+      '<div class="small" style="margin:6px 0">파일: ' + esc(s.file || '-') + ' · 일정 ' + n + '개</div>' +
+      '<div data-k="notes"></div>' +
+      '<div class="row" style="margin-top:6px"><button class="btn sm" data-a="addnote">＋ ※ 안내 문구 추가</button><span style="flex:1"></span><button class="btn sm red" data-a="del">이 일정표와 일정 ' + n + '개 삭제</button></div>';
+    ['title', 'title_en'].forEach(k => { const i = box.querySelector('[data-k=' + k + ']'); i.value = s[k]; i.oninput = () => { s[k] = i.value; schedChanged('일정표 이름 수정', true); }; });
+    const nb = box.querySelector('[data-k=notes]');
+    s.notes.forEach((nt, ni) => {
+      const r = document.createElement('div'); r.className = 'row'; r.style.marginTop = '4px';
+      r.innerHTML = '<span class="small" style="width:70px">※ 안내</span><input type="text" data-k="ko"><input type="text" data-k="en" placeholder="영어 (영어 앱)"><button class="btn sm red">삭제</button>';
+      ['ko', 'en'].forEach(k => { const i = r.querySelector('[data-k=' + k + ']'); i.value = nt[k] || ''; i.oninput = () => { nt[k] = i.value; schedChanged('※ 안내 문구 수정', true); }; });
+      r.querySelector('button').onclick = () => { s.notes.splice(ni, 1); schedChanged('※ 안내 문구 삭제'); };
+      nb.appendChild(r);
+    });
+    box.querySelector('[data-a=addnote]').onclick = () => { s.notes.push({ ko: '', en: '' }); schedChanged('※ 안내 문구 추가'); };
+    box.querySelector('[data-a=del]').onclick = () => {
+      if (!confirm('「' + s.title + '」 일정표와 그 일정 ' + n + '개를 지울까요?')) return;
+      d.sources.splice(si, 1); d.items = d.items.filter(it => it.src !== s.id); schedChanged('「' + s.title + '」 일정표 삭제');
+    };
+    sb.appendChild(box);
+  });
+  // 일정 목록
+  const showPast = $('sched-past').checked;
+  const list = d.items.map((it, i) => ({ it, i })).sort((a, b) => a.it.start < b.it.start ? -1 : a.it.start > b.it.start ? 1 : a.i - b.i)
+    .filter(x => showPast || (x.it.end || x.it.start) >= t || x.it.open || !x.it.start);
+  const body = $('sched-body'); body.innerHTML = '';
+  if (!list.length) body.innerHTML = '<div class="empty">' + (d.items.length ? '오늘 이후 일정이 없습니다. (지난 일정 보기를 켜면 지난 일정이 보입니다)' : '일정이 없습니다.') + '</div>';
+  list.forEach(({ it, i }) => body.appendChild(schedRow(it, i)));
+}
+function schedRow(it, i){
+  const d = SC.data, t = scTodayStr();
+  const el = document.createElement('div'); el.className = 'sc-item';
+  const srcOpts = '<option value="">(일정표 없음)</option>' + d.sources.map(s => '<option value="' + esc(s.id) + '">' + esc(s.title) + '</option>').join('');
+  el.innerHTML =
+    '<div class="row"><input type="text" data-k="title" placeholder="일정 이름 (한국어)" style="flex:2;min-width:180px">' +
+      '<input type="date" data-k="start"><input type="time" data-k="st" title="시작 시각 (없으면 비움)"> ~ <input type="date" data-k="end" title="하루짜리면 비움"><input type="time" data-k="et" title="끝 시각 (없으면 비움)">' +
+      '<select data-k="open" title="끝이 정해지지 않은 일정"><option value="">기간·하루</option><option value="after">○○ 이후</option><option value="from">○○ ~ (끝 없음)</option></select>' +
+      '<button class="btn sm red" data-a="del" title="이 일정 삭제">🗑</button></div>' +
+    '<div class="row"><input type="text" data-k="title_en" placeholder="영어 이름 (영어 앱)" style="flex:2;min-width:180px"><button class="btn sm" data-a="auto" title="용어집으로 영어 이름 채우기">↻ 자동</button>' +
+      '<input type="text" data-k="group" placeholder="분류 (예: 성적 관련 일정)"><input type="text" data-k="group_en" placeholder="분류 영어"></div>' +
+    '<div class="row"><input type="text" data-k="note" placeholder="설명 (선택)"><input type="text" data-k="note_en" placeholder="설명 영어 (선택)"><select data-k="src" title="일정표">' + srcOpts + '</select></div>' +
+    '<div class="sc-pv small"></div>';
+  const pv = el.querySelector('.sc-pv');
+  const upd = () => {
+    const ok = /^\d{4}-\d{2}-\d{2}$/.test(it.start);
+    el.classList.toggle('past', ok && (it.end || it.start) < t && !it.open);
+    pv.innerHTML = ok ? '학생 앱: <b>' + esc(SchedParse.fmtRange(it)) + '</b> &nbsp;|&nbsp; 영어 앱: ' + esc(SchedParse.fmtRange(it, 'en')) +
+      ((it.end || it.start) < t && !it.open ? ' &nbsp;<span style="color:#98a2b3">(지난 일정)</span>' : '') +
+      (!String(it.title_en).trim() ? ' &nbsp;<span style="color:#b42318">영어 이름 없음</span>' : '') +
+      (it.end && it.end < it.start ? ' &nbsp;<span style="color:#b42318">끝나는 날이 시작일보다 앞</span>' : '')
+      : '<span style="color:#b42318">시작일을 넣어 주세요</span>';
+  };
+  el.querySelectorAll('[data-k]').forEach(inp => {
+    const k = inp.dataset.k; inp.value = it[k] || '';
+    inp.addEventListener('input', () => { it[k] = inp.value; if (k === 'end' && it.end === it.start && !it.et) { /* 하루짜리 */ } upd(); schedChanged('일정 수정: ' + (it.title || '(이름 없음)'), true); });
+    inp.addEventListener('change', () => { it[k] = inp.value; upd(); schedChanged('일정 수정: ' + (it.title || '(이름 없음)'), true); });
+  });
+  el.querySelector('[data-a=auto]').onclick = () => {
+    const en = SchedParse.autoEn(it.title);
+    if (!en) { toast('용어집에 없는 말이 있어 자동으로 바꾸지 못했습니다. 직접 입력해 주세요'); return; }
+    it.title_en = en; el.querySelector('[data-k=title_en]').value = en; upd(); schedChanged('일정 수정: ' + it.title, true);
+  };
+  el.querySelector('[data-a=del]').onclick = () => { if (!confirm('「' + (it.title || '이름 없는 일정') + '」 일정을 지울까요?')) return; SC.data.items.splice(i, 1); schedChanged('일정 삭제: ' + (it.title || '')); };
+  upd();
+  return el;
+}
+function schedAdd(){
+  if (!SC) return;
+  const src = SC.data.sources.length ? SC.data.sources[SC.data.sources.length - 1].id : '';
+  SC.data.items.push({ src, group: '', group_en: '', title: '', title_en: '', start: scTodayStr(), st: '', end: '', et: '', open: '', note: '', note_en: '' });
+  $('sched-past').checked = true;
+  schedChanged('일정 직접 추가');
+  const last = $('sched-body').querySelector('.sc-item:last-child [data-k=title]');
+  if (last) { last.focus(); last.scrollIntoView({ block: 'center' }); }
+}
+function schedClearPast(){
+  if (!SC) return;
+  const t = scTodayStr();
+  const past = SC.data.items.filter(it => it.start && (it.end || it.start) < t && !it.open);
+  if (!past.length) { toast('지난 일정이 없습니다'); return; }
+  if (!confirm('끝난 일정 ' + past.length + '개를 지울까요? (앱에서는 지난 일정이 흐리게 보이고, 다가오는 일정에는 나오지 않습니다)')) return;
+  SC.data.items = SC.data.items.filter(it => !past.includes(it));
+  const used = new Set(SC.data.items.map(it => it.src));
+  SC.data.sources = SC.data.sources.filter(s => used.has(s.id));
+  schedChanged('지난 일정 ' + past.length + '개 삭제');
+}
+// 끌어다 놓기
+(function(){
+  const dz = document.getElementById('sched-drop');
+  ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
+  dz.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) schedFiles(e.dataTransfer.files); });
+})();
+async function parseSchedFile(file){
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (ext === 'hwp') throw new Error('HWP 파일은 읽을 수 없습니다. 한글에서 다른 이름으로 저장 → HWPX(또는 PDF)로 저장해 올려 주세요.');
+  const buf = await file.arrayBuffer();
+  let rows;
+  if (ext === 'hwpx') { await loadLib(LIBS.jszip); rows = await SchedParse.hwpxToRows(buf, window.JSZip, DOMParser); }
+  else if (ext === 'pdf') {
+    await loadLib(LIBS.pdf);
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = LIBS.pdfWorker;
+    rows = await SchedParse.pdfToRows(buf, window.pdfjsLib);
+    if (!rows.length) throw new Error('PDF에서 글자를 찾지 못했습니다. 스캔(사진) PDF는 읽을 수 없습니다. HWPX로 올려 주세요.');
+  } else throw new Error('HWPX 또는 PDF 파일만 올릴 수 있습니다.');
+  return SchedParse.parseRows(rows, file.name);
+}
+async function schedFiles(files){
+  if (!SC) await openSched();
+  const box = $('sched-up');
+  for (const f of Array.from(files)) {
+    const div = document.createElement('div'); div.className = 'up-item';
+    div.innerHTML = '<b>' + esc(f.name) + '</b> <span class="small">읽는 중...</span>';
+    box.appendChild(div);
+    try { const r = await parseSchedFile(f); showSchedParsed(div, r); }
+    catch (e) { div.classList.add('err'); div.innerHTML = '<b>' + esc(f.name) + '</b><br><span style="color:#b42318">' + esc(e.message || String(e)) + '</span> <button class="btn sm" style="margin-left:6px">닫기</button>'; div.querySelector('button').onclick = () => div.remove(); }
+  }
+}
+// 지금 있는 번역을 다시 씀 (사람이 고친 영어를 다음 학기에도)
+function scMemory(){
+  const m = {};
+  const put = (ko, en) => { ko = String(ko || '').trim(); en = String(en || '').trim(); if (ko && en) m[ko] = en; };
+  SC.data.items.forEach(it => { put(it.title, it.title_en); put(it.group, it.group_en); put(it.note, it.note_en); });
+  SC.data.sources.forEach(s => { put(s.title, s.title_en); s.notes.forEach(n => put(n.ko, n.en)); });
+  Object.keys(SC_NOTE_EN).forEach(k => { if (!m[k]) m[k] = SC_NOTE_EN[k]; });
+  return m;
+}
+function showSchedParsed(div, r){
+  const d = SC.data, mem = scMemory(), t = scTodayStr();
+  const en = s => s ? (mem[s] || SchedParse.autoEn(s)) : '';
+  const items = r.items.map(it => Object.assign({}, it, { title_en: en(it.title), group_en: en(it.group), note_en: en(it.note) }));
+  const notes = r.notes.map(n => ({ ko: n, en: mem[n] || '' }));
+  const noEn = items.filter(x => !x.title_en).length;
+  const hasFuture = d.items.some(it => (it.end || it.start) >= t || it.open);
+  const rn = 'scm' + Math.random().toString(36).slice(2);
+  div.innerHTML = '<div class="row"><b>📄 ' + esc(r.file) + '</b></div>' +
+    '<div class="row" style="margin-top:8px">일정표 이름 <input type="text" data-k="name"></div>' +
+    '<div class="small" style="margin-top:6px">찾은 일정 <b>' + items.length + '</b>개 · ※ 안내 문구 ' + notes.length + '개' + (noEn ? ' · 영어 이름을 직접 넣어야 하는 일정 <b>' + noEn + '</b>개' : '') + '</div>' +
+    (r.warn.length ? '<div class="small" style="color:#b42318;margin-top:4px">⚠ ' + r.warn.map(esc).join('<br>⚠ ') + '</div>' : '') +
+    '<div class="art-list" style="max-height:260px">' + (items.map(it => '<div><b>' + esc(it.title || '(이름 없음)') + '</b> — ' + esc(SchedParse.fmtRange(it)) + (it.group ? ' <span style="color:#98a2b3">[' + esc(it.group) + ']</span>' : '') + (it.note ? ' <span style="color:#667085">· ' + esc(it.note) + '</span>' : '') + (it.title_en ? '' : ' <span style="color:#b42318">영어 없음</span>') + '</div>').join('') || '없음') +
+      (notes.length ? '<div style="margin-top:6px;color:#667085">' + notes.map(n => '※ ' + esc(n.ko)).join('<br>') + '</div>' : '') + '</div>' +
+    (r.skipped.length ? '<details class="small" style="margin-top:6px"><summary>날짜가 없어 넘긴 줄 ' + r.skipped.length + '개 (일정이 빠졌는지 확인)</summary>' + r.skipped.map(esc).join('<br>') + '</details>' : '') +
+    '<div class="small" style="margin-top:8px;line-height:1.9">' +
+      '<label><input type="radio" name="' + rn + '" value="replace"> 지금 있는 일정을 <b>모두 지우고</b> 이 파일 일정으로 바꾸기 (새 학기 일정표)</label><br>' +
+      '<label><input type="radio" name="' + rn + '" value="add"> 지금 일정은 두고 <b>더하기</b> (이름이 같은 일정표가 있으면 그 일정표만 바꿈)</label></div>' +
+    '<div class="small" style="color:#475467">※ 원본 파일과 날짜가 맞는지 꼭 확인해 주세요. 반영한 뒤 아래 <b>일정 목록</b>에서 하나씩 고칠 수 있습니다.</div>' +
+    '<div class="row" style="margin-top:8px"><span style="flex:1"></span><button class="btn sm" data-a="cancel">취소</button><button class="btn blue sm" data-a="ok">반영</button></div>';
+  const nm = div.querySelector('[data-k=name]'); nm.value = r.title;
+  const radios = div.querySelectorAll('input[type=radio]');
+  (hasFuture ? radios[1] : radios[0]).checked = true;
+  div.querySelector('[data-a=cancel]').onclick = () => div.remove();
+  div.querySelector('[data-a=ok]').onclick = () => {
+    if (!items.length) { toast('반영할 일정이 없습니다'); return; }
+    const title = nm.value.trim() || r.title;
+    const mode = radios[0].checked ? 'replace' : 'add';
+    if (mode === 'replace' && d.items.length && !confirm('지금 있는 일정 ' + d.items.length + '개를 모두 지우고 이 파일 일정 ' + items.length + '개로 바꿀까요?')) return;
+    const src = { id: 's' + Date.now().toString(36), title, title_en: mem[title] || en(title), file: r.file, notes };
+    if (mode === 'replace') { d.sources = []; d.items = []; }
+    else {
+      const old = d.sources.find(s => normName(s.title) === normName(title));
+      if (old) { d.sources = d.sources.filter(s => s !== old); d.items = d.items.filter(it => it.src !== old.id); }
+    }
+    d.sources.push(src);
+    items.forEach(it => d.items.push(Object.assign({ src: src.id }, it)));
+    schedChanged('「' + title + '」 일정 ' + items.length + '개 반영 (' + (mode === 'replace' ? '전체 바꿈' : '더함') + ')');
+    div.innerHTML = '✔ <b>' + esc(title) + '</b> 일정 ' + items.length + '개를 반영했습니다. 아래 목록을 확인한 뒤 저장하기에서 <b>schedule.json</b>을 내려받아 올려 주세요.';
+    setTimeout(() => div.remove(), 8000);
+  };
+}
+function downloadSched(){
+  if (!SC) return;
+  SC.data.updated = scTodayStr();
+  download('schedule.json', JSON.stringify(SC.data, null, 1), 'application/json');
+  toast('schedule.json을 내려받았습니다. GitHub에 올려 주세요');
+}
+
+authStart();
 </script>
 </body>
 </html>
