@@ -341,6 +341,8 @@
   .sc-mon { font-size: 12px; font-weight: 800; color: var(--text); margin: 12px 0 2px; padding-left: 8px; border-left: 3px solid var(--orange); }
   .sc-foot { font-size: 10.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
   .sc-ans .sc-row { padding: 6px 0; }
+  .sc-pre { background: #f4f7ff; border-left: 4px solid var(--blue); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+  .sc-pre .sc-row { padding: 6px 0; }
   .sc-ans .sc-dd { min-width: 46px; }
 
   .notice {
@@ -1657,10 +1659,10 @@
       <table>
         <tr><th>Category</th><th colspan="2">During semester</th><th colspan="2">During vacation</th></tr>
         <tr><th></th><th>Weekdays</th><th>Sat·Sun·holidays</th><th>Weekdays</th><th>Sat·Sun·holidays</th></tr>
-        <tr><td>'NEW' SQUARE (4F)</td><td>09:00~18:00</td><td>Closed</td><td>09:00~16:00</td><td>Closed</td></tr>
+        <tr><td>'NEW' SQUARE (4F)</td><td>09:00~18:00</td><td>Closed</td><td>10:00~17:00</td><td>Closed</td></tr>
         <tr><td>QUIET STUDY ZONE (4F)</td><td>09:00~23:00</td><td>09:00~23:00</td><td>09:00~21:00</td><td>09:00~21:00</td></tr>
-        <tr><td>Reading room (5F)</td><td>09:00~18:00</td><td>Closed</td><td>09:00~16:00</td><td>Closed</td></tr>
-        <tr><td>Reference room (6F)</td><td>09:00~18:00</td><td>Closed</td><td>09:00~16:00</td><td>Closed</td></tr>
+        <tr><td>Reading room (5F)</td><td>09:00~18:00</td><td>Closed</td><td>10:00~17:00</td><td>Closed</td></tr>
+        <tr><td>Reference room (6F)</td><td>09:00~18:00</td><td>Closed</td><td>10:00~17:00</td><td>Closed</td></tr>
       </table>
     </div>
 
@@ -1801,7 +1803,7 @@
     <div class="section-title"><span class="icon" style="background:#e0f7f6">📖</span>4. 'NEW' SQUARE</div>
     <div class="info-row"><span class="info-label">Location</span><span>Ilhan New Memorial Hall 4F</span></div>
     <div class="info-row"><span class="info-label">During semester</span><span>09:00 ~ 18:00</span></div>
-    <div class="info-row"><span class="info-label">During vacation</span><span>09:00 ~ 16:00</span></div>
+    <div class="info-row"><span class="info-label">During vacation</span><span>10:00 ~ 17:00</span></div>
     <div class="info-row"><span class="info-label">Facilities</span><span>Café 1847, DIGITAL INFORMATION ZONE, WILLOW THEATER, DVD ZONE</span></div>
   </div>
 
@@ -1816,9 +1818,9 @@
 
  <div class="card">
     <div class="section-title"><span class="icon" style="background:#fff8e1">🍽️</span>6. Cafeterias</div>
-    <div class="info-row"><span class="info-label">Location</span><span>Student Union Building 2F, 3F</span></div>
-    <div class="info-row"><span class="info-label">Faculty & staff cafeteria</span><span>3F / 11:30 ~ 13:30 (year-round)</span></div>
-    <div class="info-row"><span class="info-label">Student cafeteria</span><span>2F / 11:00 ~ 14:00 (during semester)</span></div>
+    <div class="info-row"><span class="info-label">Location</span><span>Student Union Building 1F, 2F</span></div>
+    <div class="info-row"><span class="info-label">Faculty & staff cafeteria</span><span>Student Union 2F / 11:30 ~ 13:30</span></div>
+    <div class="info-row"><span class="info-label">Student cafeteria</span><span>Student Union 1F / 11:00 ~ 15:00</span></div>
     <div class="notice" style="font-size:11px">The student cafeteria serves Korean food and snacks</div>
 
     <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
@@ -1845,12 +1847,12 @@
       <div class="facility-card">
         <div class="f-icon">☕</div>
         <div class="f-name">On-campus café (1847)</div>
-        <div class="f-info">Ilhan New Memorial Hall (Bldg 7) 4F<br>During semester 09:00~18:00<br>During vacation 09:00~16:00</div>
+        <div class="f-info">Ilhan New Memorial Hall (Bldg 7) 4F<br>During semester 09:00~18:00<br>During vacation 10:00~17:00</div>
       </div>
       <div class="facility-card">
         <div class="f-icon">🏪</div>
         <div class="f-name">Convenience store</div>
-        <div class="f-info">Bldg 5, 1F<br>During semester 08:30~18:00<br>During vacation 09:00~15:00</div>
+        <div class="f-info">Bldg 5–6 (Student Union side)<br>Open 24 hours<br>(unstaffed at night)</div>
       </div>
       <div class="facility-card">
         <div class="f-icon">💪</div>
@@ -2759,7 +2761,12 @@
   "end": "18:00",
   "vacStart": "09:30",
   "vacEnd": "15:30",
-  "vacations": []
+  "vacations": [
+   {
+    "from": "2026-12-21",
+    "to": "2027-03-01"
+   }
+  ]
  },
  "tuition": {
   "term": "1st semester 2026",
@@ -3590,7 +3597,7 @@
    "점심",
    "저녁"
   ],
-  "answer": "🍔 <strong style=\"font-size:14.5px; color:var(--orange);\">Grumble... you must be really hungry! 🤤<\/strong><br><br><div style=\"background:#fff7f0; padding:14px; border-radius:12px; border-left:4px solid var(--orange); margin-bottom:10px; line-height:1.7; color:#333;\">You can't study on an empty stomach! Here are the campus hot spots (?) for cafeterias and the convenience store!<br><br>🍛 <strong>Student cafeteria (Korean food/snacks):<\/strong> Bldg 4 (Student Union Building) 2F <br><span style=\"color:#666; font-size:11.5px;\">▶ Open 11:00 ~ 14:00 during semester<\/span><br>🍱 <strong>Staff cafeteria:<\/strong> Bldg 4 (Student Union Building) 3F <br><span style=\"color:#666; font-size:11.5px;\">▶ Open 11:30 ~ 13:30 year-round<\/span><br>🏪 <strong>Convenience store:<\/strong> Bldg 5, 1F <br><span style=\"color:#666; font-size:11.5px;\">▶ During semester 08:30 ~ 18:00 (until 15:00 during vacation)<\/span><\/div>"
+  "answer": "🍔 <strong style=\"font-size:14.5px; color:var(--orange);\">Grumble... you must be really hungry! 🤤<\/strong><br><br><div style=\"background:#fff7f0; padding:14px; border-radius:12px; border-left:4px solid var(--orange); margin-bottom:10px; line-height:1.7; color:#333;\">You can't study on an empty stomach! Here are the campus hot spots (?) for cafeterias and the convenience store!<br><br>🍛 <strong>Student cafeteria (Korean food/snacks):<\/strong> Student Union Building 1F <br><span style=\"color:#666; font-size:11.5px;\">▶ 11:00 ~ 15:00 (hours vary by corner)<\/span><br>🍱 <strong>Staff cafeteria:<\/strong> Student Union Building 2F <br><span style=\"color:#666; font-size:11.5px;\">▶ 11:30 ~ 13:30<\/span><br>🏪 <strong>Convenience store:<\/strong> Bldg 5–6 (Student Union side) <br><span style=\"color:#666; font-size:11.5px;\">▶ Open 24 hours (unstaffed at night)<\/span><\/div>"
  },
  {
   "keywords": [
@@ -3690,7 +3697,7 @@
    "점심뭐야",
    "학식"
   ],
-  "answer": "🍱 <strong style=\"font-size:14.5px; color:var(--orange);\">Wondering about today's cafeteria menu?<\/strong><br><br>Tap the buttons below to see this week's detailed menus for the student and staff cafeterias. 🤤<br><br><div style=\"display:flex; gap:8px; margin-top:8px;\"><a href=\"https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=2\" target=\"_blank\" style=\"flex:1; display:flex; justify-content:center; align-items:center; gap:6px; background:#fff0e6; color:var(--orange); border:1px solid #ffe0cc; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; text-decoration:none; box-shadow:0 2px 6px rgba(242,101,34,0.15);\">🍱 Student menu<\/a><a href=\"https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=1\" target=\"_blank\" style=\"flex:1; display:flex; justify-content:center; align-items:center; gap:6px; background:#e0f7f6; color:var(--teal); border:1px solid #bdf0ed; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; text-decoration:none; box-shadow:0 2px 6px rgba(43,191,179,0.15);\">🍲 Staff menu<\/a><\/div>"
+  "answer": "🍱 <strong style=\"font-size:14.5px; color:var(--orange);\">Wondering about today's cafeteria menu?<\/strong><br><br>Tap the buttons below to see this week's detailed menus for the student and staff cafeterias. 🤤<br><br>📍 <strong>Student cafeteria:<\/strong> Student Union 1F, 11:00~15:00 (varies by corner)<br>📍 <strong>Staff cafeteria:<\/strong> Student Union 2F, 11:30~13:30<br><br><div style=\"display:flex; gap:8px; margin-top:8px;\"><a href=\"https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=2\" target=\"_blank\" style=\"flex:1; display:flex; justify-content:center; align-items:center; gap:6px; background:#fff0e6; color:var(--orange); border:1px solid #ffe0cc; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; text-decoration:none; box-shadow:0 2px 6px rgba(242,101,34,0.15);\">🍱 Student menu<\/a><a href=\"https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=1\" target=\"_blank\" style=\"flex:1; display:flex; justify-content:center; align-items:center; gap:6px; background:#e0f7f6; color:var(--teal); border:1px solid #bdf0ed; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; text-decoration:none; box-shadow:0 2px 6px rgba(43,191,179,0.15);\">🍲 Staff menu<\/a><\/div>"
  },
  {
   "keywords": [
@@ -4194,7 +4201,7 @@
    "메뉴",
    "학생식당"
   ],
-  "answer": "🍽️ <strong>Cafeterias<\/strong><br>• <strong>Student cafeteria:<\/strong> Bldg 4 (Student Union Building) 2F / 11:00~14:00 (during semester)<br>• <strong>Staff cafeteria:<\/strong> Bldg 4 3F / 11:30~13:30 (year-round)"
+  "answer": "🍽️ <strong>Cafeterias<\/strong><br>• <strong>Student cafeteria:<\/strong> Student Union Building 1F / 11:00~15:00 (hours vary by corner)<br>• <strong>Staff cafeteria:<\/strong> Student Union Building 2F / 11:30~13:30"
  },
  {
   "keywords": [
@@ -4437,6 +4444,28 @@
    "길찾기"
   ],
   "answer": "🗺️ <strong>Main campus buildings<\/strong><br><br>• <strong>Bldg 1–3:<\/strong> Department offices and classrooms<br>• <strong>Bldg 4 (Student Union Building):<\/strong> Student cafeteria, Wellness Station, Employment Support Office<br>• <strong>Bldg 5–6:<\/strong> Department offices, Healing Café (Bldg 5, 1F)<br>• <strong>Bldg 7 (Ilhan New Memorial Hall):<\/strong> Library, Café 1847<br>• <strong>Bldg 8 (Yu Jae-ra Hall):<\/strong> President's Office, Office of Academic Affairs, Office of Admissions & Student Affairs and other administrative offices<br><button onclick=\"showTab('campus', document.querySelector('.tab-btn[onclick*=\\'campus\\']'))\" style=\"margin-top:10px; padding:8px 14px; border-radius:15px; background:var(--blue); color:#fff; border:none; cursor:pointer; font-size:11.5px; font-weight:700; box-shadow:0 2px 8px rgba(26,63,168,0.2);\">🗺️ Go to the Campus tab<\/button>"
+ },
+ {
+  "keywords": [
+   "유한아트홀",
+   "아트홀",
+   "본관",
+   "art hall",
+   "main building"
+  ],
+  "answer": "🏛️ <strong>Main building · Yuhan Art Hall<\/strong><br><br>• The main building is <strong>Yu Jae-ra Hall (Bldg 8)<\/strong>.<br>• <strong>Yuhan Art Hall<\/strong> is in Yu Jae-ra Hall."
+ },
+ {
+  "keywords": [
+   "도서관방학",
+   "도서관 방학",
+   "카페방학",
+   "카페 방학",
+   "카페1847방학",
+   "library vacation",
+   "cafe vacation"
+  ],
+  "answer": "📖 <strong>Vacation hours<\/strong><br><br>• 'NEW' SQUARE (incl. Café 1847), 4F: weekdays 10:00~17:00<br>• Reading rooms 5F·6F: weekdays 10:00~17:00<br>• QUIET STUDY ZONE 4F: 09:00~21:00 (every day)"
  }
 ]
 </script>
@@ -4767,7 +4796,11 @@ function showWellnessClosedModal() {
 // 특별 운영일: 월·금이지만 예외적으로 운영하는 날
 const BF_SPECIAL_OPEN = new Set(CFG.breakfast.specialOpen || []);
 
+// 방학 기간(운영 설정의 '방학 기간')에는 천원의 아침밥도 운영하지 않음 (특별 운영일은 예외)
+function bfVacation() { const d = cfgToday(); return wlIsVacation(d) && !BF_SPECIAL_OPEN.has(d); }
+
 function isBreakfastOpen() {
+  if (bfVacation()) return false;
   const now = new Date();
   const day = now.getDay(); // 0=일,1=월,2=화,3=수,4=목,5=금,6=토
   const hour = now.getHours();
@@ -4797,7 +4830,13 @@ function isBreakfastSoldOut() {
 
 function showBreakfastClosedModal() {
   const m = document.getElementById('breakfast-closed-modal');
-  if (m) m.style.display = 'flex';
+  if (!m) return;
+  if (bfVacation()) {
+    const box = m.firstElementChild.children;
+    box[1].textContent = 'Closed for vacation';
+    box[2].innerHTML = 'The 1,000-Won Breakfast does not run during the vacation.<br>The schedule for the semester will be announced separately.';
+  }
+  m.style.display = 'flex';
 }
 
 function showBreakfastSoldOutModal() {
@@ -5210,7 +5249,7 @@ function findEnhancedAnswer(userInput) {
     const menuKeywords = ['메뉴', '식단', '오늘학식', '학식', '밥뭐야', '점심', '식당', 'menu', 'mealplan'];
     if (menuKeywords.some(kw => text.includes(kw))) {
         return '🍱 <strong style="font-size:14.5px; color:var(--orange);">Wondering about today’s cafeteria menu?</strong><br><br>' +
-               'Tap the buttons below to see this week\'s detailed menus for the student and staff cafeterias. 🤤<br><br>' +
+               'Tap the buttons below to see this week\'s detailed menus for the student and staff cafeterias. 🤤<br><br>📍 <strong>Student cafeteria:<\/strong> Student Union 1F, 11:00~15:00 (varies by corner)<br>📍 <strong>Staff cafeteria:<\/strong> Student Union 2F, 11:30~13:30<br><br>' +
                '<div style="display:flex; gap:8px; margin-top:8px;">' +
                '<a href="https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=2" target="_blank" style="flex:1; display:flex; justify-content:center; align-items:center; gap:6px; background:#fff0e6; color:var(--orange); border:1px solid #ffe0cc; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; text-decoration:none; box-shadow:0 2px 6px rgba(242,101,34,0.15);">🍱 Student menu</a>' +
                '<a href="https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=1" target="_blank" style="flex:1; display:flex; justify-content:center; align-items:center; gap:6px; background:#e0f7f6; color:var(--teal); border:1px solid #bdf0ed; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; text-decoration:none; box-shadow:0 2px 6px rgba(43,191,179,0.15);">🍲 Staff menu</a>' +
@@ -5412,10 +5451,10 @@ const SCHED_LANG = 'en';             // 영어 앱: 영어 제목·영어 날짜
 const SCHED_TXT = {
   ko: { head: '학사일정', upcoming: '다가오는 일정', none: '앞으로 예정된 일정이 없습니다.', all: '월별 전체 일정 보기', fold: '접기',
         now: '진행 중', past: '지난 일정', src: '출처', ans: '📅 학사일정 안내', more: '전체 일정은 학사안내 탭 맨 위 「학사일정」에서 볼 수 있어요.',
-        gen: '다가오는 주요 학사일정입니다.', ym: (y, m) => y + '년 ' + m + '월' },
+        gen: '다가오는 주요 학사일정입니다.', ym: (y, m) => y + '년 ' + m + '월', pre: '📅 관련 학사일정' },
   en: { head: 'Academic Schedule', upcoming: 'Coming up', none: 'No upcoming dates.', all: 'View all dates by month', fold: 'Hide',
         now: 'Now', past: 'Past', src: 'Source', ans: '📅 Academic schedule', more: 'See the full list under <b>Academic Schedule</b> at the top of the <b>Academics</b> tab.',
-        gen: 'Here are the upcoming academic dates.', ym: (y, m) => ['January','February','March','April','May','June','July','August','September','October','November','December'][m - 1] + ' ' + y }
+        gen: 'Here are the upcoming academic dates.', pre: '📅 Related dates', ym: (y, m) => ['January','February','March','April','May','June','July','August','September','October','November','December'][m - 1] + ' ' + y }
 };
 const ST = SCHED_TXT[SCHED_LANG];
 let SCHED = null, _schedP = null;
@@ -5467,6 +5506,12 @@ function scNotes() {
   const out = [];
   (SCHED.sources || []).forEach(s => (s.notes || []).forEach(n => { const t = SCHED_LANG === 'en' && n.en ? n.en : n.ko; if (t && !out.includes(t)) out.push(t); }));
   return out;
+}
+// 챗봇 답변에는 답한 일정과 관계있는 ※ 안내만 (예: 휴학 질문에 '강의평가·성적열람' 안내는 빼고, '일정 변경 가능' 안내는 늘 붙임)
+function scNotesFor(list) {
+  const words = new Set();
+  list.forEach(it => String(it.title || '').split(/[\s·,()‧\/]+/).forEach(w => { w = w.replace(/(기간|신청기간|신청)$/, ''); if (w.length >= 2) words.add(w); }));
+  return scNotes().filter(t => /변경/.test(t) || [...words].some(w => t.includes(w)));
 }
 function renderSched() {
   const card = document.getElementById('sched-card'), box = document.getElementById('schedBox');
@@ -5524,14 +5569,15 @@ const SCHED_TOPICS = [
   [/course registration|registration|register for|sign up for (course|class)/i, /수강신청/, 1], [/change period|add.?drop/i, /정정/, 1],
   [/first day|semester start|start of (the )?semester|classes (start|begin)|semester begin/i, /개강/], [/vacation|break/i, /방학/]
 ];
-const SCHED_WHEN = /언제|기간|날짜|며칠|몇\s*일|일정|부터|까지|마감|시작|끝나|요일|몇\s*시|\bwhen\b|\bdate|period|deadline|schedule|what day|start|end/i;
-const SCHED_OTHER = /얼마|금액|방법|어떻게|어디|장소|위치|전화|연락처|서류|조건|자격|기준|요건|결석|공결|범위|불참|못\s*(보|가|봐)|대체|학점|제출|양식|신청서|\bhow\b|where|much|document|require|absen|credit/i;
+// 날짜만 묻는 말 ('기간·까지·부터'는 "휴학 기간", "몇 학기까지"처럼 날짜가 아닌 뜻도 있어 넣지 않음)
+const SCHED_WHEN = /언제|날짜|며칠|몇\s*일(?!\s*(동안|간|이내))|일정|마감|요일|몇\s*시|\bwhen\b|\bdates?\b|deadline|what day/i;
+const SCHED_OTHER = /얼마|금액|방법|어떻게|어디|장소|위치|전화|연락처|서류|조건|자격|기준|요건|절차|결석|공결|범위|불참|못\s*(보|가|봐)|대체|학점|제출|양식|신청서|몇\s*학기|몇\s*번|횟수|최대|최소|가능|\bhow\b|where|much|document|require|absen|credit|procedure|process/i;
 const SCHED_GENERIC = /학사\s*일정|학사\s*달력|학사력|주요\s*일정|다가오는\s*일정|academic\s*(calendar|schedule)|upcoming/i;
-function scMatch(q) {
+function scMatch(q, any) {   // any: '언제' 같은 말이 없어도 주제만 맞으면 (날짜 먼저 보여 주기용)
   const items = (SCHED && SCHED.items) || [];
   const qn = q.replace(/\s+/g, '');
   const when = SCHED_WHEN.test(q);
-  const topics = SCHED_TOPICS.filter(([qr, , w]) => qr.test(q) && (!w || when));
+  const topics = SCHED_TOPICS.filter(([qr, , w]) => qr.test(q) && (any || !w || when));
   const scored = items.map(it => {
     const t = (it.title || '').replace(/\s+/g, ''), g = (it.group || '').replace(/\s+/g, '');
     let sc = 0;
@@ -5543,15 +5589,15 @@ function scMatch(q) {
   const max = Math.max(...scored.map(x => x.sc));
   return scored.filter(x => x.sc === max).map(x => x.it).sort((a, b) => a.start < b.start ? -1 : 1).slice(0, 6);
 }
-async function schedAnswer(q) {
+async function schedAnswer(q, force) {   // force: 주제만 맞으면 일정으로 답함 (챗봇 답변이 그 주제를 다루지 않을 때)
   const quick = SCHED_TOPICS.some(([qr]) => qr.test(q)) || SCHED_GENERIC.test(q);
   if (!quick) return '';
   await loadSched();
   if (!SCHED || !SCHED.items.length) return '';
   const today = scToday();
-  let list = scMatch(q), head = '';
+  let list = scMatch(q, !!force), head = '';
   if (list.length) {
-    if (!SCHED_WHEN.test(q) && SCHED_OTHER.test(q)) return '';   // 방법·장소·금액 질문은 기존 안내로
+    if (!force && !SCHED_WHEN.test(q) && SCHED_OTHER.test(q)) return '';   // 방법·장소·금액 질문은 기존 안내로
   } else if (SCHED_GENERIC.test(q) && !SCHED_OTHER.test(q)) {
     list = scUpcoming(5); head = '<div style="margin-bottom:6px">' + ST.gen + '</div>';
     if (!list.length) return '';
@@ -5561,8 +5607,26 @@ async function schedAnswer(q) {
   return '<div class="sc-ans"><strong>' + ST.ans + '</strong><br>' + head +
     list.map(it => scRow(it, today)).join('') +
     '<div class="sc-foot">' + (srcs.length ? ST.src + ': ' + srcs.map(cbEsc).join(' · ') + '<br>' : '') +
-    scNotes().map(t => '※ ' + cbEsc(t)).join('<br>') + '</div>' +
+    scNotesFor(list).map(t => '※ ' + cbEsc(t)).join('<br>') + '</div>' +
     '<div class="sc-foot">' + ST.more + '</div></div>';
+}
+// 휴학·수강신청처럼 날짜가 있는 주제를 '방법·절차' 등으로 물으면, 답변 맨 위에 관련 일정을 먼저 보여 줌
+async function schedPrefix(q) {
+  if (!SCHED_TOPICS.some(([qr]) => qr.test(q))) return '';
+  await loadSched();
+  if (!SCHED || !SCHED.items.length) return '';
+  const list = scMatch(q, true);
+  if (!list.length) return '';
+  const today = scToday();
+  let show = list.filter(it => scEnd(it) >= today || it.open).slice(0, 3);
+  if (!show.length) show = [list.slice().sort((a, b) => scEnd(a) < scEnd(b) ? 1 : -1)[0]];   // 다가오는 일정이 없으면 가장 최근 지난 일정
+  const srcIds = [...new Set(show.map(it => it.src))];
+  const srcs = (SCHED.sources || []).filter(s => srcIds.includes(s.id)).map(s => SCHED_LANG === 'en' && s.title_en ? s.title_en : s.title);
+  // 일정 이름의 주제어 (예: '휴학‧복학 신청기간' → 휴학, 복학): 챗봇 답변이 이 주제를 다루는지 확인용
+  const words = new Set();
+  list.forEach(it => String(it.title || '').split(/[\s·,()‧\/]+/).forEach(w => { w = w.replace(/(신청기간|기간|신청)$/, ''); if (w.length >= 2 && !/학년도|학기$|^\d/.test(w)) words.add(w); }));
+  return { words: [...words], html: '<div class="sc-pre"><strong>' + ST.pre + '</strong>' + show.map(it => scRow(it, today)).join('') +
+    (srcs.length ? '<div class="sc-foot">' + ST.src + ': ' + srcs.map(cbEsc).join(' · ') + '</div>' : '') + '</div>' };
 }
 window.addEventListener('load', () => { loadSched().then(renderSched); });
 
@@ -5599,6 +5663,7 @@ const RuleSearch = (function () {
     '장애학생': ['장애대학생', '장애학생'], '장애': ['장애대학생', '장애'], '상담': ['상담'], '비밀': ['비밀'], '봉사': ['사회봉사', '봉사'],
     '원격': ['원격'], '온라인수업': ['원격'], '사이버': ['원격'], '캡스톤': ['캡스톤디자인'], '강의평가': ['강의평가'], '게시물': ['게시물'], '포스터': ['게시물'],
     '조기취업': ['조기취업'], '취업했': ['조기취업', '취업'], '지도교수': ['지도교수'], '계절학기': ['계절학기'], '수강정정': ['수강신청', '정정'],
+    '군휴학': ['군입대휴학', '군입대'], '졸업요건': ['졸업자격'], '졸업조건': ['졸업자격'],
   };
   const RULE_STOP = new Set(['어떻게','어떻게해','어떻게돼','뭐야','뭐예요','무엇','알려줘','알려주세요','궁금해요','궁금','하나요','되나요','돼요','할수','있어','있나요','있어요','하면','받으면','하고','싶어','싶어요','싶은데','몇','번','까지','되면','안','못','이','그','저','좀','제','저는','나','내가','수','것','때','경우','관련','규정','방법','가능','가능해','가능한가요','이상','이상이어야','해야','해','돼','되','하려면','려면','받아','받으려면','같이','다른','어디','어디에','언제','누가','왜','진짜','혹시','학교','학교에서','대학']);
   // 낱말 끝의 조사·어미를 한 번만 뗌 (두 번 떼면 '전과하고'→'전과'→'전'처럼 망가짐)
@@ -5630,7 +5695,24 @@ const RuleSearch = (function () {
     return df ? Math.log(1 + RULES._n / df) : 0;
   }
   // 질문을 꾸미는 낱말: 무엇에 대한 질문인지 정하지 못하므로 가중치를 낮춤
-  const ASKWORD = new Set(['종류','기간','방법','절차','기준','대상','신청','자격','조건','서류','범위','내용','횟수','시기','기한','최대','최소','필요','인정','지원','규칙','수칙']);
+  const ASKWORD = new Set(['종류','기간','방법','절차','기준','대상','신청','자격','조건','서류','범위','내용','횟수','시기','기한','최대','최소','필요','인정','지원','규칙','수칙','요건','마감','일정','날짜','신청서']);
+  // 붙여 쓴 질문(휴학절차·휴학신청방법)에서 뒤에 붙은 '묻는 말'을 떼어 냄
+  const ASK_SUFFIX = ['신청서','절차','방법','기간','서류','조건','기준','요건','자격','신청','일정','날짜','종류','대상','횟수','기한','마감'];
+  const ASK_KEEP = new Set(['수강신청','이의신청','재이의신청','휴학원서']);
+  function splitAsk(c, RULES) {
+    const parts = [];
+    let w = c, moved = true;
+    while (moved && !idf(RULES, w)) {          // 낱말 전체가 규정에 있으면(예: 수강신청, 휴학신청) 더 자르지 않음
+      moved = false;
+      for (const sfx of ASK_SUFFIX) {
+        if (w.length - sfx.length >= 2 && w.endsWith(sfx)) { parts.unshift(sfx); w = w.slice(0, -sfx.length); moved = true; break; }
+      }
+    }
+    if (!parts.length) return null;
+    // 남은 말이 '휴학신청'처럼 묻는 말로 끝나면 앞말(휴학)로 찾음 (수강신청·이의신청처럼 한 낱말인 것은 그대로)
+    if (!ASK_KEEP.has(w)) for (const sfx of ASK_SUFFIX) if (w.length - sfx.length >= 2 && w.endsWith(sfx) && idf(RULES, w.slice(0, -sfx.length))) { parts.unshift(sfx); w = w.slice(0, -sfx.length); break; }
+    return [w].concat(parts);
+  }
   const GENERIC = /^(목적|정의|적용범위|기타|시행세칙|용어의 정의|위원회|구성|운영|기능)$/;
 
   function searchRules(q, RULES, n) {
@@ -5641,21 +5723,31 @@ const RuleSearch = (function () {
     const all = [];
     toks.forEach(t => {
       const c = t.replace(/\s+/g, '');
+      const sp = c.length >= 3 ? splitAsk(c, RULES) : null;
+      if (sp) { sp.forEach(x => all.push(x)); return; }
       if (idf(RULES, c) || c.length < 3) { all.push(t); return; }
-      for (let k = c.length - 1; k >= 2; k--) { const tail = c.slice(-k), head = c.slice(0, c.length - k);
-        if (idf(RULES, tail)) { all.push(tail); if (head.length >= 2 && idf(RULES, head)) all.push(head); return; } }
+      // 앞쪽(주제어)부터 가장 길게 규정에 있는 조각을 찾고, 남은 뒤쪽도 규정에 있으면 함께 찾음
+      //  (예전: 뒤쪽을 먼저 골라 '휴학절차'→'학절차'(편입학절차)처럼 주제가 바뀌는 문제가 있었음)
+      for (let k = c.length - 1; k >= 2; k--) { const head = c.slice(0, k), tail = c.slice(k);
+        if (idf(RULES, head)) { all.push(head); if (tail.length >= 2 && idf(RULES, tail)) all.push(tail); return; } }
+      for (let k = c.length - 1; k >= 3; k--) { const tail = c.slice(-k); if (idf(RULES, tail)) { all.push(tail); return; } }
     });
     const W = [...new Set(all)].map(t => { const c = t.replace(/\s+/g, ''); return { t, c, w: idf(RULES, c) * (ASKWORD.has(c) ? 0.35 : 1) }; });
     const totalW = W.reduce((x, y) => x + y.w, 0) || 1;
+    // 주제어(묻는 말이 아닌 낱말): 질문에 주제어가 있으면 그중 하나라도 들어 있는 조문만 고름
+    //  → '휴학 절차'에 '절차'만 맞는 다른 규정(편입학절차 등)이 붙지 않게 함
+    const CORE = W.filter(x => x.w > 0 && !ASKWORD.has(x.c));
     const res = [];
     RULES.forEach(a => {
       if (a.deleted) return;
+      if (CORE.length && !CORE.some(({ t, c }) => a._t.includes(c) || a._x.includes(t) || a._r.includes(c))) return;
+      const coreHead = !CORE.length || CORE.some(({ c }) => a._t.includes(c) || a._r.includes(c));
       let s = 0, hit = 0, got = 0;
       W.forEach(({ t, w, c }) => {
         if (!w) return;
         const inTitle = a._t.includes(c), cnt = a._x.split(t).length - 1, inReg = a._r.includes(c);
         let v = 0;
-        if (inTitle) v += 8;
+        if (inTitle && (coreHead || !ASKWORD.has(c))) v += 8;   // '절차'만 제목에 맞는 다른 규정은 제목 점수 없음
         if (cnt) v += Math.min(cnt, 4);
         if (inReg) v += 3;
         if (v) { s += v * w; hit++; got += w; }
@@ -5790,6 +5882,7 @@ async function cbSend() {
         let finalAnswer = '';
         let kbPath = false;   // 일반 안내(챗봇 답변) 경로인지
         const schedAns = (/천원\s*매점/.test(q) || isW) ? '' : await schedAnswer(q);   // 학사일정(날짜) 질문
+        let fromKb = false;   // 챗봇 답변·규정으로 답한 경우 (관련 일정을 맨 위에 붙임)
 
         if(/천원\s*매점|1,?000[- ]?won store|thousand[- ]won store/i.test(q)) {
             finalAnswer = STORE_ON ? await storeAnswerHtml() : storeOffHtml();
@@ -5831,7 +5924,9 @@ async function cbSend() {
         } else if (q.includes("천원") || q.includes("아침밥") || q.includes("조식") || /breakfast/i.test(q)) {
 
             // 운영시간 외 체크
-            if (!isBreakfastOpen()) {
+            if (bfVacation()) {
+                finalAnswer = '<div class="cb-warn">🍙 <strong>Closed for vacation</strong><br>The 1,000-Won Breakfast does not run during the vacation.<br>The schedule for the semester will be announced separately.</div>';
+            } else if (!isBreakfastOpen()) {
                 finalAnswer = `
                 <div style="background:#fff7ed; padding:14px; border-radius:12px; border-left:4px solid #f97316; text-align:center;">
                     <div style="font-size:36px; margin-bottom:8px;">🍙</div>
@@ -5887,6 +5982,7 @@ async function cbSend() {
             finalAnswer = findEnhancedAnswer(q);
             kbPath = true;
         }
+        fromKb = kbPath;
 
         // ── 5. 규정 원문: 앱에서 못 찾았으면 규정으로 대신 답함 ──
         if (kbPath && RULES_ON && finalAnswer.includes('정확히 찾지 못했어요')) {
@@ -5895,6 +5991,21 @@ async function cbSend() {
             if (hits.length) {
                 finalAnswer = '🤔 앱 안내에서는 정확한 답을 찾지 못했지만, <strong>관련 규정</strong>을 찾았어요.<br><br>' + ruleCardHtml(hits, true);
                 kbPath = false;   // 아래 '덧붙이기'는 하지 않음
+            }
+        }
+
+        // ── 천원의 아침밥·천원매점은 학기 중 운영 (일정 별도 공지) ──
+        if (/천원|아침밥|조식|breakfast/i.test(q) && finalAnswer !== STORE_OFF_MSG && !String(finalAnswer).includes(STORE_OFF_MSG) && !bfVacation()) finalAnswer += '<div class="sc-foot" style="margin-top:8px;">ℹ️ The 1,000-won breakfast and 1,000-won store run during the semester. The schedule will be announced separately.</div>';
+
+        // ── 5-2. 날짜가 있는 주제(휴학·수강신청 등)는 관련 일정을 맨 위에 ──
+        //   챗봇 답변이 그 주제를 다루지 않으면(예: '강의평가 기간'에 수강신청 안내) 일정으로만 답함
+        if (fromKb) {
+            const pre = await schedPrefix(q);
+            if (pre) {
+                const plain = finalAnswer.replace(/<[^>]+>/g, ' ');
+                if (pre.words.some(w => plain.includes(w))) finalAnswer = pre.html + finalAnswer;
+                else if (SCHED_OTHER.test(q)) finalAnswer = pre.html + finalAnswer;   // 학점·서류 등 다른 것을 물으면 안내는 그대로 두고 날짜만 위에
+                else { const only = await schedAnswer(q, true); if (only) { finalAnswer = only; kbPath = false; } }
             }
         }
 
@@ -5995,10 +6106,10 @@ document.getElementById('cbTxt')?.addEventListener('focus', () => {
 // ═══════════════════════════════════════════════
 //  · 표시 켜기/끄기, 서버 주소, 신청 화면 주소: 관리자 앱 '운영 설정' > 천원매점 (app-config의 store)
 const STORE_CFG = Object.assign({ on: true, gas: '', apply: '' }, CFG.store || {});
-const STORE_ON = STORE_CFG.on !== false;
+const STORE_ON = STORE_CFG.on !== false && !wlIsVacation(cfgToday());   // 방학 기간에는 천원매점도 표시하지 않음
 const STORE_GAS_URL = String(STORE_CFG.gas || '').trim();
 const STORE_APPLY_URL = String(STORE_CFG.apply || '').trim();   // 비우면 현황 카드에 "신청하러 가기" 버튼이 나오지 않음
-const STORE_OFF_MSG = 'The 1,000-Won Store is not operating at the moment.';
+const STORE_OFF_MSG = wlIsVacation(cfgToday()) ? 'The 1,000-won store does not run during the vacation.' : 'The 1,000-Won Store is not operating at the moment.';
 function storeOffHtml(){ return '<div class="cb-warn">🛒 <strong>1,000-Won Store</strong><br>' + STORE_OFF_MSG + '</div>'; }
 // 표시를 끄면 상단 실시간 칸과 챗봇 버튼을 숨김
 (function(){ if (STORE_ON) return; ['liveChipStore', 'cbChipStore'].forEach(function(id){ const e = document.getElementById(id); if (e) e.style.display = 'none'; }); })();
@@ -6450,6 +6561,7 @@ function chipSet(id, cls, text, title, sub) {
 async function refreshBreakfastChip() {
   if (typeof BF_GAS_URL !== 'undefined' && !BF_GAS_URL) return;
   try {
+    if (bfVacation()) { chipSet('liveChipBf', 'off', 'Vacation', 'Not running during the vacation'); return; }
     if (!isBreakfastOpen()) { chipSet('liveChipBf', 'off', 'Closed', 'Remaining quantity is shown only on operating days and hours'); return; }
     const d = await fetchBreakfastLive();
     if (d && d.status === 'ok' && isFinite(Number(d.remain))) {
