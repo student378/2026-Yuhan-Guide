@@ -109,6 +109,9 @@
   }
   .tab-btn.active { color: #fff; border-bottom-color: var(--orange); font-weight: 700; }
 
+  .tabs-wrap.rows3 .tabs { display: grid; grid-template-columns: repeat(var(--tab-cols, 5), minmax(0, 1fr)); min-width: 0; }
+  .tabs-wrap.rows3 .tab-btn { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; padding: 6px 2px; font-size: 11px; line-height: 1.35; }
+
   /* SECTIONS */
   .section { display: none; padding: 16px; animation: fadeIn .3s ease; }
   .section.active { display: block; }
@@ -2105,6 +2108,7 @@
       </a>
     </div>
   </div>
+  <div class="card adm-lock" id="founder-videos"></div>
   <div class="quiz-container" id="founder-quiz-box">
     <div style="font-size:40px; margin-bottom:10px;">💡</div>
     <div class="quiz-title">Dr. Ilhan New Fan Exam (20 questions)</div>
@@ -2916,7 +2920,23 @@
   "on": true,
   "gas": "https://script.google.com/macros/s/AKfycbx6tRfMoITiIlgc9m0y238RIw1TOUi-ALUqQgN8FbvkdBo-QajD2-ee65dIhve26ZpKyQ/exec",
   "apply": "https://student378.github.io/yuhan-thousand-won-shop/app.html"
- }
+ },
+ "tabs": {
+  "rows": 1,
+  "order": []
+ },
+ "videos": [
+  {
+   "url": "https://www.youtube.com/watch?v=orlCx608JQM",
+   "title": "who? Modern History: New Il-han (Korean)",
+   "desc": ""
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=z8SqyqIZuK0",
+   "title": "SBS Kkokkomu ep.107 summary: the drug company founder who was a secret agent (Korean)",
+   "desc": ""
+  }
+ ]
 }
 </script>
 <script type="application/json" id="dept-data">
@@ -5123,6 +5143,35 @@ function cbAdd(sender, html) {
     area.scrollTo({ top: area.scrollHeight, behavior: 'smooth' });
 }
 
+// 답변 아래 👍👎 평가 (결과는 관리자 앱 '실패 질문·평가'에서 확인)
+function cbRateBar(question) {
+    const area = document.getElementById('cbArea');
+    const bub = area && area.lastElementChild && area.lastElementChild.querySelector('.cb-bub');
+    if (!bub) return;
+    const answer = bub.innerHTML;
+    const bar = document.createElement('div');
+    bar.style.cssText = 'display:flex;justify-content:flex-end;gap:6px;margin-top:8px;font-size:11px;color:#8a94a6;align-items:center;';
+    bar.innerHTML = '<span>Was this helpful?</span>';
+    [['up', '👍', 'Helpful'], ['down', '👎', 'Not helpful']].forEach(([v, icon, label]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = icon; b.title = label; b.setAttribute('aria-label', label);
+        b.style.cssText = 'background:#f3f5fb;border:1px solid #e1e6f2;border-radius:12px;padding:3px 9px;font-size:12px;';
+        b.onclick = () => { cbRate(question, answer, v); bar.textContent = 'Thanks for your feedback 😊'; };
+        bar.appendChild(b);
+    });
+    bub.appendChild(bar);
+    area.scrollTo({ top: area.scrollHeight, behavior: 'smooth' });
+}
+function cbRate(question, answerHtml, rating) {
+    if (!GAS_LOG_URL || GAS_LOG_URL.includes('여기에_')) return;
+    fetch(GAS_LOG_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'rate', rating, fbQuestion: cbMask(question).slice(0, 300), answerType: cbClassify(question, answerHtml) })
+    }).catch(() => {});
+}
+
 function cbTypingOn() {
     const area = document.getElementById('cbArea');
     if (!area) return;
@@ -5386,6 +5435,7 @@ function findEnhancedAnswer(userInput) {
         let foundTitle = '';
 
         for (let card of cards) {
+            if (card.closest('#notice')) continue;   // 공지 목록은 공지 검색에서 따로 다룸
             const cardText = card.innerText.replace(/\s/g, '').toLowerCase();
             if (searchText.length >= 2 && cardText.includes(searchText)) {
                 foundCard = card;
@@ -5906,6 +5956,10 @@ async function cbSend() {
                 </div>`;
             }
 
+        // ── 1-1. 공지를 물으면 앱 공지에서 찾아 답함 ──
+        } else if (NOTICE_ASK.test(q)) {
+            finalAnswer = await noticeAnswer(q);
+
         // ── 1-2. 학사일정 (schedule.json) ──
         } else if (schedAns) {
             finalAnswer = schedAns;
@@ -6009,11 +6063,21 @@ async function cbSend() {
             }
         }
 
+        // 답을 못 찾았는데 제목이 맞는 공지가 있으면 공지로 안내
+        let noticeShown = false;
+        if (!NOTICE_ASK.test(q) && finalAnswer.includes('정확히 찾지 못했어요')) {
+            const h = await noticeRelated(q);
+            if (h) { finalAnswer = h; noticeShown = true; kbPath = false; }
+        }
+
         // ── 최종 출력 (모든 분기 공통) ──
         cbAdd('ai', finalAnswer);
+        // 제목에 주제어가 있는 공지는 답 아래에 덧붙임 (기다리지 않음)
+        if (!NOTICE_ASK.test(q) && !noticeShown) noticeRelated(q).then(h => { if (h && mySeq === cbSeq) cbAdd('ai', h); }).catch(() => {});
 
         // ── 구글 시트 질문 로그 전송 ──
         cbLogToSheet(q, finalAnswer);
+        cbRateBar(q);
 
         // ── 6. 앱 답변이 있으면 관련 규정을 접어서 덧붙임 (기다리지 않음) ──
         if (kbPath && RULES_ON && !finalAnswer.includes('정확히 찾지 못했어요')) {
@@ -6406,6 +6470,41 @@ function fetchBreakfastLive() {
 }
 
 // ── 📊 구글 시트 질문 로그 전송 함수 ──
+
+// ── 상단 메뉴 순서·줄 수 (관리자 앱 '상단 메뉴·영상') ──
+function applyTabs() {
+  const wrap = document.querySelector('.tabs-wrap'), box = wrap && wrap.querySelector('.tabs');
+  if (!box) return;
+  const t = (typeof CFG === 'object' && CFG.tabs) || {};
+  const key = b => (String(b.getAttribute('onclick')).match(/showTab\('([\w-]+)'/) || [])[1];
+  const btns = [...box.querySelectorAll('.tab-btn')];
+  const rank = b => { const i = (t.order || []).indexOf(key(b)); return i < 0 ? 999 : i; };
+  btns.map((b, i) => [b, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).forEach(x => box.appendChild(x[0]));
+  wrap.classList.toggle('rows3', t.rows === 3);
+  box.style.setProperty('--tab-cols', Math.ceil(btns.length / 3));
+}
+// ── 설립자 영상 ──
+function renderVideos() {
+  const box = document.getElementById('founder-videos');
+  if (!box) return;
+  const list = (typeof CFG === 'object' && CFG.videos) || [];
+  box.textContent = ''; box.style.display = list.length ? '' : 'none';
+  if (!list.length) return;
+  const h = document.createElement('h3'); h.textContent = '🎬 Videos about Dr. New Il-han'; h.style.cssText = 'font-size:15px;color:var(--purple);margin-bottom:10px;';
+  box.appendChild(h);
+  list.forEach(v => {
+    const m = String(v.url || '').match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+    if (!/^https:\/\//.test(v.url || '')) return;
+    const a = document.createElement('a'); a.href = v.url; a.target = '_blank'; a.rel = 'noopener';
+    a.style.cssText = 'display:block;text-decoration:none;color:var(--text);border:1px solid #ddd6fe;border-radius:12px;overflow:hidden;margin-bottom:10px;background:#fff;';
+    if (m) { const img = document.createElement('img'); img.src = 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg'; img.alt = ''; img.loading = 'lazy'; img.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;object-fit:cover;'; a.appendChild(img); }
+    const t = document.createElement('div'); t.textContent = '▶ ' + (v.title || v.url); t.style.cssText = 'padding:10px 12px;font-size:13px;font-weight:700;line-height:1.5;'; a.appendChild(t);
+    if (v.desc) { const d = document.createElement('div'); d.textContent = v.desc; d.style.cssText = 'padding:0 12px 10px;font-size:12px;color:#666;line-height:1.6;'; a.appendChild(d); }
+    box.appendChild(a);
+  });
+}
+window.addEventListener('DOMContentLoaded', () => { applyTabs(); renderVideos(); });
+
 // ✅ 아래 GAS_LOG_URL에 챗봇 로그용 Apps Script 배포 URL을 입력하세요
 const GAS_LOG_URL = 'https://script.google.com/macros/s/AKfycbyH6B8x4HQH-XGx8Y_x_It9FXncJvir0rL2Pgs5evN7DgG-sKRlkeY0pkmHgd9xaUDNPA/exec';
 
@@ -6413,6 +6512,7 @@ const GAS_LOG_URL = 'https://script.google.com/macros/s/AKfycbyH6B8x4HQH-XGx8Y_x
 // 📢 공지사항 (JSONP로 공개 목록 조회)
 // ═══════════════════════════════════════════════
 let _noticesCache = [];
+let _noticesFresh = false;   // 이번에 서버에서 새로 받았는지
 let _noticeViewedIds = new Set();
 
 function escNotice(s) {
@@ -6462,6 +6562,7 @@ function loadNotices(quiet, _retry) {
     if (data && data.error) { fail('Server error: ' + data.error); return; }
     finished = true;
     _noticesCache = Array.isArray(data) ? data : [];
+    _noticesFresh = true;
     writeNoticeCache(_noticesCache);
     renderNotices();
   };
@@ -6471,6 +6572,61 @@ function loadNotices(quiet, _retry) {
 
   script.src = `${GAS_LOG_URL}?sheet=notice&callback=${cbName}`;
   document.body.appendChild(script);
+}
+
+// ── 📢 챗봇 ↔ 앱 공지 연결 ──
+const NT = {"head": "📢 Latest notices", "match": "📢 Notices about \"", "match2": "\"", "none": "No app notice mentions \"", "none2": "\".", "empty": "There are no notices in the app right now.", "fail": "Could not load the notices. Please try again shortly.", "rel": "📢 Related notices", "site": "School homepage notice board"};
+const NOTICE_SITE = 'https://www.yuhan.ac.kr/bbs/data/list.do?menu_idx=3160';
+const NOTICE_ASK = /공지|새\s*소식|\bnotices?\b|announcement/i;
+// 주제어가 아닌 말 (묻는 말·흔한 말)
+const NOTICE_STOP = new Set(['공지','공지사항','학교','유한대','유한대학교','새소식','소식','최근','최신','요즘','이번','관련','대한','알려','알려줘','알려주세요','보여줘','있어','있나요','있니','뭐야','뭐가','어떤','어디','언제','어떻게','방법','신청','안내','기간','대해','좀','주세요','해줘','확인',
+  'notice','notices','announcement','announcements','latest','recent','new','any','the','about','show','tell','are','there','for','what','how','when','where','please','school']);
+function noticeWords(q) {
+  return String(q).toLowerCase().replace(/공지\s*사항|공지|새\s*소식/g, ' ').split(/[^0-9a-z가-힣]+/)
+    .map(w => w.replace(/(에서|에게|으로|은|는|이|가|을|를|의|도|에)$/, m => w.length - m.length >= 2 ? '' : m))
+    .filter(w => w.length >= 2 && !NOTICE_STOP.has(w));
+}
+function noticeActive() {   // 게시 기간 안의 공지만, 최신순
+  const today = cfgToday(), d = v => /^\d{4}-\d{2}-\d{2}/.test(v || '') ? String(v).slice(0, 10) : '';
+  return _noticesCache.filter(n => (!d(n.startDate) || d(n.startDate) <= today) && (!d(n.endDate) || d(n.endDate) >= today))
+    .slice().sort((a, b) => d(b.startDate).localeCompare(d(a.startDate)));
+}
+async function noticeReady() {   // 이번에 새로 받은 목록을 기다림(최대 6초). 못 받으면 저장해 둔 목록 사용
+  if (!_noticesFresh) { loadNotices(true); for (let i = 0; i < 30 && !_noticesFresh; i++) await new Promise(r => setTimeout(r, 200)); }
+  if (!_noticesFresh && !_noticesCache.length) { const c = readNoticeCache(); if (c) _noticesCache = c.list; }
+  return _noticesFresh || _noticesCache.length > 0;
+}
+function noticeFind(words, titleOnly) {
+  return noticeActive().map(n => {
+    const t = String(n.title || '').toLowerCase(), c = String(n.content || '').toLowerCase();
+    let score = 0; words.forEach(w => { if (t.includes(w)) score += 10; else if (!titleOnly && c.includes(w)) score += 1; });
+    return { n, score };
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).map(x => x.n);
+}
+function openNoticeById(id) { const i = _noticesCache.findIndex(n => String(n.id) === String(id)); if (i >= 0) openNoticeDetail(i); }
+function noticeRows(list) {
+  return list.map(n => '<div style="padding:8px 0;border-top:1px solid #e6ebf5;cursor:pointer;" data-nid="' + escNotice(n.id) + '" onclick="openNoticeById(this.dataset.nid)">' +
+    '<div style="font-weight:700;font-size:12.5px;">' + escNotice(n.title) + ' ›</div><div style="font-size:11px;color:var(--text-muted);">' + escNotice(n.startDate) + '</div></div>').join('');
+}
+function noticeCard(title, body) {
+  return '<div style="background:#f8f9ff;padding:12px 14px;border-radius:12px;border-left:4px solid var(--blue);font-size:12.5px;line-height:1.6;"><strong>' + title + '</strong>' + body +
+    '<div style="margin-top:8px;"><a href="' + NOTICE_SITE + '" target="_blank" style="font-weight:700;">' + NT.site + ' ›</a></div></div>';
+}
+async function noticeAnswer(q) {   // '공지'를 물은 경우
+  if (!(await noticeReady())) return noticeCard(NT.head, '<div>' + NT.fail + '</div>');
+  const words = noticeWords(q), all = noticeActive();
+  if (words.length) {
+    const hit = noticeFind(words, false), label = escNotice(words.join(', '));
+    if (hit.length) return noticeCard(NT.match + label + NT.match2, noticeRows(hit.slice(0, 5)));
+    return noticeCard(NT.head, '<div>' + NT.none + label + NT.none2 + '</div>' + noticeRows(all.slice(0, 3)));
+  }
+  return noticeCard(NT.head, all.length ? noticeRows(all.slice(0, 5)) : '<div>' + NT.empty + '</div>');
+}
+async function noticeRelated(q) {   // 일반 질문: 제목에 주제어가 있는 공지만 답 아래에 덧붙임 (최대 2건)
+  const words = noticeWords(q);
+  if (!words.length || !(await noticeReady())) return '';
+  const hit = noticeFind(words, true).slice(0, 2);
+  return hit.length ? noticeCard(NT.rel, noticeRows(hit)) : '';
 }
 
 // 목록은 제목만 간단히, 내용·이미지는 눌러서 확인

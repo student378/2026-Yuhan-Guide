@@ -159,10 +159,13 @@ table.grid input[type=text]{width:100%}
     <button data-p="settings">⏰ 운영 설정</button>
     <button data-p="tuition">💰 등록금</button>
     <button data-p="kb">🤖 챗봇 답변</button>
+    <button data-p="fb">📮 실패 질문·평가</button>
     <button data-p="dept">🎓 학과 연락처</button>
     <button data-p="rules">📖 규정</button>
     <button data-p="sched">📅 학사일정</button>
     <button data-p="replace">🔍 찾아 바꾸기</button>
+    <button data-p="menu">🧭 상단 메뉴·영상</button>
+    <button data-p="hp">🏫 홈페이지 안내</button>
     <button data-p="info">🏷 앱 제목</button>
     <button data-p="save">💾 저장·올리기</button>
     <div class="hint">고친 내용은 이 컴퓨터에 자동으로 임시 저장됩니다.<br>실제 앱에 반영하려면 <b>저장하기</b>로 파일을 받아 GitHub에 올려 주세요.</div>
@@ -285,6 +288,48 @@ table.grid input[type=text]{width:100%}
         </div>
       </div>
       <div id="kb-list"></div>
+    </section>
+
+    <!-- 상단 메뉴·영상 -->
+    <section class="panel" id="p-menu">
+      <div class="card">
+        <h2>🧭 상단 메뉴</h2>
+        <p class="desc">학생 앱 상단 메뉴의 <b>순서</b>와 <b>줄 수</b>를 정합니다. 한국어·영어 앱은 따로 저장하므로, 위의 언어를 바꿔 각각 설정해 주세요. 바꾼 뒤 <b>저장하기</b>로 받은 파일을 GitHub에 올려야 반영됩니다.</p>
+        <div class="row" style="margin-bottom:10px"><label><input type="radio" name="tabrows" value="1" onchange="setTabRows(1)"> 1줄 (옆으로 밀어서 보기, 기본)</label> <label><input type="radio" name="tabrows" value="3" onchange="setTabRows(3)"> 3줄 (한눈에 보기)</label></div>
+        <div id="tab-list"></div>
+        <button class="btn sm" onclick="resetTabs()">원래 순서로</button>
+      </div>
+      <div class="card">
+        <h2>🎬 설립자 영상</h2>
+        <p class="desc">'설립자 유일한' 화면에 보이는 영상입니다. 주소는 https:// 로 시작해야 하며, 유튜브 주소는 미리보기 그림이 자동으로 붙습니다.</p>
+        <div id="vid-list"></div>
+        <button class="btn blue" onclick="addVideo()">＋ 영상 추가</button>
+      </div>
+    </section>
+
+    <!-- 홈페이지 안내 -->
+    <section class="panel" id="p-hp">
+      <div class="card">
+        <h2>🏫 홈페이지 학생서비스 안내</h2>
+        <p class="desc">챗봇은 <b>앱 안내와 규정을 먼저</b> 답하고, 홈페이지 내용은 보조로 보여 줍니다(앱 답변과 대부분 같으면 보여 주지 않음). <b>홈페이지 다시 읽기</b> → 바뀐 곳 확인 → <b>homepage.json 내려받기</b> → GitHub에 올리기 순서로 반영합니다.</p>
+        <div class="row" style="margin-bottom:10px"><button class="btn blue" onclick="readHomepage()">↻ 홈페이지 다시 읽기</button> <button class="btn" id="hp-dl" onclick="downloadHomepage()" disabled>⬇ homepage.json 내려받기</button> <span class="small" id="hp-sum"></span></div>
+        <div id="hp-list"></div>
+      </div>
+    </section>
+
+    <!-- 실패 질문·평가 -->
+    <section class="panel" id="p-fb">
+      <div class="card">
+        <h2>📮 실패 질문·평가</h2>
+        <p class="desc">챗봇이 답하지 못한 질문과 학생이 👎를 누른 질문을 모아 보여 줍니다. <b>답변 만들기</b>를 누르면 '챗봇 답변'에 새 항목이 생깁니다. 내용을 쓴 뒤 <b>저장하기</b>로 파일을 받아 GitHub에 올려야 학생 앱에 반영됩니다.<br>반영했으면 <b>처리 완료</b>를 누르세요. 그 뒤에 같은 질문이 또 실패하거나 👎를 받으면 다시 나타납니다.</p>
+        <div class="row" style="margin-bottom:10px">
+          <select id="fb-days" onchange="loadFeedback()"><option value="7">최근 7일</option><option value="30" selected>최근 30일</option><option value="90">최근 90일</option><option value="0">전체 기간</option></select>
+          <label class="small"><input type="checkbox" id="fb-done" onchange="renderFeedback()"> 처리 완료도 보기</label>
+          <button class="btn" onclick="loadFeedback()">↻ 새로 불러오기</button>
+          <span class="small" id="fb-sum"></span>
+        </div>
+        <div id="fb-list"></div>
+      </div>
     </section>
 
     <!-- 5. 학과 연락처 -->
@@ -526,6 +571,9 @@ function go(p){
   if (p === 'save') renderSave();
   if (p === 'rules') openRules();
   if (p === 'sched') openSched();
+  if (p === 'fb') loadFeedback();
+  if (p === 'menu') renderMenuCfg();
+  if (p === 'hp') loadHpCurrent();
   window.scrollTo(0, 0);
 }
 
@@ -1088,6 +1136,151 @@ function kbAdd(){
   kbTouch(S.kb[0]); $('kb-q').value = ''; renderKB(); toast('맨 위에 새 답변을 추가했습니다');
 }
 
+// ════════════ 상단 메뉴·영상 ════════════
+function tabButtons(){
+  return [...S.doc.querySelectorAll('.tabs .tab-btn')].map(b => ({ key: (String(b.getAttribute('onclick')).match(/showTab\('([\w-]+)'/) || [])[1], name: b.textContent.trim() }));
+}
+function tabCfg(){ return S.cfg.tabs || (S.cfg.tabs = { rows: 1, order: [] }); }
+function orderedTabs(){
+  const o = tabCfg().order || [], rank = x => { const i = o.indexOf(x.key); return i < 0 ? 999 : i; };
+  return tabButtons().map((x, i) => [x, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
+}
+function renderMenuCfg(){
+  if (!S) return;
+  document.querySelectorAll('input[name=tabrows]').forEach(r => { r.checked = Number(r.value) === (tabCfg().rows === 3 ? 3 : 1); });
+  const list = orderedTabs(), box = $('tab-list'); box.textContent = '';
+  list.forEach((x, i) => {
+    const row = document.createElement('div'); row.className = 'row'; row.style.marginBottom = '4px';
+    row.innerHTML = '<span style="min-width:28px">' + (i + 1) + '</span><span style="min-width:180px">' + esc(x.name) + '</span><button class="btn sm" data-d="-1" title="위로">▲</button><button class="btn sm" data-d="1" title="아래로">▼</button>';
+    row.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const j = i + Number(b.dataset.d); if (j < 0 || j >= list.length) return;
+      [list[i], list[j]] = [list[j], list[i]]; tabCfg().order = list.map(t => t.key); changed(); renderMenuCfg();
+    });
+    box.appendChild(row);
+  });
+  renderVideoCfg();
+}
+function setTabRows(n){ tabCfg().rows = n; changed(); }
+function resetTabs(){ tabCfg().order = []; changed(); renderMenuCfg(); }
+function renderVideoCfg(){
+  const list = S.cfg.videos || (S.cfg.videos = []), box = $('vid-list'); box.textContent = '';
+  list.forEach((v, i) => {
+    const card = document.createElement('div'); card.className = 'kb-item';
+    card.innerHTML = '<div class="row"><b>영상 ' + (i + 1) + '</b><button class="btn sm" data-a="up">▲</button><button class="btn sm" data-a="down">▼</button><button class="btn sm red" data-a="del">삭제</button></div>' +
+      [['url', '주소'], ['title', '제목'], ['desc', '설명(선택)']].map(f => '<div style="margin-top:6px"><span class="small">' + f[1] + '</span><input type="text" data-f="' + f[0] + '" style="width:100%"></div>').join('');
+    card.querySelectorAll('input').forEach(inp => { inp.value = v[inp.dataset.f] || ''; inp.oninput = () => { v[inp.dataset.f] = inp.value.trim(); changed(); }; });
+    card.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+      if (b.dataset.a === 'del') { if (!confirm('이 영상을 삭제할까요?')) return; list.splice(i, 1); }
+      else { const j = b.dataset.a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; }
+      changed(); renderVideoCfg();
+    });
+    box.appendChild(card);
+  });
+}
+function addVideo(){ if (!S) return; (S.cfg.videos || (S.cfg.videos = [])).push({ url: 'https://', title: '', desc: '' }); changed(); renderVideoCfg(); }
+
+// ════════════ 홈페이지 안내 ════════════
+let HPD = null;   // 화면에서 고치는 homepage.json
+let HPOLD = null; // GitHub에 올라가 있는 homepage.json
+async function fetchHpFile(){
+  try { const r = await fetch('homepage.json?t=' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+}
+async function loadHpCurrent(){
+  if (HPD) return renderHp();
+  HPOLD = await fetchHpFile();
+  if (HPD) return renderHp();
+  if (HPOLD) { HPD = clone(HPOLD); return renderHp(); }
+  $('hp-list').innerHTML = '<div class="empty">아직 homepage.json이 없습니다. \'홈페이지 다시 읽기\'를 눌러 만들어 주세요.</div>';
+}
+async function readHomepage(){
+  $('hp-sum').textContent = '홈페이지를 읽는 중입니다...';
+  try {
+    HPOLD = await fetchHpFile();
+    const r = await api({ action: 'guideHomepage', token: TOKEN });
+    if (r.result !== 'success') { $('hp-sum').textContent = fbError(r); return; }
+    const prev = {}; ((HPD || HPOLD || {}).pages || []).forEach(p => { prev[p.id] = p; });
+    // 관리자가 고친 키워드·사용 여부는 그대로 둠
+    r.pages.forEach(p => { const o = prev[p.id]; if (o) { p.keywords = o.keywords; if (o.off) p.off = true; } });
+    (r.failed || []).forEach(name => { const o = Object.values(prev).find(p => p.title === name); if (o) r.pages.push(o); });
+    HPD = { checked: r.checked, pages: r.pages };
+    renderHp();
+    if (r.failed && r.failed.length) $('hp-sum').textContent += ' · 읽지 못해 이전 내용 유지: ' + r.failed.join(', ');
+  } catch (e) { $('hp-sum').textContent = '서버에 연결하지 못했습니다.'; }
+}
+function renderHp(){
+  const old = {}; ((HPOLD || {}).pages || []).forEach(p => { old[p.id] = p; });
+  const box = $('hp-list'); box.textContent = ''; let changedN = 0;
+  HPD.pages.forEach(p => {
+    const state = !old[p.id] ? '새 페이지' : old[p.id].text !== p.text ? '내용 바뀜' : '';
+    if (state) changedN++;
+    const card = document.createElement('div'); card.className = 'kb-item' + (state ? ' changed' : '');
+    card.innerHTML = '<div class="row"><b>' + esc(p.title) + '</b> <span class="small">' + state + '</span> <label class="small"><input type="checkbox"' + (p.off ? '' : ' checked') + '> 챗봇에서 사용</label> <a class="small" target="_blank" rel="noopener" href="' + esc(p.url) + '">홈페이지</a></div>' +
+      '<div class="small" style="margin-top:6px">질문 키워드 (쉼표로 구분)</div><input type="text" style="width:100%"><details><summary class="small">읽어온 내용 보기</summary><div style="white-space:pre-line;font-size:12px;max-height:240px;overflow:auto">' + esc(p.text) + '</div></details>';
+    const inp = card.querySelector('input[type=text]'); inp.value = (p.keywords || []).join(', '); inp.oninput = () => { p.keywords = splitList(inp.value); };
+    card.querySelector('input[type=checkbox]').onchange = e => { p.off = !e.target.checked; if (!p.off) delete p.off; };
+    box.appendChild(card);
+  });
+  $('hp-sum').textContent = '확인일 ' + HPD.checked + ' · ' + HPD.pages.length + '개 페이지' + (HPOLD ? ' · 올라가 있는 파일과 다른 페이지 ' + changedN + '개' : ' · 아직 올린 파일 없음');
+  $('hp-dl').disabled = false;
+}
+function downloadHomepage(){
+  if (!HPD) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(HPD, null, 1)], { type: 'application/json' }));
+  a.download = 'homepage.json'; document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ════════════ 실패 질문·평가 ════════════
+let FB = null, fbSeq = 0;
+function fbMsg(t){ $('fb-list').innerHTML = '<div class="empty">' + esc(t) + '</div>'; }
+function fbError(r){
+  if (r.code === 'AUTH') return '로그인 시간이 지났습니다. 저장한 뒤 다시 로그인해 주세요.';
+  if (r.message === '알 수 없는 요청') return '서버가 아직 이 기능을 지원하지 않습니다. 유한봇 Apps Script의 Code.gs를 새 버전으로 바꾸고 다시 배포해 주세요.';
+  return r.message || '불러오지 못했습니다.';
+}
+async function loadFeedback(){
+  const my = ++fbSeq; FB = null; $('fb-sum').textContent = ''; fbMsg('불러오는 중입니다...');
+  try {
+    const r = await api({ action: 'guideFeedback', token: TOKEN, days: Number($('fb-days').value) });
+    if (my !== fbSeq) return;
+    if (r.result !== 'success') return fbMsg(fbError(r));
+    FB = r; renderFeedback();
+  } catch (e) { if (my === fbSeq) fbMsg('서버에 연결하지 못했습니다.'); }
+}
+function renderFeedback(){
+  if (!FB) return;
+  const showDone = $('fb-done').checked;
+  const list = FB.items.filter(it => showDone || !it.done);
+  $('fb-sum').textContent = '👍 ' + FB.up + ' · 👎 ' + FB.down + ' · 미처리 ' + FB.items.filter(it => !it.done).length + '개' + (FB.total > FB.items.length ? ' (많은 순 ' + FB.items.length + '개만 표시)' : '');
+  if (!list.length) return fbMsg('표시할 질문이 없습니다.');
+  const box = $('fb-list');
+  box.innerHTML = '<table class="grid"><thead><tr><th>질문</th><th>답변 실패</th><th>👎</th><th>마지막</th><th></th></tr></thead><tbody></tbody></table>';
+  const tb = box.querySelector('tbody');
+  list.forEach(it => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td style="word-break:break-all">' + esc(it.question) + (it.done ? ' <span class="small">✔ 처리 완료</span>' : '') + '</td><td>' + it.fail + '</td><td>' + it.down + '</td><td style="white-space:nowrap">' + esc(it.last.slice(0, 10)) + '</td>' +
+      '<td style="white-space:nowrap"><button class="btn sm blue" data-a="make">답변 만들기</button> <button class="btn sm" data-a="done">' + (it.done ? '되돌리기' : '처리 완료') + '</button></td>';
+    tr.querySelector('[data-a="make"]').onclick = () => fbMake(it.question);
+    tr.querySelector('[data-a="done"]').onclick = e => fbMark(it, e.target);
+    tb.appendChild(tr);
+  });
+}
+async function fbMark(it, btn){
+  btn.disabled = true;
+  try {
+    const r = await api({ action: 'guideFeedbackMark', token: TOKEN, key: it.key, done: !it.done });
+    if (r.result !== 'success') { btn.disabled = false; return toast(fbError(r)); }
+    it.done = !it.done; renderFeedback();
+  } catch (e) { btn.disabled = false; toast('서버에 연결하지 못했습니다.'); }
+}
+function fbMake(question){
+  if (!S) return;
+  const kw = question.replace(/[?.!~]+$/, '').trim();
+  S.kb.unshift({ keywords: [kw], answer: '📌 <strong>' + esc(kw) + '</strong><br>• 안내 내용을 적어 주세요.' });
+  kbTouch(S.kb[0]); $('kb-q').value = ''; go('kb'); renderKB();
+  toast('새 답변을 만들었습니다. 키워드는 짧은 낱말로 다듬고, 안내 내용을 적어 주세요');
+}
+
 // ════════════ 5. 학과 연락처 ════════════
 function renderDept(){
   const q = ($('dept-q').value || '').trim();
@@ -1247,6 +1440,8 @@ function summary(){
   if (JSON.stringify(S.dept) !== JSON.stringify(S.orig.dept)) out.push('학과 연락처');
   if (JSON.stringify(S.info) !== JSON.stringify(S.orig.info)) out.push('앱 제목·소개 문구');
   if (manifestChanged()) out.push('manifest.json (따로 내려받아 올려야 함)');
+  if (JSON.stringify(c.tabs || null) !== JSON.stringify(o.tabs || null)) out.push('상단 메뉴 순서·줄 수');
+  if (JSON.stringify(c.videos || []) !== JSON.stringify(o.videos || [])) out.push('설립자 영상');
   return out;
 }
 function manifestChanged(){ if (!S.manifest || !S.manifestBase) return false; try { return JSON.stringify(S.manifest) !== JSON.stringify(JSON.parse(S.manifestBase)); } catch (e) { return false; } }
@@ -1273,6 +1468,7 @@ function saveDraft(force){
 function check(){
   const p = [];
   const c = S.cfg;
+  if ((c.videos || []).some(v => !/^https:\/\/\S+$/.test(v.url || ''))) p.push('설립자 영상 주소는 https:// 로 시작해야 합니다. 주소가 틀린 영상은 학생 화면에 보이지 않습니다.');
   if (!c.breakfast.days.length) p.push('천원의 아침밥 운영 요일이 하나도 없습니다.');
   if (!c.wellness.days.length) p.push('웰니스스테이션 운영 요일이 하나도 없습니다.');
   if (c.store && c.store.on !== false) {
