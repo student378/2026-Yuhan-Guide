@@ -508,6 +508,7 @@ table.grid input[type=text]{width:100%}
     <form id="auth-login" onsubmit="doLogin(event)" style="display:none">
       <label for="pw-login">비밀번호</label><input type="password" id="pw-login" autocomplete="current-password">
       <button class="btn blue" type="submit">로그인</button>
+      <p class="small" style="margin:8px 0 0">비밀번호 확인·변경: 유한봇 Apps Script → ⚙ 프로젝트 설정 → 스크립트 속성 → GUIDE_PASSWORD</p>
     </form>
     <form id="auth-setup" onsubmit="doSetup(event)" style="display:none">
       <label for="pw-admin">로그 대시보드 비밀번호 <span class="small">(본인 확인용, 처음 한 번만)</span></label><input type="password" id="pw-admin" autocomplete="off">
@@ -525,6 +526,7 @@ table.grid input[type=text]{width:100%}
     <label for="pw-cur">현재 비밀번호</label><input type="password" id="pw-cur" autocomplete="current-password">
     <label for="pw-c1">새 비밀번호 <span class="small">(8자 이상)</span></label><input type="password" id="pw-c1" autocomplete="new-password">
     <label for="pw-c2">새 비밀번호 확인</label><input type="password" id="pw-c2" autocomplete="new-password">
+    <p class="small" style="margin:8px 0 0">비밀번호 확인·변경: 유한봇 Apps Script → ⚙ 프로젝트 설정 → 스크립트 속성 → GUIDE_PASSWORD</p>
     <div class="msg" id="pw-msg" style="color:var(--red);font-size:13px;margin-top:8px;min-height:18px"></div>
     <div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="btn" onclick="$('pw-modal').classList.remove('on')">취소</button><button class="btn blue" type="submit">바꾸기</button></div>
   </form>
@@ -1614,7 +1616,7 @@ async function doChangePw(e){
   m.textContent = '바꾸는 중...';
   try {
     const r = await api({ action: 'guideChangePw', token: TOKEN, currentPassword: c, newPassword: n1 });
-    if (r.result === 'success') { $('pw-modal').classList.remove('on'); toast('비밀번호를 바꿨습니다. 다음 로그인부터 새 비밀번호를 쓰세요'); return; }
+    if (r.result === 'success') { if (r.token) { TOKEN = r.token; try { sessionStorage.setItem(TOKEN_KEY, JSON.stringify({ t: r.token, exp: Date.now() + (r.hours || 4) * 3600 * 1000 })); } catch (e) {} } $('pw-modal').classList.remove('on'); toast('비밀번호를 바꿨습니다. 다음 로그인부터 새 비밀번호를 쓰세요'); return; }
     if (r.code === 'AUTH') { m.textContent = '로그인 시간이 지났습니다. 저장한 뒤 다시 로그인해 주세요.'; return; }
     m.textContent = r.message || '바꾸지 못했습니다.';
   } catch (err) { m.textContent = '서버에 연결하지 못했습니다.'; }
