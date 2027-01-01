@@ -1,0 +1,78 @@
+name: Sync official notices (Yuhan)
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-official-notices
+  cancel-in-progress: false
+
+env:
+  NOTICES_SCRIPT: scripts/fetch_official_notices.py
+  NOTICES_FILTER: scripts/notice_filter.json
+  NOTICES_OUTPUT: official-notices.json
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch & filter official notices
+        run: |
+          set -euo pipefail
+          python3 "$NOTICES_SCRIPT" \
+            --config "$NOTICES_FILTER" \
+            --output "$NOTICES_OUTPUT"
+
+      - name: Commit official-notices.json (content change, or first run of the day)
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain -- "$NOTICES_OUTPUT")" ]; then
+            echo "official-notices.json 변경 없음 — 커밋하지 않음"
+            exit 0
+          fi
+          DECISION="$(python3 - "$NOTICES_OUTPUT" <<'PY'
+          import datetime as dt, json, subprocess, sys
+          path = sys.argv[1]
+          new = json.load(open(path, encoding="utf-8"))
+          try:
+              old = json.loads(subprocess.check_output(["git", "show", "HEAD:" + path], stderr=subprocess.DEVNULL).decode("utf-8"))
+          except Exception:
+              print("commit"); sys.exit(0)
+          if old.get("contentHash") != new.get("contentHash"):
+              print("commit"); sys.exit(0)
+          kst = dt.timezone(dt.timedelta(hours=9))
+          def kst_day(iso):
+              try:
+                  return dt.datetime.fromisoformat(iso).astimezone(kst).date()
+              except Exception:
+                  return None
+          if kst_day(new.get("generatedAt", "")) != kst_day(old.get("generatedAt", "")):
+              print("commit"); sys.exit(0)
+          print("skip")
+          PY
+          )"
+          if [ "$DECISION" != "commit" ]; then
+            echo "내용 동일 · 오늘(KST) 이미 시각 갱신 커밋 있음 — 이번 실행의 시각 갱신은 되돌림"
+            git checkout -- "$NOTICES_OUTPUT"
+            exit 0
+          fi
+          git add -- "$NOTICES_OUTPUT"
+          git commit -m "chore(notices): 유한대 공지 동기화 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST')"
+          git push
