@@ -791,6 +791,18 @@
       opacity: 0.95;
     }
   }
+
+  /* 📢 공지사항 탭 — 학교 공식 최신 공지 */
+  .on-chip { display:inline-flex; align-items:center; gap:4px; padding:6px 11px; border:1px solid #d6def0; border-radius:999px; background:#fff; color:#5a6478; font-size:12px; font-weight:700; font-family:inherit; cursor:pointer; line-height:1.2; }
+  .on-chip .on-n { font-size:10.5px; font-weight:700; color:#8a94a8; }
+  .on-chip.active { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .on-chip.active .on-n { color:rgba(255,255,255,0.85); }
+  .on-more { display:block; width:100%; margin:10px 0 2px; padding:9px; border:1px solid #d6def0; background:#f4f6fb; color:var(--blue); border-radius:10px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .on-item { padding:10px 0; border-top:1px solid #e6ebf5; }
+  .on-item:first-child { border-top:none; }
+  .on-meta { font-size:11px; color:var(--text-muted); margin-top:3px; line-height:1.5; }
+  .on-tag { display:inline-block; padding:1px 7px; border-radius:6px; font-size:10.5px; font-weight:700; }
+  .on-pin { display:inline-block; padding:1px 6px; border-radius:6px; background:#e8eeff; color:var(--blue); font-size:10.5px; font-weight:700; margin-left:4px; }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 
@@ -918,7 +930,7 @@
       <button class="tab-btn" onclick="showTab('mbti', this)">🧠 캠퍼스 MBTI</button>
       <button class="tab-btn" onclick="showTab('ejchul', this)">📱 전자출결</button>
       <button class="tab-btn" onclick="showTab('gongjul', this)">✅ 공결안내</button>
-      <button class="tab-btn" onclick="showTab('notice', this); loadNotices();">📢 공지사항</button>
+      <button class="tab-btn" onclick="showTab('notice', this); openNoticeTab();">📢 공지사항</button>
       <button class="tab-btn" onclick="showTab('chatbot', this)">🤖 AI챗봇</button>
     </div>
   </div>
@@ -2647,8 +2659,27 @@
     <span class="icon" style="background:#fde8ef;color:var(--pink);">📢</span>
     공지사항
   </div>
-  <div class="card">
-    <div id="noticeList"><p style="text-align:center;color:#999;padding:20px 0;font-size:12.5px;">공지사항을 불러오는 중...</p></div>
+
+  <!-- 🏫 학교 공식 최신 공지 (official-notices.json) — 이 탭의 본문 -->
+  <div class="card" id="officialNoticeCard" style="padding:12px 14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+      <strong id="officialNoticeTitle" style="font-size:14px;color:var(--blue);">🏫 학교 공식 최신 공지</strong>
+      <span id="officialNoticeBadge" style="font-size:11px;font-weight:700;color:var(--text-muted);"></span>
+    </div>
+    <div id="officialNoticeWarn" style="display:none;margin:7px 0 2px;padding:7px 10px;border-radius:8px;background:#fff8e1;color:#7a5b00;font-size:11.5px;line-height:1.5;font-weight:600;"></div>
+    <div id="officialNoticeChips" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px;"></div>
+    <div id="officialNoticeList"><p style="text-align:center;color:#999;padding:20px 0;font-size:12.5px;">학교 공식 공지를 불러오는 중...</p></div>
+    <button type="button" id="officialNoticeMore" class="on-more" style="display:none;" onclick="toggleOfficialNoticeTabMore()">더보기</button>
+    <div style="margin-top:10px;padding-top:8px;border-top:1px dashed #d7def0;font-size:11px;line-height:1.6;color:var(--text-muted);">
+      공지 본문·첨부파일은 읽지 않아 제목 기준으로만 보여 드려요. 기간·마감·대상은 각 공지 원문에서 확인하세요.<br>
+      <a href="https://www.yuhan.ac.kr/bbs/data/list.do?menu_idx=3160" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue);">유한대 공식 공지게시판 전체 보기 ›</a>
+    </div>
+  </div>
+
+  <!-- 📌 앱 자체 안내 (기존 GAS_LOG_URL?sheet=notice) — 실패해도 위 공식 공지에 영향 없음 -->
+  <div class="card" id="appNoticeCard" style="padding:10px 14px;">
+    <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:2px;">📌 앱 자체 안내</div>
+    <div id="noticeList"><p style="text-align:center;color:#999;padding:14px 0;font-size:12.5px;">앱 자체 안내를 불러오는 중...</p></div>
   </div>
 </div>
 
@@ -6445,7 +6476,7 @@ function loadNotices(quiet, _retry) {
   const cached = readNoticeCache();
   if (!_retry && cached && !_noticesCache.length) { _noticesCache = cached.list; renderNotices(); }
   const hasShown = _noticesCache.length > 0;
-  if (!quiet && !hasShown) listEl.innerHTML = '<p style="text-align:center;color:#999;padding:20px 0;font-size:12.5px;">공지사항을 불러오는 중...</p>';
+  if (!quiet && !hasShown) listEl.innerHTML = '<p style="text-align:center;color:#999;padding:14px 0;font-size:12.5px;">앱 자체 안내를 불러오는 중...</p>';
 
   const cbName = 'cb_notice_' + Date.now();
   const script = document.createElement('script');
@@ -6458,9 +6489,10 @@ function loadNotices(quiet, _retry) {
     if (script.parentNode) script.parentNode.removeChild(script);
     if (!_retry) { setTimeout(() => loadNotices(quiet, true), 1500); return; } // 한 번 자동 재시도
     if (hasShown || quiet) return; // 저장해 둔 목록이 보이는 중이면 조용히 유지
-    listEl.innerHTML = `<div style="text-align:center;padding:20px 0;">
-      <p style="color:#999;font-size:12.5px;margin-bottom:10px;">공지사항을 불러오지 못했습니다.<br><span style="font-size:11px;">(${reason})</span></p>
-      <button onclick="loadNotices()" style="padding:8px 18px;border:none;border-radius:20px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;">다시 시도</button>
+    // 앱 자체 안내만의 작은 안내 — 위의 학교 공식 공지 카드는 그대로 보인다
+    listEl.innerHTML = `<div style="text-align:center;padding:8px 0;">
+      <p style="color:#999;font-size:12px;margin-bottom:8px;">앱 자체 안내를 불러오지 못했습니다. <span style="font-size:11px;color:#bbb;">(${escNotice(reason)})</span></p>
+      <button onclick="loadNotices()" style="padding:6px 14px;border:none;border-radius:16px;background:#eef2ff;color:var(--blue);font-size:11.5px;font-weight:700;font-family:inherit;">다시 시도</button>
     </div>`;
   };
 
@@ -6476,7 +6508,7 @@ function loadNotices(quiet, _retry) {
     renderNotices();
   };
 
-  timeout = setTimeout(() => fail('응답 시간 초과'), 20000);
+  timeout = setTimeout(() => fail('응답 시간 초과'), 12000);
   script.onerror = () => fail('네트워크 연결 오류');
 
   script.src = `${GAS_LOG_URL}?sheet=notice&callback=${cbName}`;
@@ -6783,7 +6815,7 @@ function renderNotices() {
   const listEl = document.getElementById('noticeList');
   if (!listEl) return;
   if (!_noticesCache.length) {
-    listEl.innerHTML = '<p style="text-align:center;color:#999;padding:20px 0;font-size:12.5px;">등록된 공지사항이 없습니다.</p>';
+    listEl.innerHTML = '<p style="text-align:center;color:#999;padding:14px 0;font-size:12.5px;">등록된 앱 자체 안내가 없습니다.</p>';
     return;
   }
   const badgeClass = { '긴급':'badge-pink', '중요':'badge-orange', '일반':'badge-blue' };
@@ -6844,8 +6876,165 @@ function openNoticeDetail(i) {
   }
 }
 
+// ═══════════════════════════════════════════════════════════════════
+// 📢 공지사항 탭 — 🏫 학교 공식 최신 공지 (official-notices.json) 목록
+//   · 기존 loadOfficialNotices()/officialNoticesFreshness()/_offSortItems()/_offCatStyle() 를 그대로 쓰고
+//     챗봇을 거치지 않고 공지사항 탭을 열어도 바로 불러온다.
+//   · 카테고리 칩(전체/학사/장학/비교과/학생복지) · 처음 15건 + 더보기 · 고정 우선 → 최신 게시일 순.
+//   · 앱 자체 안내(GAS_LOG_URL?sheet=notice)는 아래 별도 카드(#appNoticeCard)로 분리되어,
+//     실패·지연·빈 목록이어도 위 학교 공식 공지 목록을 가리거나 깨뜨리지 않는다.
+// ═══════════════════════════════════════════════════════════════════
+const OFF_TAB_PAGE = 15;                 // 처음 보여 줄 건수 (모바일 스크롤 유지)
+const OFF_TAB_TTL_MS = 5 * 60 * 1000;    // 탭을 다시 열 때 이 시간 안이면 이미 받은 상태를 그대로 사용
+const OFF_TAB_CHIPS = [
+  { key: 'all', label: '전체', cats: null },
+  { key: 'academic', label: '학사', cats: ['성적', '학적/교칙', '수업/수강'] },
+  { key: 'scholarship', label: '장학', cats: ['장학/대출'] },
+  { key: 'extracurricular', label: '비교과', cats: ['역량강화'] },
+  { key: 'welfare', label: '학생복지', cats: ['학생처'] }
+];
+let _offTabCat = 'all';
+let _offTabExpanded = false;
+
+// searchable !== false (TTL 90일) → 고정 우선 → 최신 게시일 → 번호 큰 글 순
+function officialTabBaseItems(data) {
+  if (!data || !Array.isArray(data.items)) return [];
+  return _offSortItems(data.items.filter(n => n && n.searchable !== false && n.title));
+}
+function officialTabCounts(items) {
+  const c = { all: items.length };
+  OFF_TAB_CHIPS.forEach(ch => {
+    if (ch.cats) c[ch.key] = items.filter(n => ch.cats.indexOf(n.category) >= 0).length;
+  });
+  return c;
+}
+function officialTabFilter(items, key) {
+  const ch = OFF_TAB_CHIPS.filter(x => x.key === key)[0] || OFF_TAB_CHIPS[0];
+  return ch.cats ? items.filter(n => ch.cats.indexOf(n.category) >= 0) : items;
+}
+function officialTabItemHtml(n, fr) {
+  const cat = n.category || '공지';
+  const meta = [n.department || '', n.publishedAt || ''].filter(Boolean).join(' · ');
+  const old = fr.level === 'stale' ? 'color:#555;' : '';
+  const pin = n.pinned ? '<span class="on-pin">고정</span>' : '';
+  const att = n.hasAttachment ? '<span title="첨부파일 있음" style="font-size:11.5px;color:#7a5b00;margin-left:5px;">📎</span>' : '';
+  return '<div class="on-item" data-cat="' + escNotice(cat) + '">' +
+    '<div style="margin-bottom:4px;">' +
+      '<span class="on-tag" style="background:' + _offCatStyle(cat) + '">' + escNotice(cat) + '</span>' + pin + att +
+    '</div>' +
+    '<div style="font-weight:700;font-size:13px;line-height:1.5;color:var(--text,#1f2937);">' +
+      '<a href="' + escNotice(n.url || NOTICE_SITE) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;' + old + '">' + escNotice(n.title) + '</a>' +
+    '</div>' +
+    '<div class="on-meta">' + escNotice(meta) + '</div>' +
+  '</div>';
+}
+function officialNoticeTabParts(data, nowMs, catKey, expanded) {
+  const items = officialTabBaseItems(data);
+  const fr = officialNoticesFreshness(data, nowMs);
+  const counts = officialTabCounts(items);
+  const key = OFF_TAB_CHIPS.some(ch => ch.key === catKey) ? catKey : 'all';
+  const filtered = officialTabFilter(items, key);
+  const shown = (expanded || filtered.length <= OFF_TAB_PAGE) ? filtered : filtered.slice(0, OFF_TAB_PAGE);
+  const chipsHtml = OFF_TAB_CHIPS.map(ch =>
+    '<button type="button" class="on-chip' + (ch.key === key ? ' active' : '') + '" aria-pressed="' + (ch.key === key) + '" onclick="setOfficialNoticeCat(\'' + ch.key + '\')">' +
+      ch.label + ' <span class="on-n">' + (counts[ch.key] || 0) + '</span>' +
+    '</button>').join('');
+  const listHtml = shown.length
+    ? shown.map(n => officialTabItemHtml(n, fr)).join('')
+    : '<p style="text-align:center;color:#999;padding:18px 0;font-size:12.5px;">' + (items.length ? '이 분류의 공지가 없습니다.' : '지금 표시할 학교 공지가 없습니다.') + '</p>';
+  return {
+    items: items, fr: fr, counts: counts, filtered: filtered, shown: shown,
+    chipsHtml: chipsHtml, listHtml: listHtml,
+    hasMore: filtered.length > OFF_TAB_PAGE,
+    moreLabel: expanded ? '접기' : ('더보기 (' + filtered.length + '건 전체)')
+  };
+}
+
+function renderOfficialNoticeTab() {
+  const listEl = document.getElementById('officialNoticeList');
+  if (!listEl) return;
+  const titleEl = document.getElementById('officialNoticeTitle');
+  const badgeEl = document.getElementById('officialNoticeBadge');
+  const warnEl = document.getElementById('officialNoticeWarn');
+  const chipsEl = document.getElementById('officialNoticeChips');
+  const moreEl = document.getElementById('officialNoticeMore');
+  const st = _offState;
+  if (!st || (!st.data && !st.error)) {   // 아직 불러오는 중
+    if (titleEl) titleEl.textContent = OFF_TITLE_FRESH;
+    if (badgeEl) badgeEl.textContent = '';
+    if (warnEl) { warnEl.style.display = 'none'; warnEl.textContent = ''; }
+    if (chipsEl) chipsEl.innerHTML = '';
+    if (moreEl) moreEl.style.display = 'none';
+    listEl.innerHTML = '<p style="text-align:center;color:#999;padding:20px 0;font-size:12.5px;">학교 공식 공지를 불러오는 중...</p>';
+    return;
+  }
+  if (!st.data) {   // 실패 — '최신' 문구 없이 정직하게, 이 카드 안에서만 다시 시도
+    if (titleEl) titleEl.textContent = OFF_TITLE_STALE;
+    if (badgeEl) { badgeEl.textContent = ''; badgeEl.style.color = ''; }
+    if (warnEl) { warnEl.style.display = 'none'; warnEl.textContent = ''; }
+    if (chipsEl) chipsEl.innerHTML = '';
+    if (moreEl) moreEl.style.display = 'none';
+    listEl.innerHTML = '<div style="text-align:center;padding:14px 0;">' +
+      '<p style="color:#8a5a00;font-size:12.5px;line-height:1.6;margin-bottom:10px;">학교 공식 공지를 지금 불러오지 못했어요.<br><span style="font-size:11px;color:#999;">(' + escNotice(st.error || '네트워크 오류') + ')</span></p>' +
+      '<button type="button" onclick="reloadOfficialNoticeTab()" style="padding:8px 18px;border:none;border-radius:20px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;font-family:inherit;">다시 시도</button>' +
+      '<div style="margin-top:10px;"><a href="' + NOTICE_SITE + '" target="_blank" rel="noopener" style="font-weight:700;font-size:12px;">유한대 공식 공지게시판 전체 보기 ›</a></div>' +
+    '</div>';
+    return;
+  }
+  const parts = officialNoticeTabParts(st.data, Date.now(), _offTabCat, _offTabExpanded);
+  const fr = parts.fr;
+  if (titleEl) titleEl.textContent = fr.title;
+  if (badgeEl) {
+    badgeEl.textContent = fr.badge;
+    badgeEl.style.color = fr.level === 'ok' ? '' : '#9a4a00';
+  }
+  if (warnEl) {
+    if (fr.warn) { warnEl.style.display = ''; warnEl.textContent = '⚠️ ' + fr.warn; }
+    else { warnEl.style.display = 'none'; warnEl.textContent = ''; }
+  }
+  if (chipsEl) chipsEl.innerHTML = parts.chipsHtml;
+  listEl.innerHTML = parts.listHtml;
+  if (moreEl) {
+    if (parts.hasMore) { moreEl.style.display = ''; moreEl.textContent = parts.moreLabel; }
+    else { moreEl.style.display = 'none'; moreEl.textContent = ''; }
+  }
+}
+
+function setOfficialNoticeCat(key) {
+  _offTabCat = OFF_TAB_CHIPS.some(ch => ch.key === key) ? key : 'all';
+  _offTabExpanded = false;
+  renderOfficialNoticeTab();
+}
+function toggleOfficialNoticeTabMore() {
+  _offTabExpanded = !_offTabExpanded;
+  renderOfficialNoticeTab();
+}
+function reloadOfficialNoticeTab() {
+  renderOfficialNoticeTab();
+  refreshOfficialNoticeTab(true);
+}
+// 탭을 열 때: 받은 적이 있으면 바로 그리고(5분 안이면 그대로), 오래됐거나 실패 상태면 뒤에서 새로 받는다.
+// 새로 받다가 실패해도 이미 보이던 목록은 지우지 않는다.
+function refreshOfficialNoticeTab(force) {
+  const st = _offState;
+  const fresh = st && st.fetchedAt && (Date.now() - st.fetchedAt) < OFF_TAB_TTL_MS;
+  if (!force && fresh && (st.data || st.error)) { renderOfficialNoticeTab(); return; }
+  const prev = (st && st.data) ? st : null;
+  renderOfficialNoticeTab();
+  loadOfficialNotices(true).then(() => {
+    if (prev && (!_offState || !_offState.data)) _offState = { data: prev.data, fetchedAt: prev.fetchedAt, error: null };
+    renderOfficialNoticeTab();
+  });
+}
+function openNoticeTab() {
+  renderOfficialNoticeTab();
+  refreshOfficialNoticeTab();
+  loadNotices();
+}
+
 // 앱을 켜면 공지를 미리 받아 둠 (공지 탭을 열 때 기다리지 않도록)
 window.addEventListener('load', () => setTimeout(() => loadNotices(true), 300));
+window.addEventListener('load', () => setTimeout(() => { loadOfficialNotices(); }, 400));
 
 
 // ═══════════════════════════════════════════════

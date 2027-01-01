@@ -791,6 +791,18 @@
       opacity: 0.95;
     }
   }
+
+  /* 📢 Notices tab — official university notices */
+  .on-chip { display:inline-flex; align-items:center; gap:4px; padding:6px 11px; border:1px solid #d6def0; border-radius:999px; background:#fff; color:#5a6478; font-size:12px; font-weight:700; font-family:inherit; cursor:pointer; line-height:1.2; }
+  .on-chip .on-n { font-size:10.5px; font-weight:700; color:#8a94a8; }
+  .on-chip.active { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .on-chip.active .on-n { color:rgba(255,255,255,0.85); }
+  .on-more { display:block; width:100%; margin:10px 0 2px; padding:9px; border:1px solid #d6def0; background:#f4f6fb; color:var(--blue); border-radius:10px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .on-item { padding:10px 0; border-top:1px solid #e6ebf5; }
+  .on-item:first-child { border-top:none; }
+  .on-meta { font-size:11px; color:var(--text-muted); margin-top:3px; line-height:1.5; }
+  .on-tag { display:inline-block; padding:1px 7px; border-radius:6px; font-size:10.5px; font-weight:700; }
+  .on-pin { display:inline-block; padding:1px 6px; border-radius:6px; background:#e8eeff; color:var(--blue); font-size:10.5px; font-weight:700; margin-left:4px; }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 
@@ -918,7 +930,7 @@
       <button class="tab-btn" onclick="showTab('mbti', this)">🧠 Campus MBTI</button>
       <button class="tab-btn" onclick="showTab('ejchul', this)">📱 E-Attendance</button>
       <button class="tab-btn" onclick="showTab('gongjul', this)">✅ Excused Absence</button>
-      <button class="tab-btn" onclick="showTab('notice', this); loadNotices();">📢 Notices</button>
+      <button class="tab-btn" onclick="showTab('notice', this); openNoticeTab();">📢 Notices</button>
       <button class="tab-btn" onclick="showTab('chatbot', this)">🤖 AI Chatbot</button>
     </div>
   </div>
@@ -2647,8 +2659,27 @@
     <span class="icon" style="background:#fde8ef;color:var(--pink);">📢</span>
     Notices
   </div>
-  <div class="card">
-    <div id="noticeList"><p style="text-align:center;color:#999;padding:20px 0;font-size:12.5px;">Loading notices...</p></div>
+
+  <!-- 🏫 Official university notices (official-notices.json) — main content of this tab -->
+  <div class="card" id="officialNoticeCard" style="padding:12px 14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+      <strong id="officialNoticeTitle" style="font-size:14px;color:var(--blue);">🏫 Latest Official University Notices</strong>
+      <span id="officialNoticeBadge" style="font-size:11px;font-weight:700;color:var(--text-muted);"></span>
+    </div>
+    <div id="officialNoticeWarn" style="display:none;margin:7px 0 2px;padding:7px 10px;border-radius:8px;background:#fff8e1;color:#7a5b00;font-size:11.5px;line-height:1.5;font-weight:600;"></div>
+    <div id="officialNoticeChips" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px;"></div>
+    <div id="officialNoticeList"><p style="text-align:center;color:#999;padding:20px 0;font-size:12.5px;">Loading official notices...</p></div>
+    <button type="button" id="officialNoticeMore" class="on-more" style="display:none;" onclick="toggleOfficialNoticeTabMore()">Show more</button>
+    <div style="margin-top:10px;padding-top:8px;border-top:1px dashed #d7def0;font-size:11px;line-height:1.6;color:var(--text-muted);">
+      Titles only — notice bodies and attachments are not read. Check each original notice for dates, eligibility and deadlines.<br>
+      <a href="https://www.yuhan.ac.kr/bbs/data/list.do?menu_idx=3160" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue);">View all official notices on the Yuhan University board ›</a>
+    </div>
+  </div>
+
+  <!-- 📌 In-app notices (legacy GAS_LOG_URL?sheet=notice) — isolated from the official notices above -->
+  <div class="card" id="appNoticeCard" style="padding:10px 14px;">
+    <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:2px;">📌 In-app notices</div>
+    <div id="noticeList"><p style="text-align:center;color:#999;padding:14px 0;font-size:12.5px;">Loading in-app notices...</p></div>
   </div>
 </div>
 
@@ -6837,7 +6868,7 @@ function loadNotices(quiet, _retry) {
   const cached = readNoticeCache();
   if (!_retry && cached && !_noticesCache.length) { _noticesCache = cached.list; renderNotices(); }
   const hasShown = _noticesCache.length > 0;
-  if (!quiet && !hasShown) listEl.innerHTML = '<p style="text-align:center;color:#999;padding:20px 0;font-size:12.5px;">Loading notices...</p>';
+  if (!quiet && !hasShown) listEl.innerHTML = '<p style="text-align:center;color:#999;padding:14px 0;font-size:12.5px;">Loading in-app notices...</p>';
 
   const cbName = 'cb_notice_' + Date.now();
   const script = document.createElement('script');
@@ -6850,9 +6881,10 @@ function loadNotices(quiet, _retry) {
     if (script.parentNode) script.parentNode.removeChild(script);
     if (!_retry) { setTimeout(() => loadNotices(quiet, true), 1500); return; } // 한 번 자동 재시도
     if (hasShown || quiet) return; // 저장해 둔 목록이 보이는 중이면 조용히 유지
-    listEl.innerHTML = `<div style="text-align:center;padding:20px 0;">
-      <p style="color:#999;font-size:12.5px;margin-bottom:10px;">Could not load notices.<br><span style="font-size:11px;">(${reason})</span></p>
-      <button onclick="loadNotices()" style="padding:8px 18px;border:none;border-radius:20px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;">Try again</button>
+    // Small message for the in-app notices card only — the official notices card above stays untouched
+    listEl.innerHTML = `<div style="text-align:center;padding:8px 0;">
+      <p style="color:#999;font-size:12px;margin-bottom:8px;">Could not load in-app notices. <span style="font-size:11px;color:#bbb;">(${escNotice(reason)})</span></p>
+      <button onclick="loadNotices()" style="padding:6px 14px;border:none;border-radius:16px;background:#eef2ff;color:var(--blue);font-size:11.5px;font-weight:700;font-family:inherit;">Try again</button>
     </div>`;
   };
 
@@ -6868,7 +6900,7 @@ function loadNotices(quiet, _retry) {
     renderNotices();
   };
 
-  timeout = setTimeout(() => fail('Timed out'), 20000);
+  timeout = setTimeout(() => fail('Timed out'), 12000);
   script.onerror = () => fail('Network error');
 
   script.src = `${GAS_LOG_URL}?sheet=notice&callback=${cbName}`;
@@ -6935,7 +6967,7 @@ function renderNotices() {
   const listEl = document.getElementById('noticeList');
   if (!listEl) return;
   if (!_noticesCache.length) {
-    listEl.innerHTML = '<p style="text-align:center;color:#999;padding:20px 0;font-size:12.5px;">No notices yet.</p>';
+    listEl.innerHTML = '<p style="text-align:center;color:#999;padding:14px 0;font-size:12.5px;">No in-app notices yet.</p>';
     return;
   }
   const badgeClass = { '긴급':'badge-pink', '중요':'badge-orange', '일반':'badge-blue' };
@@ -6996,8 +7028,244 @@ function openNoticeDetail(i) {
   }
 }
 
+// ═══════════════════════════════════════════════════════════════════
+// 📢 Notices tab — 🏫 Official university notices (official-notices.json)
+//   · The official list (collected twice a day by GitHub Actions) is the main content of the Notices tab.
+//   · The legacy in-app notices (GAS_LOG_URL?sheet=notice) live in their own card below and
+//     a failure, timeout or empty list there never hides or breaks this official list.
+//   · Same rules as the Korean page (index.html): searchable !== false (TTL 90 days), pinned first →
+//     newest publishedAt, 48h update-delay warning, 72h removes the word "Latest".
+// ═══════════════════════════════════════════════════════════════════
+const OFF_URL = './official-notices.json';
+const OFF_TITLE_FRESH = '🏫 Latest Official University Notices';
+const OFF_TITLE_STALE = '🏫 Official University Notices';   // no "Latest" once older than 72h
+const OFF_TAB_PAGE = 15;                 // items shown first (keep mobile scrolling light)
+const OFF_TAB_TTL_MS = 5 * 60 * 1000;    // reuse the loaded state when the tab is reopened within 5 min
+const OFF_TAB_CHIPS = [
+  { key: 'all', label: 'All', cats: null },
+  { key: 'academic', label: 'Academic', cats: ['성적', '학적/교칙', '수업/수강'] },
+  { key: 'scholarship', label: 'Scholarship', cats: ['장학/대출'] },
+  { key: 'extracurricular', label: 'Extracurricular', cats: ['역량강화'] },
+  { key: 'welfare', label: 'Student Welfare', cats: ['학생처'] }
+];
+const OFF_CAT_LABEL = { '성적': 'Grades', '학적/교칙': 'Academic records', '수업/수강': 'Courses', '장학/대출': 'Scholarship/Loan', '역량강화': 'Extracurricular', '학생처': 'Student Welfare' };
+const OFF_CAT_STYLE = {
+  '성적': '#e8f0ff; color:#1a3fa8;',
+  '학적/교칙': '#e9f7ef; color:#146c43;',
+  '수업/수강': '#eef2ff; color:#3730a3;',
+  '장학/대출': '#fff4e5; color:#9a4a00;',
+  '역량강화': '#f3e8ff; color:#6b21a8;',
+  '학생처': '#e6f7fa; color:#0e6b7a;'
+};
+let _offState = null;      // { data, fetchedAt, error }
+let _offLoading = null;
+let _offTabCat = 'all';
+let _offTabExpanded = false;
+
+function _offCatCss(cat) { return OFF_CAT_STYLE[cat] || '#eef2ff; color:#1a3fa8;'; }
+function _offCatEn(cat) { return OFF_CAT_LABEL[cat] || cat || 'Notice'; }
+function _offKstParts(ms) {
+  const d = new Date(ms + 9 * 3600 * 1000);   // KST fixed (+9h, no DST)
+  return { m: d.getUTCMonth() + 1, d: d.getUTCDate() };
+}
+function officialNoticesFreshness(data, nowMs) {
+  const now = (typeof nowMs === 'number') ? nowMs : Date.now();
+  const pol = (data && data.policy) || {};
+  const warnH = (typeof pol.freshnessWarnHours === 'number') ? pol.freshnessWarnHours : 48;
+  const staleH = (typeof pol.freshnessStaleHours === 'number') ? pol.freshnessStaleHours : 72;
+  const gen = Date.parse((data && data.generatedAt) || '');
+  if (!isFinite(gen)) {
+    return {
+      ageHours: null, level: 'stale', title: OFF_TITLE_STALE, dateLabel: '',
+      badge: '🕘 Collection time unknown',
+      warn: 'Could not read the collection time. These may be old notices, so please check the original board.'
+    };
+  }
+  const ageHours = Math.max(0, (now - gen) / 3600000);
+  const k = _offKstParts(gen);
+  const dateLabel = k.m + '/' + k.d + ' collected';
+  let level = 'ok';
+  if (ageHours > staleH) level = 'stale';
+  else if (ageHours > warnH) level = 'warn';
+  const title = (level === 'stale') ? OFF_TITLE_STALE : OFF_TITLE_FRESH;
+  let badge = '🕘 ' + dateLabel;
+  let warn = '';
+  if (level === 'warn') {
+    badge += ' · Delayed update';
+    warn = 'Updates are more than ' + warnH + ' hours late. These may not be the latest notices — check the original board.';
+  } else if (level === 'stale') {
+    badge += ' · Outdated';
+    warn = 'Notices have not been updated for over ' + staleH + ' hours. This is outdated, so it is not shown as the latest — check the original board.';
+  }
+  return { ageHours: ageHours, level: level, title: title, dateLabel: dateLabel, badge: badge, warn: warn };
+}
+function _offSortItems(list) {
+  return list.slice().sort((a, b) => {
+    if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+    const d = String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
+    if (d !== 0) return d;
+    return String(b.id || '').localeCompare(String(a.id || ''));
+  });
+}
+function loadOfficialNotices(force) {
+  if (_offState && !force) return Promise.resolve(_offState);
+  if (_offLoading && !force) return _offLoading;
+  _offLoading = fetch(OFF_URL, { cache: 'no-cache' })
+    .then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(d => {
+      if (!d || !Array.isArray(d.items)) throw new Error('official-notices.json format error');
+      _offState = { data: d, fetchedAt: Date.now(), error: null };
+      _offLoading = null;
+      return _offState;
+    })
+    .catch(e => {
+      _offState = { data: null, fetchedAt: Date.now(), error: String((e && e.message) || e) };
+      _offLoading = null;
+      return _offState;
+    });
+  return _offLoading;
+}
+
+// searchable !== false (TTL 90 days) → pinned first → newest publishedAt
+function officialTabBaseItems(data) {
+  if (!data || !Array.isArray(data.items)) return [];
+  return _offSortItems(data.items.filter(n => n && n.searchable !== false && n.title));
+}
+function officialTabCounts(items) {
+  const c = { all: items.length };
+  OFF_TAB_CHIPS.forEach(ch => {
+    if (ch.cats) c[ch.key] = items.filter(n => ch.cats.indexOf(n.category) >= 0).length;
+  });
+  return c;
+}
+function officialTabFilter(items, key) {
+  const ch = OFF_TAB_CHIPS.filter(x => x.key === key)[0] || OFF_TAB_CHIPS[0];
+  return ch.cats ? items.filter(n => ch.cats.indexOf(n.category) >= 0) : items;
+}
+function officialTabItemHtml(n, fr) {
+  const cat = n.category || '공지';
+  const meta = [n.department || '', n.publishedAt || ''].filter(Boolean).join(' · ');
+  const old = fr.level === 'stale' ? 'color:#555;' : '';
+  const pin = n.pinned ? '<span class="on-pin">Pinned</span>' : '';
+  const att = n.hasAttachment ? '<span title="Has attachment" style="font-size:11.5px;color:#7a5b00;margin-left:5px;">📎</span>' : '';
+  return '<div class="on-item" data-cat="' + escNotice(cat) + '">' +
+    '<div style="margin-bottom:4px;">' +
+      '<span class="on-tag" style="background:' + _offCatCss(cat) + '">' + escNotice(_offCatEn(cat)) + '</span>' + pin + att +
+    '</div>' +
+    '<div style="font-weight:700;font-size:13px;line-height:1.5;color:var(--text,#1f2937);">' +
+      '<a href="' + escNotice(n.url || NOTICE_SITE) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;' + old + '">' + escNotice(n.title) + '</a>' +
+    '</div>' +
+    '<div class="on-meta">' + escNotice(meta) + '</div>' +
+  '</div>';
+}
+function officialNoticeTabParts(data, nowMs, catKey, expanded) {
+  const items = officialTabBaseItems(data);
+  const fr = officialNoticesFreshness(data, nowMs);
+  const counts = officialTabCounts(items);
+  const key = OFF_TAB_CHIPS.some(ch => ch.key === catKey) ? catKey : 'all';
+  const filtered = officialTabFilter(items, key);
+  const shown = (expanded || filtered.length <= OFF_TAB_PAGE) ? filtered : filtered.slice(0, OFF_TAB_PAGE);
+  const chipsHtml = OFF_TAB_CHIPS.map(ch =>
+    '<button type="button" class="on-chip' + (ch.key === key ? ' active' : '') + '" aria-pressed="' + (ch.key === key) + '" onclick="setOfficialNoticeCat(\'' + ch.key + '\')">' +
+      ch.label + ' <span class="on-n">' + (counts[ch.key] || 0) + '</span>' +
+    '</button>').join('');
+  const listHtml = shown.length
+    ? shown.map(n => officialTabItemHtml(n, fr)).join('')
+    : '<p style="text-align:center;color:#999;padding:18px 0;font-size:12.5px;">' + (items.length ? 'No notices in this category.' : 'No official notices to show right now.') + '</p>';
+  return {
+    items: items, fr: fr, counts: counts, filtered: filtered, shown: shown,
+    chipsHtml: chipsHtml, listHtml: listHtml,
+    hasMore: filtered.length > OFF_TAB_PAGE,
+    moreLabel: expanded ? 'Show less' : ('Show more (' + filtered.length + ' total)')
+  };
+}
+
+function renderOfficialNoticeTab() {
+  const listEl = document.getElementById('officialNoticeList');
+  if (!listEl) return;
+  const titleEl = document.getElementById('officialNoticeTitle');
+  const badgeEl = document.getElementById('officialNoticeBadge');
+  const warnEl = document.getElementById('officialNoticeWarn');
+  const chipsEl = document.getElementById('officialNoticeChips');
+  const moreEl = document.getElementById('officialNoticeMore');
+  const st = _offState;
+  if (!st || (!st.data && !st.error)) {
+    if (titleEl) titleEl.textContent = OFF_TITLE_FRESH;
+    if (badgeEl) badgeEl.textContent = '';
+    if (warnEl) { warnEl.style.display = 'none'; warnEl.textContent = ''; }
+    if (chipsEl) chipsEl.innerHTML = '';
+    if (moreEl) moreEl.style.display = 'none';
+    listEl.innerHTML = '<p style="text-align:center;color:#999;padding:20px 0;font-size:12.5px;">Loading official notices...</p>';
+    return;
+  }
+  if (!st.data) {
+    if (titleEl) titleEl.textContent = OFF_TITLE_STALE;
+    if (badgeEl) { badgeEl.textContent = ''; badgeEl.style.color = ''; }
+    if (warnEl) { warnEl.style.display = 'none'; warnEl.textContent = ''; }
+    if (chipsEl) chipsEl.innerHTML = '';
+    if (moreEl) moreEl.style.display = 'none';
+    listEl.innerHTML = '<div style="text-align:center;padding:14px 0;">' +
+      '<p style="color:#8a5a00;font-size:12.5px;line-height:1.6;margin-bottom:10px;">Could not load official notices right now.<br><span style="font-size:11px;color:#999;">(' + escNotice(st.error || 'Network error') + ')</span></p>' +
+      '<button type="button" onclick="reloadOfficialNoticeTab()" style="padding:8px 18px;border:none;border-radius:20px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;font-family:inherit;">Try again</button>' +
+      '<div style="margin-top:10px;"><a href="' + NOTICE_SITE + '" target="_blank" rel="noopener" style="font-weight:700;font-size:12px;">View all official notices on the board ›</a></div>' +
+    '</div>';
+    return;
+  }
+  const parts = officialNoticeTabParts(st.data, Date.now(), _offTabCat, _offTabExpanded);
+  const fr = parts.fr;
+  if (titleEl) titleEl.textContent = fr.title;
+  if (badgeEl) {
+    badgeEl.textContent = fr.badge;
+    badgeEl.style.color = fr.level === 'ok' ? '' : '#9a4a00';
+  }
+  if (warnEl) {
+    if (fr.warn) { warnEl.style.display = ''; warnEl.textContent = '⚠️ ' + fr.warn; }
+    else { warnEl.style.display = 'none'; warnEl.textContent = ''; }
+  }
+  if (chipsEl) chipsEl.innerHTML = parts.chipsHtml;
+  listEl.innerHTML = parts.listHtml;
+  if (moreEl) {
+    if (parts.hasMore) { moreEl.style.display = ''; moreEl.textContent = parts.moreLabel; }
+    else { moreEl.style.display = 'none'; moreEl.textContent = ''; }
+  }
+}
+
+function setOfficialNoticeCat(key) {
+  _offTabCat = OFF_TAB_CHIPS.some(ch => ch.key === key) ? key : 'all';
+  _offTabExpanded = false;
+  renderOfficialNoticeTab();
+}
+function toggleOfficialNoticeTabMore() {
+  _offTabExpanded = !_offTabExpanded;
+  renderOfficialNoticeTab();
+}
+function reloadOfficialNoticeTab() {
+  renderOfficialNoticeTab();
+  refreshOfficialNoticeTab(true);
+}
+function refreshOfficialNoticeTab(force) {
+  const st = _offState;
+  const fresh = st && st.fetchedAt && (Date.now() - st.fetchedAt) < OFF_TAB_TTL_MS;
+  if (!force && fresh && (st.data || st.error)) { renderOfficialNoticeTab(); return; }
+  const prev = (st && st.data) ? st : null;
+  renderOfficialNoticeTab();
+  loadOfficialNotices(true).then(() => {
+    if (prev && (!_offState || !_offState.data)) _offState = { data: prev.data, fetchedAt: prev.fetchedAt, error: null };
+    renderOfficialNoticeTab();
+  });
+}
+function openNoticeTab() {
+  renderOfficialNoticeTab();
+  refreshOfficialNoticeTab();
+  loadNotices();
+}
+
 // 앱을 켜면 공지를 미리 받아 둠 (공지 탭을 열 때 기다리지 않도록)
 window.addEventListener('load', () => setTimeout(() => loadNotices(true), 300));
+window.addEventListener('load', () => setTimeout(() => { loadOfficialNotices(); }, 400));
 
 
 // ═══════════════════════════════════════════════
