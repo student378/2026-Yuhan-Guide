@@ -522,6 +522,9 @@
     background: none; border: none; color: #fff;
     font-size: 18px; cursor: pointer;
   }
+  /* 챗봇 탭이 열려 있으면 설치 배너·iOS 설치 안내를 숨겨 입력창을 가리지 않게 함 (showTab 에서 body.cb-open 토글) */
+  body.cb-open .install-banner,
+  body.cb-open .ios-guide { display: none !important; }
 
   /* ══ 웰니스스테이션 섹션 CSS ══ */
   .wellness-hero {
@@ -655,7 +658,7 @@
   .cb-hdri { display:flex; align-items:center; gap:10px; position:relative; z-index:1; }
   .cb-av { width:38px; height:38px; border-radius:12px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; border:1.5px solid rgba(255,255,255,.25); }
   .cb-htxt h3 { font-size:15px; font-weight:800; }
-  .cb-htxt p  { font-size:11px; opacity:.75; }
+  .cb-htxt p  { font-size:11px; opacity:1; color:#e6edff; }   /* 전역 p{color:#333}이 이겨서 어두워지던 것 수정 — 파란 헤더 위 흰 글자 */
   .cb-sdot { display:inline-block; width:6px; height:6px; border-radius:50%; background:#4cff91; margin-right:4px; animation:sdot 2s infinite; }
   @keyframes sdot{0%,100%{opacity:1}50%{opacity:.4}}
 
@@ -1285,7 +1288,7 @@
         <ul>
           <li>재학기간 중 타대학 진학 및 기타 부득이한 사유로 자퇴를 하고자 하는 자는 소속 학과에서 지도교수 및 학과장과 상담 후 자퇴원서를 작성하여 교무처 학사지원팀에 제출</li>
           <li><strong>등록금 반환:</strong> 재학 중 자퇴하는 경우에는 자퇴 승인일자가 등록금반환의 기준일이 되며, 휴학 중 자퇴하는 경우에는 휴학신청일자가 등록금 반환의 기준일이 됨 (「대학등록금에 관한 규칙」에 따라 반환됨)</li>
-          <li><strong>구비서류:</strong> 자퇴원서 1부, 보인도장, 보호자 도장 (자퇴원서 제출 시 반드시 지참), 본인 명의 통장사본 제출 (등록금 반환이 있는 경우)</li>
+          <li><strong>구비서류:</strong> 자퇴원서 1부, 본인도장, 보호자 도장 (자퇴원서 제출 시 반드시 지참), 본인 명의 통장사본 제출 (등록금 반환이 있는 경우)</li>
         </ul>
         <div class="sub-title">자퇴 절차</div>
         <div class="steps">
@@ -1486,7 +1489,7 @@
     <div class="section-title"><span class="icon" style="background:#fde8ef">🏫</span>1. 교내장학금</div>
     <div class="schol-item"><div class="schol-name">유한학원 이사장 장학</div><div class="schol-desc">학기별, 학년별 과수석 중 1명을 선발하여 등록금 전액을 장학금으로 지급. 대상자는 학과별 순번제로 하여 장학위원회에서 최종 선발</div></div>
     <div class="schol-item"><div class="schol-name">유한학원 장학</div><div class="schol-desc">유한공업고등학교 졸업자로서 고교 재학 중 학업성적이 우수한 자로 교장의 추천을 받은 신입생에게 소정의 장학금 지급</div></div>
-    <div class="schol-item"><div class="schol-name">신입생 성적 장학</div><div class="schol-desc">전체 수식 및 입학성적이 우수한 학생에게 소정의 장학금을 등록금 고지서에 사전감면하여 지급 (장학금액 100만원)</div></div>
+    <div class="schol-item"><div class="schol-name">신입생 성적 장학</div><div class="schol-desc">전체 수석 및 입학성적이 우수한 학생에게 소정의 장학금을 등록금 고지서에 사전감면하여 지급 (장학금액 100만원)</div></div>
     <div class="schol-item"><div class="schol-name">성적 장학</div><div class="schol-desc">학과에서 성적이 우수한 학생을 선발하여 소정의 장학금을 등록금 고지서에 사전감면하여 지급</div></div>
     <div class="schol-item"><div class="schol-name">공로 장학</div><div class="schol-desc">본교 발전에 공로가 현저하다고 인정된 학생에게 소정의 장학금을 등록금고지서에 사전감면하여 지급 (장학금액 35만원)</div></div>
     <div class="schol-item"><div class="schol-name">간부 장학</div><div class="schol-desc">학생자치위원, 대의원 및 학과 대표 간부로서 성적이 2.50 이상인 학생에게 장학위원회 심의를 거쳐 소정의 장학금 지급</div></div>
@@ -3232,6 +3235,7 @@
   "phone": "02-2610-0878",
   "aliases": [
    "의료뷰티",
+   "의뷰",
    "뷰티과",
    "뷰티학과"
   ]
@@ -3798,9 +3802,19 @@
    "도서관문의",
    "책빌리",
    "몇권",
-   "반납"
+   "반납",
+   "스터디룸",
+   "스터데룸",
+   "스카",
+   "스터디카페",
+   "콰이어트존",
+   "quiet study zone",
+   "조용한 열람실",
+   "세미나실",
+   "시설이용예약",
+   "도서관예약"
   ],
-  "answer": "📖 <strong>도서관 이용 및 안내<\/strong><br><br><strong>💡 어떤 시설이 있나요?<\/strong><br>스터디룸, 조용한 열람실(QUIET STUDY ZONE), PC/복합기 사용, 영화 관람 등 학업과 휴식을 위한 <strong>복합 문화 공간<\/strong>입니다.<br><br>• <strong>위치:<\/strong> 7호관(유일한기념관) 4~6층<br>• <strong>운영시간:<\/strong> 열람실 평일/주말 09:00~23:00 (학기중 기준)<br>• <strong>도서관 문의처:<\/strong> 02-2610-0346~7<br>• <strong>대출:<\/strong> 재학생 5권 / 15일 (비도서자료·참고도서·연속간행물·학위논문 등은 대출 불가)"
+  "answer": "📖 <strong>도서관 이용 및 안내<\/strong><br><br><strong>💡 어떤 시설이 있나요?<\/strong><br>스터디룸, 조용한 열람실(QUIET STUDY ZONE), PC/복합기 사용, 영화 관람 등 학업과 휴식을 위한 <strong>복합 문화 공간<\/strong>입니다.<br><br>• <strong>위치:<\/strong> 7호관(유일한기념관) 4~6층<br>• <strong>운영시간:<\/strong> 열람실 평일/주말 09:00~23:00 (학기중 기준)<br>• <strong>도서관 문의처:<\/strong> 02-2610-0346~7<br>• <strong>대출:<\/strong> 재학생 5권 / 15일 (비도서자료·참고도서·연속간행물·학위논문 등은 대출 불가)<br><br><strong>🪑 시설별 상세 안내<\/strong><br>• <strong>QUIET STUDY ZONE(4층):<\/strong> 80석 규모의 자율 학습 공간 · 학생증 또는 모바일 대출증 인증 후 출입 (학기중 09:00~23:00 / 방학중 09:00~21:00)<br>• <strong>세미나실/스터디룸(6층):<\/strong> 그룹토의·세미나 공간 · 8인용 8실 · 16인용 1실 (최소 2명 이상)<br>• <strong>예약 방법:<\/strong> 도서관 홈페이지(<a href=\"http://lib.yuhan.ac.kr\" target=\"_blank\">lib.yuhan.ac.kr<\/a>) → 도서관 서비스 → 시설이용예약 → 실별 대분류·이용일자 선택 → 시간 확인 후 예약 (또는 「유한대학교 도서관」 앱)<br>• <strong>예약 확인:<\/strong> 세미나실은 예약 후 참고열람실(6층) 대출대에서 모바일 대출증으로 확인<br><a href=\"https://www.yuhan.ac.kr/ibuilder.do?menu_idx=3175\" target=\"_blank\">도서관 안내 페이지 보기<\/a>"
  },
  {
   "keywords": [
@@ -4188,6 +4202,32 @@
    "§분할납부"
   ],
   "answer": "💳 <strong>등록금 분할납부<\/strong><br><br>• <strong>대상:<\/strong> 등록 기간 내 전액 납부가 어려운 부득이한 사유가 있는 학생 (등록금의 50% 초과 장학 수혜자, 10학점 미만 수강신청자, 신입생 1학년 1학기는 제외)<br>• <strong>방법:<\/strong> 종합정보시스템 → 등록 → 등록금분할납부신청 → 횟수 선택(2~4회)<br>• <strong>신청기간:<\/strong> 납부기간 전에 접수하며, 학교 홈페이지 공지사항에서 확인해 주세요."
+ },
+ {
+  "keywords": [
+   "누구",
+   "정체",
+   "자기소개",
+   "너는",
+   "유한봇",
+   "만들었",
+   "제작",
+   "어떻게 만들어",
+   "어떤 ai",
+   "gpt",
+   "chatgpt",
+   "제미나이",
+   "클로드",
+   "rag",
+   "db",
+   "데이터베이스",
+   "원리",
+   "개발자",
+   "만든사람",
+   "환각",
+   "할루시네이션"
+  ],
+  "answer": "🤖 <strong>유한봇 소개 · 제작 원리<\/strong><br><br>안녕하세요! 저는 유한대학교 입학·학생처 <strong>학생복지팀<\/strong>이 직접 만들고 운영하는 대학생활 도우미 <strong>유한봇<\/strong>이에요.<br><br>외부 생성형 AI가 문장을 지어내는 방식 대신, <strong>유한대 공식 규정·학사일정·검수된 안내 DB·최신 학교 공지<\/strong>를 직접 찾아 근거 중심으로 답하는 <strong>검색형 안내 챗봇<\/strong>으로 만들었어요. 덕분에 <strong>지어낸 오답(환각)을 줄이고 정확한 정보<\/strong>를 드리려 노력하고 있어요!<br><br>아직 모르는 질문은 학생분들 질문 기록을 매주 확인해 계속 보강하고 있어요. 아쉬운 답에는 <strong>👎 버튼<\/strong>을 눌러 주시면 더 똑똑해질게요!"
  }
 ]
 </script>
@@ -4210,6 +4250,8 @@
     } else {
         document.body.style.overflow = '';
     }
+    // 챗봇 탭 동안 설치 배너·iOS 설치 안내 숨김 (CSS: body.cb-open)
+    document.body.classList.toggle('cb-open', id === 'chatbot');
     
     // 탭 바 스크롤 조정 (모바일)
     btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
@@ -4951,7 +4993,7 @@ const studentSynonyms = {
     "증명서":"발급","서류":"발급","재학증":"발급","성적증":"발급",
     "졸업증":"발급","인증서":"발급","서증":"발급",
     // ── 통신/인터넷 ──
-    "와파":"와이파이","와이파":"와이파이","인터넷":"와이파이","wifi":"와이파이",
+    "와파":"와이파이","와이파":"와이파이","wifi":"와이파이",
     "와이화이":"와이파이","무선":"와이파이",
     // ── 연락처 ──
     "전번":"전화번호","번호":"전화번호","연락처":"전화번호","연락":"전화번호",
@@ -4991,6 +5033,9 @@ const deptDB = JSON.parse(document.getElementById('dept-data').textContent);
 const localKB = JSON.parse(document.getElementById('kb-data').textContent);
 
 // 4. 지능형 검색 및 꼬리 질문(연관 추천) 로직
+// KB 최소 신뢰도 점수 — 0이면 기존과 동일(점수가 1점이라도 있으면 답함).
+// 값을 올리면 점수가 낮은 약한 부분 일치를 '못 찾음'으로 보내 규정·공지·홈페이지 안내로 넘김 (예: 20)
+const KB_MIN_SCORE = 0;
 function findEnhancedAnswer(userInput) {
     // ── 1. 텍스트 정규화 (오타·띄어쓰기 완화) ──
     let raw   = userInput.trim();
@@ -5008,18 +5053,21 @@ function findEnhancedAnswer(userInput) {
 
     // ── 2. 오타 교정 테이블 ──
     const typoMap = {
-        // 자주 틀리는 단어
-        "수강신청":"수강신청","수강신쳥":"수강신청","수강싱청":"수강신청",
+        // 자주 틀리는 단어 (왼쪽 → 오른쪽). 왼쪽과 오른쪽이 같은 자기 치환 항목은 두지 않음
+        "수강신쳥":"수강신청","수강싱청":"수강신청",
         "장핰금":"장학금","장확금":"장학금","장학끔":"장학금",
-        "휴확":"휴학","휴학":"휴학","흐학":"휴학",
-        "졸업":"졸업","졸업요건":"졸업","졸어":"졸업",
-        "도서관":"도서관","도서괸":"도서관","도서곤":"도서관",
-        "보건실":"보건실","보건씰":"보건실","보건쉴":"보건실",
-        "와이파이":"와이파이","와이파리":"와이파이","와이퐈이":"와이파이",
-        "웰니스":"웰니스","웰니":"웰니스","웰리스":"웰니스","웰니쓰":"웰니스",
-        "흡연":"흡연","흡연구역":"흡연구역","흡역":"흡연",
-        "증명서":"증명서","증명":"증명서","증병서":"증명서",
-        "성적":"성적","성저":"성적","성쩍":"성적",
+        "휴확":"휴학","흐학":"휴학",
+        "졸업요건":"졸업","졸어":"졸업",
+        "도서괸":"도서관","도서곤":"도서관",
+        "보건씰":"보건실","보건쉴":"보건실",
+        "와이파리":"와이파이","와이퐈이":"와이파이",
+        "웰니":"웰니스","웰리스":"웰니스","웰니쓰":"웰니스",
+        "흡역":"흡연",
+        "증명(?!서)":"증명서","증병서":"증명서",   // '증명서'를 '증명서서'로 만들던 것 방지
+        "성저":"성적","성쩍":"성적",
+        // 실제 질문 로그에서 본 오타
+        "주챠":"주차","천우너":"천원","해식메":"학식","작취":"작치",
+        "스터데룸":"스터디룸",
     };
     for (const [wrong, right] of Object.entries(typoMap)) {
         text = text.replace(new RegExp(wrong.replace(/\s/g,''), 'g'), right);
@@ -5032,6 +5080,20 @@ function findEnhancedAnswer(userInput) {
             searchText += ' ' + val.replace(/\s/g,'').toLowerCase();
         }
     }
+
+    // ── 3-1. 띄어쓰기 기준 낱말(끝 조사 제거) ──
+    //   두 글자 줄임말(식영·사복 등)은 지금까지 '입력 전체가 그 글자일 때'만 잡혀서
+    //   "식영 졸업학점", "사복 시간표" 같은 문장에서는 학과가 매칭되지 않았다.
+    const DEPT_TOKEN_JOSA = ['으로','에서','에게','부터','까지','보다','처럼','이라고','이랑','이나','은','는','이','가','을','를','에','의','도','만','과','와','랑','로','야','요','쪽'];
+    const rawTokens = raw.toLowerCase().split(/[\s,./?~!()'"·:;]+/).filter(Boolean).map(t => {
+        for (const j of DEPT_TOKEN_JOSA) {
+            if (t.length >= 3 && t.endsWith(j)) return t.slice(0, -j.length);
+        }
+        return t;
+    });
+    const tokenSet = new Set(rawTokens);
+    // 두 글자 약칭이지만 일상 단어와 겹치는 말(방문=visit, 전기, 항공 등)은 문장 속 매칭에서 제외 — 입력 전체가 그 말인 경우(text===ac)는 기존처럼 매칭
+    const DEPT_SHORT_SKIP = new Set(['방문', '광고', '인지', '전자', '전기', '기계', '소방', '게임', '회계', '경영', '재활', '항공', '제약', '피부', '패션', '화공', '보육', '관광', '세무', '연예']);
 
     // ── 4. 학과/전공 우선 매칭 (aliases + shortDept + 완전명칭) ──
     let matchedDept = null;
@@ -5057,7 +5119,7 @@ function findEnhancedAnswer(userInput) {
                 const ac = alias.replace(/\s/g,'').toLowerCase();
                 // ac.includes(text) 제거: "전자"alias가 "전자출결" 입력을 잘못 매칭하는 문제 방지
                 // text가 alias를 포함(text.includes(ac))하거나 완전일치(text===ac)만 허용
-                if (ac.length >= 2 && (text === ac || (ac.length >= 3 && text.includes(ac)))) {
+                if (ac.length >= 2 && (text === ac || (ac.length >= 3 && text.includes(ac)) || (ac.length === 2 && !DEPT_SHORT_SKIP.has(ac) && tokenSet.has(ac)))) {
                     const s = ac.length * 3;
                     if (s > dScore) dScore = s;
                 }
@@ -5073,50 +5135,97 @@ function findEnhancedAnswer(userInput) {
             matchedDept = dept;
         }
     }
+    // 학과명 + 다른 의도(사물함·졸업·학점·시간표·실습실·장학·등록금·휴학·복학·전과·재수강·공결·출결·자퇴·편입·취업 등)가
+    // 함께 있으면 학과 사무실 카드만 내보내지 않는다. KB 답변을 찾아 아래에 학과 연락처를 덧붙이고,
+    // KB 답이 없으면 학과 카드 + 안내 문구를 보여 준다.
+    const DEPT_OTHER_INTENT = /사물함|졸업|학점|시간표|실습|장학|등록|휴학|복학|전과|재수강|공결|출결|자퇴|제적|편입|취업|인턴|수강|성적|시험|과제|증명서|도서관|주차|군입대|예비군|휴강|보강|계절학기|학사일정|국가장학|학자금|분할납부|동아리/;
+    let deptCard = '';
+    let deptInfo = null;
     if (matchedDept && matchedDeptScore > 0) {
         const info = deptDB[matchedDept];
-        return `<div style="background:#f8f9ff; padding:14px; border-radius:12px; border-left:4px solid var(--blue); margin-bottom:4px; box-shadow:0 2px 8px rgba(26,63,168,0.06);">
+        deptInfo = info;
+        const box = `<div style="background:#f8f9ff; padding:14px; border-radius:12px; border-left:4px solid var(--blue); margin-bottom:4px; box-shadow:0 2px 8px rgba(26,63,168,0.06);">
             <strong style="font-size:14.5px; color:var(--blue);">🎓 ${matchedDept} 사무실 안내</strong><br><br>
             <div style="font-size:13px; line-height:1.7; color:#333;">
                 • <strong>위치:</strong> ${info.loc}<br>
                 • <strong>전화번호:</strong> <span style="color:var(--orange); font-weight:700;">${info.phone}</span>
             </div>
         </div>`;
+        if (!DEPT_OTHER_INTENT.test(text)) return box;   // 학과만 물으면 기존과 같이 사무실 카드만
+        deptCard = box;
+    }
+
+    // ── 4-1. 학과+다른 의도 모드: 학과명·약칭 안에 들어 있는 글자가 KB 키워드로 오인되지 않게 가림 ──
+    //   예) '응급' ⊂ '응급구조과' → "응급구조학과 사물함"이 보건실 안내로 새던 문제,
+    //        '치료' ⊂ '작업치료과', '약' ⊂ '유한바이오제약전공'(동의어 '약'→'보건실')도 같은 원인.
+    //   질문에서 학과 이름·약칭 부분만 '□'로 가린 사본으로 KB를 찾으므로
+    //   졸업학점·장학금·취업·수강신청 같은 실제 다른 의도는 그대로 매칭된다.
+    let kbText = text;
+    let kbSearchText = searchText;
+    if (deptCard) {
+        const deptForms = [];
+        const addDeptForm = f => {
+            const c = String(f || '').replace(/\s/g, '').toLowerCase();
+            if (c.length >= 2 && !deptForms.includes(c)) deptForms.push(c);
+        };
+        addDeptForm(matchedDept);
+        addDeptForm(matchedDept.replace(/학과|전공|과$|학부|부$/g, ''));
+        (deptInfo.aliases || []).forEach(addDeptForm);
+        deptForms.sort((a, b) => b.length - a.length);   // 긴 이름부터 가려야 '응급구조과' 안에 '응급구조'가 남지 않음
+        const maskDept = s => {
+            let out = s;
+            for (const f of deptForms) out = out.split(f).join('□');
+            return out;
+        };
+        kbText = maskDept(text);
+        kbSearchText = kbText;   // 동의어 확장도 학과 이름을 가린 뒤 다시 계산 (학과명 속 '약'→'보건실' 같은 우연 확장 방지)
+        for (const [key, val] of Object.entries(studentSynonyms)) {
+            if (kbText.includes(key.replace(/\s/g, '').toLowerCase())) {
+                kbSearchText += ' ' + val.replace(/\s/g, '').toLowerCase();
+            }
+        }
     }
 
     // ── 5. KB 점수 매칭 (길이² 가중 + 부분매칭) ──
     let bestItem   = null;
     let secondBest = null;
     let bestScore  = 0;
+    let secondScore = 0;
 
     for (const item of localKB) {
         let score = 0;
         for (const kw of item.keywords) {
             const kwClean = kw.replace(/\s/g,'').toLowerCase();
-            if (searchText.includes(kwClean) || text.includes(kwClean)) {
+            if (kbSearchText.includes(kwClean) || kbText.includes(kwClean)) {
                 score += kwClean.length * kwClean.length;  // 길이² 가중
             }
             // 부분 매칭: 3글자 이상 키워드의 앞 2/3가 포함되면 부분 점수
             if (kwClean.length >= 3) {
                 const partial = kwClean.substring(0, Math.ceil(kwClean.length * 0.7));
-                if (text.includes(partial) && !text.includes(kwClean)) {
+                if (kbText.includes(partial) && !kbText.includes(kwClean)) {
                     score += Math.floor(kwClean.length * 1.5);
                 }
             }
         }
         if (score > bestScore) {
-            secondBest = bestItem;
+            secondBest = bestItem; secondScore = bestScore;   // 이전 1위가 2위로 밀려남
             bestScore  = score;
             bestItem   = item;
-        } else if (score > 0 && score < bestScore && !secondBest) {
-            secondBest = item;
+        } else if (score > secondScore) {                    // 남은 항목 중 점수가 가장 높은 항목 = 진짜 2위
+            secondBest = item; secondScore = score;
         }
     }
 
-    if (bestItem) {
+    const kbHit = !!(bestItem && bestScore >= KB_MIN_SCORE);
+    if (kbHit) {
         let resHTML = `<div style="background:#f8f9ff; padding:14px; border-radius:12px; border-left:4px solid var(--blue); margin-bottom:4px; box-shadow:0 2px 8px rgba(26,63,168,0.06);">
             <div style="font-size:13px; line-height:1.7; color:#333;">${bestItem.answer}</div>
         </div>`;
+        if (deptCard) {   // 학과 + 다른 의도 → KB 답변 아래에 학과 연락처 미니 카드
+            resHTML += `<div style="margin-top:10px; padding:10px 12px; border-radius:10px; background:#f8f9ff; border:1px solid #dde6ff; font-size:12px; line-height:1.7; color:#333;">
+                🎓 <strong>${matchedDept} 문의처</strong> · ${deptInfo.loc} · <span style="color:var(--orange); font-weight:700;">${deptInfo.phone}</span>
+            </div>`;
+        }
         if (secondBest && secondBest.keywords[0]) {
             let recKw = secondBest.keywords[0];
             if (recKw.length > 8) recKw = recKw.substring(0, 8) + '...';
@@ -5129,8 +5238,14 @@ function findEnhancedAnswer(userInput) {
         }
         return resHTML;
     }
+    // 학과 + 다른 의도를 함께 물었는데 KB 답이 없으면: 학과 사무실 카드 + 안내 문구 (본문 검색으로 넘어가지 않음)
+    if (deptCard) {
+        return deptCard + `<div style="margin-top:8px; padding:10px 12px; border-radius:10px; background:#fff7ed; border-left:4px solid var(--orange); font-size:12px; line-height:1.6; color:#7a2e00;">
+            🔎 질문하신 내용은 안내서에서 찾지 못했어요. ${matchedDept} 사무실(${deptInfo.loc} · ${deptInfo.phone})로 문의해 주세요.
+        </div>`;
+    }
 // ── 5.5. 안내서 본문 자동 검색 (지식베이스에 없을 경우 HTML 직접 검색) ──
-    if (!bestItem) {
+    if (!kbHit) {
         const cards = document.querySelectorAll('.card, .accordion-item');
         let foundCard = null;
         let foundTitle = '';
@@ -5693,7 +5808,7 @@ async function cbSend() {
         const asked = q;          // 입력한 그대로 (로그용)
         q = cbNormalize(q);
         // 재수강은 성적·재수강 안내로 (수강신청 안내로 빠지지 않게)
-        const retake = /재\s?수강/.test(q) && !NOTICE_ASK.test(q) ? localKB.find(x => x.keywords.includes('재수강')) : null;
+        const retake = /재\s?수강/.test(q) && !isNoticeAsk(q) ? localKB.find(x => x.keywords.includes('재수강')) : null;
         const back = cbAskBack(q);
 
         // ── 1. 웰니스 현황 ──
@@ -5734,7 +5849,7 @@ async function cbSend() {
             finalAnswer = back || '<div style="background:#f8f9ff;padding:14px;border-radius:12px;border-left:4px solid var(--blue);font-size:13px;line-height:1.7;color:#333;">' + retake.answer + '</div>';
 
         // ── 1-1. 공지를 물으면 앱 공지에서 찾아 답함 ──
-        } else if (NOTICE_ASK.test(q)) {
+        } else if (isNoticeAsk(q)) {
             finalAnswer = await noticeAnswer(q);
 
         // ── 1-2. 학사일정 (schedule.json) ──
@@ -5842,7 +5957,7 @@ async function cbSend() {
 
         // 답을 못 찾았는데 제목이 맞는 공지가 있으면 공지로 안내
         let noticeShown = false;
-        if (!NOTICE_ASK.test(q) && finalAnswer.includes('정확히 찾지 못했어요')) {
+        if (!isNoticeAsk(q) && finalAnswer.includes('정확히 찾지 못했어요')) {
             const h = await noticeRelated(q);
             if (h) { finalAnswer = h; noticeShown = true; kbPath = false; }
         }
@@ -5857,7 +5972,9 @@ async function cbSend() {
         // ── 최종 출력 (모든 분기 공통) ──
         cbAdd('ai', finalAnswer);
         // 제목에 주제어가 있는 공지는 답 아래에 덧붙임 (기다리지 않음)
-        if (!NOTICE_ASK.test(q) && !noticeShown && !back) noticeRelated(q).then(h => { if (h && mySeq === cbSeq) cbAdd('ai', h); }).catch(() => {});
+        if (!isNoticeAsk(q) && !noticeShown && !back) noticeRelated(q).then(h => { if (h && mySeq === cbSeq) cbAdd('ai', h); }).catch(() => {});
+        // 🏫 학교 공식 최신 공지 — KB·앱 공지와 섞지 않은 별도 '우선 확인' 카드(최대 3건 · 공지 의도일 때만)
+        if (!back) officialNoticeCard(q).then(h => { if (h && mySeq === cbSeq) cbAdd('ai', h); }).catch(() => {});
 
         // ── 구글 시트 질문 로그 전송 ──
         cbLogToSheet(asked, finalAnswer);
@@ -5873,7 +5990,7 @@ async function cbSend() {
             }).catch(() => {});
         }
         // ── 7. 홈페이지 학생서비스에 더 볼 내용이 있으면 접어서 덧붙임 ──
-        if (!hpShown && !back && !NOTICE_ASK.test(q) && !finalAnswer.includes('정확히 찾지 못했어요') && !/천원|아침밥|조식|웰니스/.test(q)) {
+        if (!hpShown && !back && !isNoticeAsk(q) && !finalAnswer.includes('정확히 찾지 못했어요') && !/천원|아침밥|조식|웰니스/.test(q)) {
             ruleDone.then(loadHomepage).then(hd => {
                 const hp = hpFind(hd, q);
                 if (hp && mySeq === cbSeq && !hpSame(hp, finalAnswer)) cbAdd('ai', hpCard(hd, hp, false));
@@ -6419,6 +6536,246 @@ async function noticeRelated(q) {   // 일반 질문: 제목에 주제어가 있
   if (!words.length || !(await noticeReady())) return '';
   const hit = noticeFind(words, true).slice(0, 2);
   return hit.length ? noticeCard(NT.rel, noticeRows(hit)) : '';
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// 🏫 학교 공식 최신 공지 (official-notices.json) — notices-mvp 통합 스니펫
+//   · 유한대 홈페이지 공지게시판(menu_idx=3160)을 GitHub Actions가 하루 2회 수집한 정적 JSON을 읽는다.
+//   · KB·규정·앱 공지와 섞어 재작성하지 않고 "별도 카드(우선 확인)"로만 보여 준다.
+//   · 학과명 엔티티 마스킹(maskDeptEntities) + 명시적 공지 의도일 때만 검색, 최대 3건.
+//   · 본문을 읽지 않으므로 제목만으로 마감일·내용을 만들어 내지 않는다. 제목·분류·부서·게시일·첨부여부·원문 링크만.
+//   · 이 파일은 draft/index.html 에 그대로 들어가는 코드와 같은 내용이며, 단위 테스트(test_filter_and_safety.py)에서
+//     quickjs 로 직접 실행된다. index.html 에서 쓰는 전역(deptDB, NOTICE_ASK, noticeWords, escNotice, NOTICE_SITE)에 의존한다.
+// ═══════════════════════════════════════════════════════════════════
+
+// ── 학과명·약칭 마스킹 (공지 가드 공용) ──────────────────────────────
+//   '인공지능전공'의 '공지'가 NOTICE_ASK 에 걸려 공지 검색으로 새는 문제를 막는다.
+//   원문의 띄어쓰기는 그대로 두고(토큰 분리 유지), 학과명/약칭이 차지한 글자만 같은 길이의 공백으로 바꾼다.
+//   학과명 안에 띄어쓰기가 있어도('인공지능 전공') 잡히도록 글자 사이 \s* 를 허용한다.
+let __deptForms = null;
+function deptFormsMask() {
+  if (__deptForms) return __deptForms;
+  const set = new Set();
+  for (const name in deptDB) {
+    const v = deptDB[name] || {};
+    set.add(name.replace(/\s+/g, '').toLowerCase());
+    set.add(name.replace(/학과|전공|과$|학부|부$/g, '').replace(/\s+/g, '').toLowerCase());
+    (v.aliases || []).forEach(a => set.add(String(a).replace(/\s+/g, '').toLowerCase()));
+  }
+  const forms = [...set].filter(f => f.length >= 2).sort((a, b) => b.length - a.length);
+  __deptForms = forms.map(f => {
+    const ascii = /^[0-9a-z]+$/.test(f);
+    const body = f.split('').map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*');
+    return { form: f, ascii: ascii, rx: new RegExp(ascii ? ('(^|[^0-9a-z])' + body + '(?![0-9a-z])') : body, 'g') };
+  });
+  return __deptForms;
+}
+function maskDeptEntities(q) {
+  let s = String(q || '').toLowerCase();
+  for (const it of deptFormsMask()) {
+    s = s.replace(it.rx, function (m, pre) {
+      if (it.ascii) return (pre || '') + ' '.repeat(m.length - (pre || '').length);
+      return ' '.repeat(m.length);
+    });
+  }
+  return s;
+}
+// NOTICE_ASK.test(q) 대체용 — 학과명 속 '공지'를 무시한다.
+function isNoticeAsk(q) { return NOTICE_ASK.test(maskDeptEntities(q)); }
+
+// ── 상수 ─────────────────────────────────────────────────────────────
+const OFF_URL = './official-notices.json';
+const OFF_MAX_HITS = 3;          // 카드에 보여 줄 최대 건수
+const OFF_TOKEN_MIN_SCORE = 6;   // 일반 질문(related)에서 제목 토큰 점수 임계값 = 2 * 글자수 합(3글자 이상 1개면 통과)
+const OFF_TITLE_FRESH = '🏫 학교 공식 최신 공지';
+const OFF_TITLE_STALE = '🏫 학교 공식 공지';   // 72시간 초과 시 '최신' 표현 제거
+// 독립된 공지 의도 표현(질문에 '공지'라는 글자가 없을 때만 검사). '신청'·'안내' 같은 흔한 말 단독으로는 열지 않는다.
+const OFF_INTENT_RE = /(최신\s*공지|학교\s*공지|홈페이지\s*공지|모집|신청\s*기간|신청기간|접수\s*기간|접수기간|마감일?|언제까지|~\s*\d{1,2}\s*\/\s*\d{1,2}|까지\s*신청)/;
+
+let _offState = null;      // { data, fetchedAt, error }
+let _offLoading = null;
+
+// ── 신선도 계산 ──────────────────────────────────────────────────────
+function _offKstParts(ms) {
+  const d = new Date(ms + 9 * 3600 * 1000);   // KST 고정(+9h, DST 없음)
+  return { m: d.getUTCMonth() + 1, d: d.getUTCDate() };
+}
+function officialNoticesFreshness(data, nowMs) {
+  const now = (typeof nowMs === 'number') ? nowMs : Date.now();
+  const pol = (data && data.policy) || {};
+  const warnH = (typeof pol.freshnessWarnHours === 'number') ? pol.freshnessWarnHours : 48;
+  const staleH = (typeof pol.freshnessStaleHours === 'number') ? pol.freshnessStaleHours : 72;
+  const gen = Date.parse((data && data.generatedAt) || '');
+  if (!isFinite(gen)) {
+    return {
+      ageHours: null, level: 'stale', title: OFF_TITLE_STALE,
+      dateLabel: '', badge: '🕘 수집 시각 정보 없음',
+      warn: '수집 시각을 읽지 못했어요. 오래된 공지일 수 있으니 학교 공지게시판 원문을 확인하세요.'
+    };
+  }
+  const ageHours = Math.max(0, (now - gen) / 3600000);
+  const k = _offKstParts(gen);
+  const dateLabel = k.m + '월 ' + k.d + '일 수집';
+  let level = 'ok';
+  if (ageHours > staleH) level = 'stale';
+  else if (ageHours > warnH) level = 'warn';
+  const title = (level === 'stale') ? OFF_TITLE_STALE : OFF_TITLE_FRESH;
+  let badge = '🕘 ' + dateLabel;
+  let warn = '';
+  if (level === 'warn') {
+    badge += ' · 업데이트 지연';
+    warn = '업데이트가 ' + warnH + '시간 넘게 지연되고 있어요. 최신 공지가 아닐 수 있으니 원문을 확인하세요.';
+  } else if (level === 'stale') {
+    badge += ' · 오래된 정보';
+    warn = '학교 공지가 ' + staleH + '시간 넘게 갱신되지 않았어요. 오래된 정보이므로 최신 공지로 안내하지 않으며, 학교 공지게시판 원문을 확인하세요.';
+  }
+  return { ageHours: ageHours, level: level, title: title, dateLabel: dateLabel, badge: badge, warn: warn };
+}
+
+// ── 검색 게이트 ──────────────────────────────────────────────────────
+//   반환: { mode: 'ask' | 'related' | null, tokens: [...] }
+//   ask     = 질문에 공지 의도('공지' 등, 학과명 마스킹 후)가 명시됨 → 앱 공지 답변 옆에 별도 카드로 최대 3건
+//   related = '공지' 글자는 없지만 '모집·신청기간·마감·언제까지' 같은 독립 의도 + 제목 토큰 점수가 임계값 이상일 때만
+function officialNoticeGate(q) {
+  const masked = maskDeptEntities(q);
+  const ask = NOTICE_ASK.test(masked);
+  const tokens = noticeWords(masked);
+  if (ask) return { mode: 'ask', tokens: tokens };
+  if (!OFF_INTENT_RE.test(masked)) return { mode: null, tokens: tokens };
+  return { mode: 'related', tokens: tokens };
+}
+
+function _offItemScore(title, tokens) {
+  const t = String(title || '').toLowerCase();
+  let score = 0;
+  for (const w of tokens) {
+    if (w && t.indexOf(w) >= 0) score += w.length * 2;   // 2글자=4, 3글자=6, 4글자=8 …
+  }
+  return score;
+}
+
+function _offSortItems(list) {
+  return list.slice().sort((a, b) => {
+    if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+    const d = String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
+    if (d !== 0) return d;
+    return String(b.id || '').localeCompare(String(a.id || ''));   // 같은 날이면 나중에 올라온 글(번호 큰 글) 우선
+  });
+}
+
+//   질문에 맞는 공지 최대 3건 고르기. 없으면 [] (엉뚱한 최신 공지를 끼워 넣지 않는다)
+function officialNoticePick(q, data) {
+  const gate = officialNoticeGate(q);
+  if (!gate.mode || !data || !Array.isArray(data.items)) return { gate: gate, items: [] };
+  const usable = data.items.filter(n => n && n.searchable !== false && n.title);
+  let picked = [];
+  if (gate.tokens.length) {
+    const need = (gate.mode === 'ask') ? 2 : OFF_TOKEN_MIN_SCORE;
+    picked = usable.map(n => ({ n: n, score: _offItemScore(n.title, gate.tokens) }))
+      .filter(x => x.score >= need)
+      .sort((a, b) => (b.score - a.score) || (Number(!!b.n.pinned) - Number(!!a.n.pinned)) ||
+        String(b.n.publishedAt || '').localeCompare(String(a.n.publishedAt || '')) ||
+        String(b.n.id || '').localeCompare(String(a.n.id || '')))
+      .slice(0, OFF_MAX_HITS).map(x => x.n);
+  } else if (gate.mode === 'ask') {
+    // "공지사항 보여줘"처럼 주제어 없는 일반 공지 요청 → 최신 3건(고정 우선)
+    picked = _offSortItems(usable).slice(0, OFF_MAX_HITS);
+  }
+  return { gate: gate, items: picked };
+}
+
+// ── 카드 HTML ────────────────────────────────────────────────────────
+function _offCatStyle(cat) {
+  const map = {
+    '성적': '#e8f0ff; color:#1a3fa8;',
+    '학적/교칙': '#e9f7ef; color:#146c43;',
+    '수업/수강': '#eef2ff; color:#3730a3;',
+    '장학/대출': '#fff4e5; color:#9a4a00;',
+    '역량강화': '#f3e8ff; color:#6b21a8;',
+    '학생처': '#e6f7fa; color:#0e6b7a;'
+  };
+  return map[cat] || '#eef2ff; color:#1a3fa8;';
+}
+
+function officialNoticeRowsHtml(items, fr) {
+  return items.map(n => {
+    const cat = n.category || '공지';
+    const meta = [n.department || '', n.publishedAt || ''].filter(Boolean).join(' · ');
+    const att = n.hasAttachment ? ' <span style="display:inline-block;padding:1px 6px;border-radius:6px;background:#fff2cc;color:#7a5b00;font-size:10.5px;font-weight:700;">첨부</span>' : '';
+    const pin = n.pinned ? ' <span style="font-size:10.5px;color:#1a3fa8;font-weight:700;">고정</span>' : '';
+    const old = fr.level === 'stale' ? ' style="color:#555;"' : '';
+    return '<div style="padding:9px 0;border-top:1px solid #e6ebf5;">' +
+      '<div style="margin-bottom:3px;">' +
+        '<span style="display:inline-block;padding:1px 7px;border-radius:6px;font-size:10.5px;font-weight:700;background:' + _offCatStyle(cat) + '">' + escNotice(cat) + '</span>' + att + pin +
+      '</div>' +
+      '<div style="font-weight:700;font-size:13px;line-height:1.5;color:var(--text,#1f2937);">' +
+        '<a href="' + escNotice(n.url || NOTICE_SITE) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;"' + old + '>' + escNotice(n.title) + '</a>' +
+      '</div>' +
+      '<div style="font-size:11px;color:var(--text-muted,#6b7280);margin-top:2px;">' + escNotice(meta) + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+//   data 가 없으면 '' (일반 질문) / ask 모드면 원문 게시판 링크만 정직하게 안내
+function officialNoticeCardHtml(q, data, nowMs) {
+  const now = (typeof nowMs === 'number') ? nowMs : Date.now();
+  const pick = officialNoticePick(q, data);
+  if (!pick.gate.mode) return '';
+  if (!data) {
+    if (pick.gate.mode !== 'ask') return '';
+    return '<div style="background:#fff8e1;padding:12px 14px;border-radius:12px;border-left:4px solid #f0ad00;font-size:12.5px;line-height:1.6;">' +
+      '<strong>🏫 학교 공식 최신 공지</strong><div>학교 공식 공지 목록을 지금 불러오지 못했어요. 유한대 공지게시판에서 확인해 주세요.</div>' +
+      '<div style="margin-top:8px;"><a href="' + NOTICE_SITE + '" target="_blank" rel="noopener" style="font-weight:700;">학교 홈페이지 공지게시판 ›</a></div></div>';
+  }
+  if (!pick.items.length) return '';
+  const fr = officialNoticesFreshness(data, now);
+  const warnBox = fr.warn ? '<div style="margin:6px 0 2px;padding:7px 10px;border-radius:8px;background:#fff8e1;color:#7a5b00;font-size:11.5px;line-height:1.5;font-weight:600;">⚠️ ' + escNotice(fr.warn) + '</div>' : '';
+  const staleStyle = fr.level === 'ok' ? '' : 'color:#9a4a00;';
+  return '<div style="background:#f8f9ff;padding:12px 14px;border-radius:12px;border-left:4px solid var(--blue,#1a3fa8);font-size:12.5px;line-height:1.6;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+      '<strong>' + fr.title + '</strong>' +
+      '<span style="font-size:11px;font-weight:700;' + staleStyle + '">' + escNotice(fr.badge) + '</span>' +
+    '</div>' +
+    warnBox +
+    officialNoticeRowsHtml(pick.items, fr) +
+    '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #d7def0;font-size:11px;color:var(--text-muted,#6b7280);line-height:1.6;">' +
+      '기간·마감·대상 같은 <strong>운영 정보는 최신 공지가 우선</strong>이에요. 자격·절차는 기존 안내(아래 기본 안내)를 함께 확인하세요.<br>' +
+      '공지 본문·첨부파일은 읽지 않아 제목 기준으로만 보여 드려요. 자세한 내용은 각 공지 원문에서 확인하세요.' +
+    '</div>' +
+    '<div style="margin-top:6px;"><a href="' + NOTICE_SITE + '" target="_blank" rel="noopener" style="font-weight:700;">학교 홈페이지 공지게시판 ›</a></div>' +
+  '</div>';
+}
+
+// ── 불러오기 (정적 JSON · network-first no-cache) ────────────────────
+function loadOfficialNotices(force) {
+  if (_offState && !force) return Promise.resolve(_offState);
+  if (_offLoading && !force) return _offLoading;
+  _offLoading = fetch(OFF_URL, { cache: 'no-cache' })
+    .then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(d => {
+      if (!d || !Array.isArray(d.items)) throw new Error('official-notices.json 형식 오류');
+      _offState = { data: d, fetchedAt: Date.now(), error: null };
+      _offLoading = null;
+      return _offState;
+    })
+    .catch(e => {
+      _offState = { data: null, fetchedAt: Date.now(), error: String((e && e.message) || e) };
+      _offLoading = null;
+      return _offState;
+    });
+  return _offLoading;
+}
+
+//   채팅 응답에 붙일 별도 카드(HTML)를 비동기로 돌려준다. 의도가 없으면 ''.
+async function officialNoticeCard(q, nowMs) {
+  const gate = officialNoticeGate(q);
+  if (!gate.mode) return '';
+  const st = await loadOfficialNotices();
+  if (!st || !st.data) return officialNoticeCardHtml(q, null, nowMs);
+  return officialNoticeCardHtml(q, st.data, nowMs);
 }
 
 // 목록은 제목만 간단히, 내용·이미지는 눌러서 확인

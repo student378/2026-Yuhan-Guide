@@ -1,0 +1,72 @@
+{
+  "_doc": "유한대 공지 수집·필터 설정 (notices-mvp). 값을 고치면 다음 수집부터 바로 반영된다. layer1(분류 허용목록) → layer2(부서 차단/허용) → layer3(제목 제외어) 순으로 거르며, force_include_ids / force_exclude_ids 가 항상 가장 먼저 적용된다.",
+  "configVersion": "2027-01-01.2",
+
+  "source": {
+    "listUrl": "https://www.yuhan.ac.kr/bbs/data/list.do?menu_idx=3160",
+    "viewUrlTemplate": "https://www.yuhan.ac.kr/bbs/data/view.do?menu_idx=3160&bbs_mst_idx={bbs_mst_idx}&data_idx={data_idx}",
+    "menuIdx": "3160",
+    "pageParam": "pageIndex",
+    "maxPages": 2,
+    "delaySeconds": 2.5,
+    "timeoutSeconds": 25,
+    "userAgent": "YuhanGuideNoticeSync/1.0 (https://student378.github.io/2026-Yuhan-Guide/)",
+    "_doc_ua": "식별 가능한 UA. 서비스명·제품명(개인 도우미 이름 등)은 절대 넣지 않는다. 페이지는 순차 1회씩, 요청 사이 delaySeconds 만큼 쉰다."
+  },
+
+  "layer1_category_allowlist": ["성적", "학적/교칙", "수업/수강", "장학/대출", "역량강화", "학생처"],
+  "_doc_layer1": "학사(성적·학적/교칙·수업/수강) · 장학/대출 · 비교과(역량강화) · 학생복지(학생처). '수업/수강'은 반드시 포함하며 이 분류만을 이유로 빼지 않는다.",
+
+  "layer2_dept_blocklist": ["총무처", "재무팀", "구매팀", "총무팀", "시설팀", "비서실"],
+  "layer2_dept_block_exempt_categories": ["학생처", "장학/대출"],
+  "layer2_dept_block_exempt_title_patterns": ["학생", "장학", "수강", "성적", "등록금", "졸업", "휴학", "복학", "신청"],
+  "_doc_layer2_block": "행정·구매 부서는 기본 차단. 단, 분류가 학생처/장학·대출이고 제목이 학생 대상(위 패턴)이며 제목 제외어에 걸리지 않을 때만 예외 허용.",
+  "layer2_dept_allowlist": ["학사지원팀", "교무처", "학생복지팀", "학생상담센터", "기초융합교육원", "교수학습지원센터", "대외협력팀", "학생처", "입학처", "일자리지원처", "도서관", "국제교류센터"],
+  "layer2_unknown_dept_policy": "exclude_review_pending",
+  "_doc_layer2_allow": "부서값은 '교무처/학사지원팀'처럼 '/'로 합쳐질 수 있어 토큰 단위로 비교한다. allowlist 에 없는 새 부서는 policy=exclude_review_pending 이면 자동 노출하지 않고 감사 보고서에 '검토 대기'로 남긴다(확인 후 allowlist 추가 또는 force_include_ids). policy=include 면 노출하되 경고를 남긴다.",
+
+  "layer3_title_block_patterns": [
+    "채용\\s*공고",
+    "채용\\s*(모집|공지|안내)",
+    "(직원|강사|교원|교수(?!학습)).{0,10}(모집|채용|초빙)",
+    "초빙",
+    "기간제",
+    "계약직",
+    "공무직",
+    "겸임교수",
+    "공사\\s*(실시|안내|공고|시행|예정|완료|중)",
+    "입찰",
+    "용역\\s*(공고|입찰|계약|업체)",
+    "견적\\s*(제출|공고|요청)",
+    "구매\\s*(공고|입찰|요청)",
+    "서버\\s*(작업|점검|복구|보안|이전|증설)"
+  ],
+  "layer3_title_allow_patterns": ["멘토", "참여\\s*학생", "장학생", "수강생", "교육생", "프로그램", "특강", "설명회", "박람회", "캠프", "공모전", "경진대회", "동아리"],
+  "_doc_layer3": "제목 제외어는 채용·초빙·공사·입찰·서버 같은 행정/구인 글만 노린다. '모집' 단독은 막지 않는다(멘토 모집·PT 참여학생 모집·프로그램 모집은 학생 대상). allow 패턴이 제목에 있으면 제외어를 무시한다(예: 채용설명회).",
+
+  "force_include_ids": [],
+  "force_exclude_ids": [],
+  "_doc_overrides": "게시글 번호(data_idx, 예: BD0000010365) 또는 'home-'+data_idx 를 적는다. force_include 가 최우선, 그 다음 force_exclude.",
+
+  "ttl_days": 90,
+  "retention_days": 180,
+  "pinned_retention_days": 180,
+  "_doc_ttl": "검색 노출 TTL(today - publishedAt <= ttl_days, 날짜 차이 일수). 파일 보관은 retention_days(고정 공지는 pinned_retention_days). 보관 중이지만 노출 TTL 이 지난 글은 searchable=false 로 남겨 원문 링크 확인용으로만 둔다. 게시일은 절대 바꾸지 않는다.",
+
+  "freshness_warn_hours": 48,
+  "freshness_stale_hours": 72,
+  "carry_over_previous_items": true,
+  "_doc_carry": "직전 official-notices.json 의 항목 중 이번 스캔 페이지에서 밀려났지만 아직 보관 기간 안인 글은 이월한다(검색 노출 TTL 90일을 페이지 1~2 스캔만으로 놓치지 않기 위함). force_exclude_ids 는 이월에도 적용된다.",
+
+  "safety": {
+    "min_parsed_rows": 8,
+    "min_included_items": 3,
+    "max_invalid_date_ratio": 0.05,
+    "max_row_parse_error_ratio": 0.1,
+    "max_drop_ratio": 0.5,
+    "drop_check_min_previous": 5,
+    "required_headers": ["번호", "분류", "제목", "부서", "등록일"],
+    "zero_category_policy": "warn"
+  },
+  "_doc_safety": "검증 실패(HTTP 403/429, 구조 변경, 날짜 파싱 실패 과다, 포함 건수 급감) 시 기존 official-notices.json 을 덮어쓰지 않고 종료코드≠0 으로 끝난다. max_drop_ratio: 직전 scanStats.included(필터 통과 수)가 drop_check_min_previous 이상일 때 새 값이 직전*(1-max_drop_ratio) 미만이면 실패. zero_category_policy: 허용 분류별 0건을 'warn' 또는 'fail' 로 다룬다."
+}

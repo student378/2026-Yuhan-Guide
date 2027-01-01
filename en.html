@@ -522,6 +522,9 @@
     background: none; border: none; color: #fff;
     font-size: 18px; cursor: pointer;
   }
+  /* While the chatbot tab is open, hide the install banner / iOS guide so they do not cover the input bar (body.cb-open toggled in showTab) */
+  body.cb-open .install-banner,
+  body.cb-open .ios-guide { display: none !important; }
 
   /* ══ 웰니스스테이션 섹션 CSS ══ */
   .wellness-hero {
@@ -655,7 +658,7 @@
   .cb-hdri { display:flex; align-items:center; gap:10px; position:relative; z-index:1; }
   .cb-av { width:38px; height:38px; border-radius:12px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; border:1.5px solid rgba(255,255,255,.25); }
   .cb-htxt h3 { font-size:15px; font-weight:800; }
-  .cb-htxt p  { font-size:11px; opacity:.75; }
+  .cb-htxt p  { font-size:11px; opacity:1; color:#e6edff; }   /* global p{color:#333} was overriding the white header text */
   .cb-sdot { display:inline-block; width:6px; height:6px; border-radius:50%; background:#4cff91; margin-right:4px; animation:sdot 2s infinite; }
   @keyframes sdot{0%,100%{opacity:1}50%{opacity:.4}}
 
@@ -3372,6 +3375,7 @@
    "medical beauty",
    "의료뷰티학과",
    "의료뷰티",
+   "의뷰",
    "뷰티과",
    "뷰티학과"
   ]
@@ -4123,9 +4127,25 @@
    "열람실",
    "대출",
    "대출증",
-   "도서관문의"
+   "도서관문의",
+   "study room",
+   "study cafe",
+   "quiet study zone",
+   "quiet zone",
+   "seminar room",
+   "facility reservation",
+   "library reservation",
+   "스터디룸",
+   "스터데룸",
+   "스카",
+   "스터디카페",
+   "콰이어트존",
+   "조용한 열람실",
+   "세미나실",
+   "시설이용예약",
+   "도서관예약"
   ],
-  "answer": "📖 <strong>Using the library<\/strong><br><br><strong>💡 What facilities are there?<\/strong><br>Study rooms, a quiet reading room (QUIET STUDY ZONE), PCs/printers, movie viewing and more — a <strong>multi-purpose cultural space<\/strong><br><br>• <strong>Location:<\/strong> Bldg 7 (Ilhan New Memorial Hall) 4F–6F<br>• <strong>Hours:<\/strong> Reading room weekdays/weekends 09:00~23:00 (during semester)<br>• <strong>Library contact:<\/strong> 02-2610-0346~7"
+  "answer": "📖 <strong>Using the library<\/strong><br><br><strong>💡 What facilities are there?<\/strong><br>Study rooms, a quiet reading room (QUIET STUDY ZONE), PCs/printers, movie viewing and more — a <strong>multi-purpose cultural space<\/strong><br><br>• <strong>Location:<\/strong> Bldg 7 (Ilhan New Memorial Hall) 4F–6F<br>• <strong>Hours:<\/strong> Reading room weekdays/weekends 09:00~23:00 (during semester)<br>• <strong>Library contact:<\/strong> 02-2610-0346~7<br><br><strong>🪑 Facility details<\/strong><br>• <strong>QUIET STUDY ZONE (4F):<\/strong> 80-seat self-study area · enter with student ID or mobile library card verification (semester 09:00~23:00 / vacation 09:00~21:00)<br>• <strong>Seminar room / study room (6F):<\/strong> group discussions and seminars · eight 8-person rooms · one 16-person room (minimum 2 people)<br>• <strong>How to reserve:<\/strong> Library website (<a href=\"http://lib.yuhan.ac.kr\" target=\"_blank\">lib.yuhan.ac.kr<\/a>) → Library Services → Facility Reservation → choose category and date → check the time and reserve (or the 'Yuhan University Library' app)<br>• <strong>Confirmation:<\/strong> for the seminar room, confirm your reservation at the 6F Reference Reading Room desk with your mobile library card<br><a href=\"https://www.yuhan.ac.kr/ibuilder.do?menu_idx=3175\" target=\"_blank\">See the library information page<\/a>"
  },
  {
   "keywords": [
@@ -4467,6 +4487,143 @@
  },
  {
   "keywords": [
+   "copy",
+   "photocopy",
+   "print",
+   "printer",
+   "printing",
+   "multifunction printer",
+   "binding",
+   "pc room",
+   "computer use",
+   "복사",
+   "프린트",
+   "프린터",
+   "인쇄",
+   "출력",
+   "복합기",
+   "제본",
+   "복사기",
+   "pc실",
+   "컴퓨터사용",
+   "pc 쓸",
+   "pc쓸",
+   "pc사용",
+   "pc 사용",
+   "pc 이용"
+  ],
+  "answer": "🖨️ <strong>Copying · printing (self-service multifunction printers)<\/strong><br><br>• <strong>Locations (Library, Bldg 7):<\/strong> 2 on 4F 'NEW' SQUARE, 1 in the 5F Reading Room, 1 in the 6F Reference Reading Room (B&amp;W\/color)<br>• <strong>Fees (B&amp;W):<\/strong> A4 60 won, B4·A3 120 won<br>• <strong>Fees (color):<\/strong> A4 250 won, B4·A3 500 won<br>• <strong>Payment:<\/strong> credit·debit card, transit card, Zero Pay, Kakao Pay<br>• <strong>PCs:<\/strong> 16 PCs at the 4F DIGITAL INFORMATION ZONE<br>• <strong>Library inquiries:<\/strong> 02-2610-0346~8<br><a href=\"https:\/\/www.yuhan.ac.kr\/ibuilder.do?menu_idx=3175\" target=\"_blank\">See the library information page<\/a>"
+ },
+ {
+  "keywords": [
+   "cafe 1847",
+   "café 1847",
+   "cafe1847",
+   "cafe",
+   "café",
+   "coffee",
+   "1847",
+   "카페1847",
+   "카페",
+   "커피",
+   "1847"
+  ],
+  "answer": "☕ <strong>Campus café (Café 1847)<\/strong><br><br>• <strong>Location:<\/strong> Bldg 7 (Ilhan New Memorial Hall) 4F 'NEW' SQUARE<br>• <strong>Hours (semester):<\/strong> 09:00~18:00<br>• <strong>Hours (vacation):<\/strong> 10:00~17:00"
+ },
+ {
+  "keywords": [
+   "leave limit",
+   "leave count",
+   "how many leaves",
+   "number of leaves",
+   "leave of absence limit",
+   "leave extension",
+   "extend leave",
+   "leave period limit",
+   "휴학횟수",
+   "휴학 횟수",
+   "휴학몇번",
+   "몇번휴학",
+   "휴학은몇",
+   "휴학몇년",
+   "휴학최대",
+   "휴학제한",
+   "휴학은통산",
+   "휴학통산",
+   "통산몇년",
+   "휴학기간제한",
+   "휴학연장횟수"
+  ],
+  "answer": "🏠 <strong>Leave period and number of leaves (University Regulations Art. 19③)<\/strong><br><br>• A leave of absence <strong>may not exceed one year<\/strong> and is granted <strong>up to 4 times<\/strong> while enrolled.<br>• Leaves for illness, start-up, military duty, imprisonment due to conscientious objection to military service, or pregnancy·childbirth·childcare <strong>do not count toward the number of leaves.<\/strong><br>• A start-up leave may last up to 2 years (4 consecutive semesters).<br>• For how this applies to you, check with the Academic Support Team, Office of Academic Affairs (02-2610-0312~6)."
+ },
+ {
+  "keywords": [
+   "class cancelled",
+   "class canceled",
+   "cancel class",
+   "makeup class",
+   "make-up class",
+   "makeup lecture",
+   "cancelled class",
+   "canceled class",
+   "휴강",
+   "보강",
+   "휴강신청",
+   "보강일"
+  ],
+  "answer": "📢 <strong>Class cancellation and make-up classes (Enforcement Rules Art. 27)<\/strong><br><br>• To cancel a class, the instructor must submit a class cancellation·make-up permission request through the department head to the Office of Academic Affairs and obtain approval.<br>• If a holiday is designated as a make-up day, the permission request may be skipped, and online classes may not be cancelled.<br>• Whether a particular course is cancelled cannot be checked in this chatbot. Please ask the instructor or your department."
+ },
+ {
+  "keywords": [
+   "seasonal semester",
+   "summer semester",
+   "winter semester",
+   "summer session",
+   "winter session",
+   "summer class",
+   "winter class",
+   "계절학기",
+   "계절수업",
+   "여름학기",
+   "겨울학기"
+  ],
+  "answer": "🗓️ <strong>Seasonal semester (Seasonal Semester Operation Regulations)<\/strong><br><br>• <strong>Eligibility:<\/strong> Currently enrolled students of Yuhan University<br>• <strong>Credits:<\/strong> Up to 6 credits per semester (except seasonal semesters run for field practice or government-funded projects)<br>• <strong>Class period:<\/strong> Within 4 weeks<br>• Courses you registered for <strong>cannot be changed or cancelled.<\/strong><br>• Courses with fewer than 15 students are cancelled (unless the President approves an exception).<br>• Earned credits are included in total earned credits and the GPA."
+ },
+ {
+  "keywords": [
+   "percentile",
+   "percentile score",
+   "conversion score",
+   "converted score",
+   "percentage score",
+   "out of 100",
+   "백분위",
+   "환산점수",
+   "백분율",
+   "백점만점",
+   "점수환산"
+  ],
+  "answer": "🔢 <strong>Converting a GPA to a percentile score<\/strong><br><br>Converting a GPA to a percentile score follows the <strong>Attached Tables 1·2<\/strong> of Article 40③ of the Enforcement Rules of the University Regulations. For your own converted score, check with the Academic Support Team, Office of Academic Affairs (02-2610-0312~6)."
+ },
+ {
+  "keywords": [
+   "name change",
+   "change of name",
+   "change name",
+   "rename",
+   "personal information correction",
+   "student record correction",
+   "개명",
+   "이름변경",
+   "이름 바꾸",
+   "이름바꿨",
+   "인적사항",
+   "학적부정정"
+  ],
+  "answer": "📝 <strong>Correcting personal information in the student record, such as a name change (Enforcement Rules Art. 33)<\/strong><br><br>Submit the <strong>Application for Correction of Student Record Entries<\/strong> with supporting documents attached. Inquiries: Academic Support Team, Office of Academic Affairs (02-2610-0312~6)"
+ },
+ {
+  "keywords": [
    "유한아트홀",
    "아트홀",
    "본관",
@@ -4475,7 +4632,7 @@
   ],
   "answer": "🏛️ <strong>Main building · Yuhan Art Hall<\/strong><br><br>• The main building is <strong>Yu Jae-ra Hall (Bldg 8)<\/strong>.<br>• <strong>Yuhan Art Hall<\/strong> is in Yu Jae-ra Hall."
  },
- {
+{
   "keywords": [
    "도서관방학",
    "도서관 방학",
@@ -4486,6 +4643,74 @@
    "cafe vacation"
   ],
   "answer": "📖 <strong>Vacation hours<\/strong><br><br>• 'NEW' SQUARE (incl. Café 1847), 4F: weekdays 10:00~17:00<br>• Reading rooms 5F·6F: weekdays 10:00~17:00<br>• QUIET STUDY ZONE 4F: 09:00~21:00 (every day)"
+ },
+ {
+  "keywords": [
+   "§일반휴학"
+  ],
+  "answer": "🏠 <strong>General leave of absence<\/strong><br><br>• <strong>Application:<\/strong> From each semester's leave application period until before final exams<br>• <strong>Additional tuition on return:<\/strong><br> - Within 30 days of semester start: none<br> - Day 31~60: additional 1\/3<br> - Day 61~90: additional 1\/2<br> - After day 90: full amount again"
+ },
+ {
+  "keywords": [
+   "§군입대휴학"
+  ],
+  "answer": "🪖 <strong>Military leave of absence<\/strong><br><br>• <strong>Application:<\/strong> Apply online from 10 days before enlistment until enlistment<br>• If you enlist while on general leave, you must apply for a <strong>change of leave period (military)<\/strong>."
+ },
+ {
+  "keywords": [
+   "§국가장학금"
+  ],
+  "answer": "🎓 <strong>National Scholarship<\/strong><br><br>• You must <strong>apply separately<\/strong> at the Korea Student Aid Foundation (<a href=\"https:\/\/www.kosaf.go.kr\" target=\"_blank\">kosaf.go.kr<\/a>).<br>• Inquiries: Student Welfare Team 02-2610-0330~2"
+ },
+ {
+  "keywords": [
+   "§근로장학"
+  ],
+  "answer": "💼 <strong>National Work-Study · On-campus Volunteer Scholarship<\/strong><br><br>• Responsible office: Student Welfare Team<br>• Inquiries: 02-2610-0331"
+ },
+ {
+  "keywords": [
+   "§분할납부"
+  ],
+  "answer": "💳 <strong>Tuition installment payment<\/strong><br><br>• <strong>Eligibility:<\/strong> Students with unavoidable reasons who cannot pay the full amount within the registration period (excluded: students receiving a scholarship covering more than 50% of tuition, students enrolled in fewer than 10 credits, and freshmen in the 1st semester of the 1st year)<br>• <strong>How:<\/strong> Integrated Information System → Registration → Apply for tuition installment payment → Select the number of installments (2~4)<br>• <strong>Application period:<\/strong> Accepted before the payment period; check the notice board on the university website."
+ },
+{
+  "keywords": [
+   "who are you",
+   "what are you",
+   "introduce yourself",
+   "about yuhanbot",
+   "how were you made",
+   "who made you",
+   "are you chatgpt",
+   "chatgpt",
+   "gpt",
+   "gemini",
+   "claude",
+   "rag",
+   "database",
+   "db",
+   "hallucination",
+   "how do you work",
+   "누구",
+   "정체",
+   "자기소개",
+   "너는",
+   "유한봇",
+   "만들었",
+   "제작",
+   "어떤 ai",
+   "데이터베이스",
+   "원리",
+   "환각",
+   "어떻게 만들어",
+   "제미나이",
+   "클로드",
+   "개발자",
+   "만든사람",
+   "할루시네이션"
+  ],
+  "answer": "🤖 <strong>About YuhanBot<\/strong><br><br>Hi! I’m <strong>YuhanBot<\/strong>, the campus guide assistant built and operated by Yuhan University’s <strong>Student Welfare Team<\/strong>.<br><br>Rather than letting a general-purpose AI invent answers, I work as a <strong>search-based guide chatbot<\/strong> grounded directly in Yuhan University’s official regulations, academic calendar, verified campus guide DB, and latest notices — designed to <strong>avoid hallucinated answers and stay accurate<\/strong>.<br><br>I’m updated regularly from real student questions. If an answer misses the mark, please tap <strong>👎<\/strong> so I can improve!"
  }
 ]
 </script>
@@ -4508,6 +4733,8 @@
     } else {
         document.body.style.overflow = '';
     }
+    // Hide the install banner / iOS guide while the chatbot tab is open (CSS: body.cb-open)
+    document.body.classList.toggle('cb-open', id === 'chatbot');
     
     // 탭 바 스크롤 조정 (모바일)
     btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
@@ -5250,7 +5477,7 @@ const studentSynonyms = {
     "증명서":"발급","서류":"발급","재학증":"발급","성적증":"발급",
     "졸업증":"발급","인증서":"발급","서증":"발급",
     // ── 통신/인터넷 ──
-    "와파":"와이파이","와이파":"와이파이","인터넷":"와이파이","wifi":"와이파이",
+    "와파":"와이파이","와이파":"와이파이","wifi":"와이파이",
     "와이화이":"와이파이","무선":"와이파이",
     // ── 연락처 ──
     "전번":"전화번호","번호":"전화번호","연락처":"전화번호","연락":"전화번호",
@@ -5290,6 +5517,9 @@ const deptDB = JSON.parse(document.getElementById('dept-data').textContent);
 const localKB = JSON.parse(document.getElementById('kb-data').textContent);
 
 // 4. 지능형 검색 및 꼬리 질문(연관 추천) 로직
+// KB minimum confidence score — 0 keeps the current behaviour (answer whenever score > 0).
+// Raise it to send weak partial matches to 'not found' (rules / notices / website info). e.g. 20
+const KB_MIN_SCORE = 0;
 function findEnhancedAnswer(userInput) {
     // ── 1. 텍스트 정규화 (오타·띄어쓰기 완화) ──
     let raw   = userInput.trim();
@@ -5307,18 +5537,21 @@ function findEnhancedAnswer(userInput) {
 
     // ── 2. 오타 교정 테이블 ──
     const typoMap = {
-        // 자주 틀리는 단어
-        "수강신청":"수강신청","수강신쳥":"수강신청","수강싱청":"수강신청",
+        // Common typos (left → right). Entries that map a word to itself were removed.
+        "수강신쳥":"수강신청","수강싱청":"수강신청",
         "장핰금":"장학금","장확금":"장학금","장학끔":"장학금",
-        "휴확":"휴학","휴학":"휴학","흐학":"휴학",
-        "졸업":"졸업","졸업요건":"졸업","졸어":"졸업",
-        "도서관":"도서관","도서괸":"도서관","도서곤":"도서관",
-        "보건실":"보건실","보건씰":"보건실","보건쉴":"보건실",
-        "와이파이":"와이파이","와이파리":"와이파이","와이퐈이":"와이파이",
-        "웰니스":"웰니스","웰니":"웰니스","웰리스":"웰니스","웰니쓰":"웰니스",
-        "흡연":"흡연","흡연구역":"흡연구역","흡역":"흡연",
-        "증명서":"증명서","증명":"증명서","증병서":"증명서",
-        "성적":"성적","성저":"성적","성쩍":"성적",
+        "휴확":"휴학","흐학":"휴학",
+        "졸업요건":"졸업","졸어":"졸업",
+        "도서괸":"도서관","도서곤":"도서관",
+        "보건씰":"보건실","보건쉴":"보건실",
+        "와이파리":"와이파이","와이퐈이":"와이파이",
+        "웰니":"웰니스","웰리스":"웰니스","웰니쓰":"웰니스",
+        "흡역":"흡연",
+        "증명(?!서)":"증명서","증병서":"증명서",   // stops '증명서' turning into '증명서서'
+        "성저":"성적","성쩍":"성적",
+        // Typos seen in real question logs
+        "주챠":"주차","천우너":"천원","해식메":"학식","작취":"작치",
+        "스터데룸":"스터디룸",
     };
     for (const [wrong, right] of Object.entries(typoMap)) {
         text = text.replace(new RegExp(wrong.replace(/\s/g,''), 'g'), right);
@@ -5331,6 +5564,20 @@ function findEnhancedAnswer(userInput) {
             searchText += ' ' + val.replace(/\s/g,'').toLowerCase();
         }
     }
+
+    // ── 3-1. Whitespace tokens with trailing particles stripped ──
+    //   Two-letter abbreviations (식영, 사복 …) used to match only when the whole input was exactly that word,
+    //   so "식영 졸업학점" or "사복 시간표" never matched the department.
+    const DEPT_TOKEN_JOSA = ['으로','에서','에게','부터','까지','보다','처럼','이라고','이랑','이나','은','는','이','가','을','를','에','의','도','만','과','와','랑','로','야','요','쪽'];
+    const rawTokens = raw.toLowerCase().split(/[\s,./?~!()'"·:;]+/).filter(Boolean).map(t => {
+        for (const j of DEPT_TOKEN_JOSA) {
+            if (t.length >= 3 && t.endsWith(j)) return t.slice(0, -j.length);
+        }
+        return t;
+    });
+    const tokenSet = new Set(rawTokens);
+    // Two-letter aliases that are also ordinary words (방문=visit, 전기, 항공 …) are skipped inside sentences; an exact whole-input match (text===ac) still works as before
+    const DEPT_SHORT_SKIP = new Set(['방문', '광고', '인지', '전자', '전기', '기계', '소방', '게임', '회계', '경영', '재활', '항공', '제약', '피부', '패션', '화공', '보육', '관광', '세무', '연예']);
 
     // ── 4. 학과/전공 우선 매칭 (aliases + shortDept + 완전명칭) ──
     let matchedDept = null;
@@ -5356,7 +5603,7 @@ function findEnhancedAnswer(userInput) {
                 const ac = alias.replace(/\s/g,'').toLowerCase();
                 // ac.includes(text) 제거: "전자"alias가 "전자출결" 입력을 잘못 매칭하는 문제 방지
                 // text가 alias를 포함(text.includes(ac))하거나 완전일치(text===ac)만 허용
-                if (ac.length >= 2 && (text === ac || (ac.length >= 3 && text.includes(ac)))) {
+                if (ac.length >= 2 && (text === ac || (ac.length >= 3 && text.includes(ac)) || (ac.length === 2 && !DEPT_SHORT_SKIP.has(ac) && tokenSet.has(ac)))) {
                     const s = ac.length * 3;
                     if (s > dScore) dScore = s;
                 }
@@ -5372,50 +5619,98 @@ function findEnhancedAnswer(userInput) {
             matchedDept = dept;
         }
     }
+    // When the question names a department AND asks about something else (lockers, graduation, credits, timetable,
+    // lab, scholarship, tuition, leave, readmission, major change, retake, excused absence, attendance, withdrawal,
+    // transfer, employment …), do not answer with the office card alone: find the KB answer and attach the
+    // department contact below it. If KB has no answer, show the office card plus a short note.
+    const DEPT_OTHER_INTENT = /사물함|졸업|학점|시간표|실습|장학|등록|휴학|복학|전과|재수강|공결|출결|자퇴|제적|편입|취업|인턴|수강|성적|시험|과제|증명서|도서관|주차|군입대|예비군|휴강|보강|계절학기|학사일정|국가장학|학자금|분할납부|동아리/;
+    let deptCard = '';
+    let deptInfo = null;
     if (matchedDept && matchedDeptScore > 0) {
         const info = deptDB[matchedDept];
-        return `<div style="background:#f8f9ff; padding:14px; border-radius:12px; border-left:4px solid var(--blue); margin-bottom:4px; box-shadow:0 2px 8px rgba(26,63,168,0.06);">
+        deptInfo = info;
+        const box = `<div style="background:#f8f9ff; padding:14px; border-radius:12px; border-left:4px solid var(--blue); margin-bottom:4px; box-shadow:0 2px 8px rgba(26,63,168,0.06);">
             <strong style="font-size:14.5px; color:var(--blue);">🎓 ${matchedDept} office</strong><br><br>
             <div style="font-size:13px; line-height:1.7; color:#333;">
                 • <strong>Location:</strong> ${info.loc}<br>
                 • <strong>Phone:</strong> <span style="color:var(--orange); font-weight:700;">${info.phone}</span>
             </div>
         </div>`;
+        if (!DEPT_OTHER_INTENT.test(text)) return box;   // department only → office card, as before
+        deptCard = box;
+    }
+
+    // ── 4-1. Department + another intent: hide the department name/alias itself before KB matching ──
+    //   e.g. '응급' ⊂ '응급구조과' made "응급구조학과 사물함" return the health room (보건실) answer;
+    //   '치료' ⊂ '작업치료과' and '약' ⊂ '유한바이오제약전공' (synonym '약'→'보건실') have the same cause.
+    //   KB matching runs on a copy where the department name/alias spans are replaced with '□',
+    //   so genuine other intents (graduation credits, scholarship, employment, course registration…) still match.
+    let kbText = text;
+    let kbSearchText = searchText;
+    if (deptCard) {
+        const deptForms = [];
+        const addDeptForm = f => {
+            const c = String(f || '').replace(/\s/g, '').toLowerCase();
+            if (c.length >= 2 && !deptForms.includes(c)) deptForms.push(c);
+        };
+        addDeptForm(matchedDept);
+        addDeptForm(matchedDept.replace(/학과|전공|과$|학부|부$/g, ''));
+        (deptInfo.aliases || []).forEach(addDeptForm);
+        deptForms.sort((a, b) => b.length - a.length);   // mask longer forms first so '응급구조' is not left inside '응급구조과'
+        const maskDept = s => {
+            let out = s;
+            for (const f of deptForms) out = out.split(f).join('□');
+            return out;
+        };
+        kbText = maskDept(text);
+        kbSearchText = kbText;   // redo the synonym expansion on the masked text (avoids '약' inside 제약 → '보건실')
+        for (const [key, val] of Object.entries(studentSynonyms)) {
+            if (kbText.includes(key.replace(/\s/g, '').toLowerCase())) {
+                kbSearchText += ' ' + val.replace(/\s/g, '').toLowerCase();
+            }
+        }
     }
 
     // ── 5. KB 점수 매칭 (길이² 가중 + 부분매칭) ──
     let bestItem   = null;
     let secondBest = null;
     let bestScore  = 0;
+    let secondScore = 0;
 
     for (const item of localKB) {
         let score = 0;
         for (const kw of item.keywords) {
             const kwClean = kw.replace(/\s/g,'').toLowerCase();
-            if (searchText.includes(kwClean) || text.includes(kwClean)) {
+            if (kbSearchText.includes(kwClean) || kbText.includes(kwClean)) {
                 score += kwClean.length * kwClean.length;  // 길이² 가중
             }
             // 부분 매칭: 3글자 이상 키워드의 앞 2/3가 포함되면 부분 점수
             if (kwClean.length >= 3) {
                 const partial = kwClean.substring(0, Math.ceil(kwClean.length * 0.7));
-                if (text.includes(partial) && !text.includes(kwClean)) {
+                if (kbText.includes(partial) && !kbText.includes(kwClean)) {
                     score += Math.floor(kwClean.length * 1.5);
                 }
             }
         }
         if (score > bestScore) {
-            secondBest = bestItem;
+            secondBest = bestItem; secondScore = bestScore;   // the previous best becomes the second
             bestScore  = score;
             bestItem   = item;
-        } else if (score > 0 && score < bestScore && !secondBest) {
-            secondBest = item;
+        } else if (score > secondScore) {                    // highest-scoring item among the rest = real second best
+            secondBest = item; secondScore = score;
         }
     }
 
-    if (bestItem) {
+    const kbHit = !!(bestItem && bestScore >= KB_MIN_SCORE);
+    if (kbHit) {
         let resHTML = `<div style="background:#f8f9ff; padding:14px; border-radius:12px; border-left:4px solid var(--blue); margin-bottom:4px; box-shadow:0 2px 8px rgba(26,63,168,0.06);">
             <div style="font-size:13px; line-height:1.7; color:#333;">${bestItem.answer}</div>
         </div>`;
+        if (deptCard) {   // department + another intent → attach the department contact under the KB answer
+            resHTML += `<div style="margin-top:10px; padding:10px 12px; border-radius:10px; background:#f8f9ff; border:1px solid #dde6ff; font-size:12px; line-height:1.7; color:#333;">
+                🎓 <strong>${matchedDept} contact</strong> · ${deptInfo.loc} · <span style="color:var(--orange); font-weight:700;">${deptInfo.phone}</span>
+            </div>`;
+        }
         if (secondBest && secondBest.keywords[0]) {
             let recKw = secondBest.keywords[0];
             if (recKw.length > 8) recKw = recKw.substring(0, 8) + '...';
@@ -5428,8 +5723,14 @@ function findEnhancedAnswer(userInput) {
         }
         return resHTML;
     }
+    // Department + another intent, but KB has no answer: show the office card plus a note (skip the guide body search)
+    if (deptCard) {
+        return deptCard + `<div style="margin-top:8px; padding:10px 12px; border-radius:10px; background:#fff7ed; border-left:4px solid var(--orange); font-size:12px; line-height:1.6; color:#7a2e00;">
+            🔎 I couldn't find this in the guide. Please ask the ${matchedDept} office (${deptInfo.loc} · ${deptInfo.phone}).
+        </div>`;
+    }
 // ── 5.5. 안내서 본문 자동 검색 (지식베이스에 없을 경우 HTML 직접 검색) ──
-    if (!bestItem) {
+    if (!kbHit) {
         const cards = document.querySelectorAll('.card, .accordion-item');
         let foundCard = null;
         let foundTitle = '';
@@ -5464,7 +5765,7 @@ function findEnhancedAnswer(userInput) {
     // ── 6. 완전 실패 → 유사 키워드 힌트 제공 ──
     // 질문에서 2글자 이상 추출해 가장 비슷한 키워드 찾기
     let hint = '';
-    const allKws = localKB.flatMap(item => item.keywords).filter(k => k.length >= 2);
+    const allKws = localKB.flatMap(item => item.keywords).filter(k => k.length >= 2 && k[0] !== '§');
     let bestHintScore = 0;
     for (const kw of allKws) {
         const kwC = kw.replace(/\s/g,'').toLowerCase();
