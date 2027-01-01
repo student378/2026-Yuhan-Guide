@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2027-01-01T16:29:43+09:00",
+  "contentHash": "sha256:27cbddd9609f9d5ef916a1bf4f4b1ea7457b0f64309bd239f2f15caef8b15c39",
+  "source": {
+    "site": "유한대학교 홈페이지",
+    "page": "https://www.yuhan.ac.kr/ibuilder.do?menu_idx=3180",
+    "collector": "scripts/fetch_cafeteria_menu.py (GitHub Actions 저빈도 수집)",
+    "note": "정적 주간 식단표 HTML을 구조화한 참고용 데이터입니다. 원문이 바뀌면 지연될 수 있으니 원문 링크도 함께 제공합니다."
+  },
+  "restaurants": {
+    "student": {
+      "key": "student",
+      "dietType": 2,
+      "name": "학생식당",
+      "title": "학생 식단표",
+      "url": "https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=2",
+      "status": "preparing",
+      "message": "준비중입니다.",
+      "postedDate": null,
+      "periodStart": null,
+      "periodEnd": null,
+      "hours": "",
+      "prices": [],
+      "imageUrls": [],
+      "days": []
+    },
+    "staff": {
+      "key": "staff",
+      "dietType": 1,
+      "name": "교직원식당",
+      "title": "교직원 식단표",
+      "url": "https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=1",
+      "status": "ok",
+      "message": "",
+      "postedDate": "2026-12-24",
+      "periodStart": "2026-12-28",
+      "periodEnd": "2027-01-01",
+      "hours": "",
+      "prices": [],
+      "imageUrls": [],
+      "days": [
+        {
+          "date": "2026-12-28",
+          "label": "28일 (월)",
+          "weekday": "월",
+          "lunch": [
+            "잡곡밥/백미밥",
+            "김치콩나물국",
+            "마파두부",
+            "파인너비아니조림",
+            "돈나물&초장",
+            "깍두기",
+            "크로플"
+          ],
+          "dinner": [],
+          "special": []
+        },
+        {
+          "date": "2026-12-29",
+          "label": "29일 (화)",
+          "weekday": "화",
+          "lunch": [
+            "잡곡밥/백미밥",
+            "순두부계란국",
+            "한식잡채",
+            "미역레몬초무침",
+            "오그락지진미채무침",
+            "포기김치",
+            "숭늉"
+          ],
+          "dinner": [],
+          "special": []
+        },
+        {
+          "date": "2026-12-30",
+          "label": "30일 (수)",
+          "weekday": "수",
+          "lunch": [
+            "매콤어묵꼬마김밥",
+            "유부팽이장국",
+            "매콤떡볶이",
+            "모듬튀김",
+            "그린샐러드&드레싱",
+            "포기김치",
+            "포도쥬스"
+          ],
+          "dinner": [],
+          "special": []
+        },
+        {
+          "date": "2026-12-31",
+          "label": "31일 (목)",
+          "weekday": "목",
+          "lunch": [
+            "잡곡밥/백미밥",
+            "스지설렁탕&소면사리",
+            "순두부찜",
+            "치커리겉절이",
+            "고추지무침",
+            "깍두기",
+            "단호박식혜"
+          ],
+          "dinner": [],
+          "special": []
+        },
+        {
+          "date": "2027-01-01",
+          "label": "01일 (금)",
+          "weekday": "금",
+          "lunch": [
+            "신정",
+            "새해 복 많이 받으세요!!"
+          ],
+          "dinner": [],
+          "special": []
+        }
+      ]
+    }
+  }
+}

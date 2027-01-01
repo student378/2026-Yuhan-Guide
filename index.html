@@ -814,6 +814,52 @@
 
   gtag('config', 'G-YGF2CVE694'); // 꼭 본인 ID로 변경하세요!
 </script>
+<style id="caf-style">
+/* ==== cafeteria-menu CSS (menu-prep) start ==== */
+/* 🍚 구내식당 오늘의 메뉴 (cafeteria-menu.json) — 챗봇 답변 카드 + '6. 구내식당' 요약 카드 */
+.caf-card{font-size:12.5px;line-height:1.6;color:#333;min-width:210px;}
+.caf-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14.5px;font-weight:800;color:var(--orange);margin-bottom:8px;}
+.caf-date{font-size:11px;font-weight:700;color:#fff;background:var(--orange);border-radius:10px;padding:2px 8px;letter-spacing:.2px;}
+.caf-sec{border:1px solid #eef0f8;border-radius:12px;padding:9px 11px;margin-bottom:8px;background:#fcfdff;}
+.caf-sec.student{border-color:#ffe0cc;background:#fffaf6;}
+.caf-sec.staff{border-color:#bdf0ed;background:#f4fdfc;}
+.caf-sec-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13.5px;font-weight:800;color:#1a3fa8;margin-bottom:5px;}
+.caf-badge{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:9px;background:#fff0e6;color:var(--orange);border:1px solid #ffe0cc;}
+.caf-meal{display:flex;align-items:flex-start;gap:8px;margin:5px 0;}
+.caf-meal-label{flex:0 0 36px;font-size:11.5px;font-weight:800;color:var(--teal);padding-top:3px;white-space:nowrap;}
+.caf-meal-items{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px;}
+.caf-item{display:inline-block;background:#fff;border:1px solid #e6ebf5;border-radius:8px;padding:2px 7px;font-size:12px;line-height:1.5;color:#333;word-break:keep-all;}
+.caf-msg{font-size:12.5px;color:#555;background:#f8f9ff;border-radius:8px;padding:8px 10px;margin:4px 0;line-height:1.6;}
+.caf-msg-mini{font-size:11.5px;padding:4px 8px;margin:2px 0;}
+.caf-orig{font-size:11.5px;color:#5b6475;margin-top:2px;}
+.caf-note{font-size:11px;color:#8a94a6;margin-top:3px;}
+.caf-week{margin-top:6px;border-top:1px dashed #dfe5f0;padding-top:5px;}
+.caf-week summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--blue);padding:4px 0;list-style-position:inside;}
+.caf-day{padding:6px 0 4px;border-top:1px solid #f0f3f9;}
+.caf-day:first-of-type{border-top:none;}
+.caf-day-head{font-size:11.5px;font-weight:800;color:#556;margin-bottom:2px;}
+.caf-day-head.today{color:var(--orange);}
+.caf-imgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;}
+.caf-imgs img{display:block;max-width:120px;max-height:90px;border-radius:8px;border:1px solid #e6ebf5;}
+.caf-hours{font-size:11.5px;color:#5b6475;line-height:1.5;margin-top:7px;}
+.caf-links{display:flex;gap:8px;margin-top:8px;}
+.caf-links a{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;}
+.caf-links a.st{background:#fff0e6;color:var(--orange);border:1px solid #ffe0cc;box-shadow:0 2px 6px rgba(242,101,34,0.15);}
+.caf-links a.sf{background:#e0f7f6;color:var(--teal);border:1px solid #bdf0ed;box-shadow:0 2px 6px rgba(43,191,179,0.15);}
+.caf-src{margin-top:8px;font-size:10.5px;color:#8a94a6;line-height:1.5;}
+.caf-loading{font-size:12.5px;color:#8a94a6;padding:6px 2px;}
+/* '6. 구내식당' 카드 안 오늘의 메뉴 요약 */
+.caf-today-card{margin-top:10px;border:1px solid #ffe0cc;border-radius:10px;padding:9px 11px;background:#fffaf6;}
+.caf-today-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:800;color:var(--orange);margin-bottom:5px;}
+.caf-today-date{font-size:10.5px;font-weight:700;color:#fff;background:var(--orange);border-radius:9px;padding:1px 7px;}
+.caf-today-row{padding:5px 0;border-top:1px dashed #f1e2d6;}
+.caf-today-row:first-of-type{border-top:none;}
+.caf-today-name{font-size:12px;font-weight:800;color:#1a3fa8;margin-bottom:2px;}
+.caf-today-line{font-size:11.5px;color:#666;line-height:1.55;}
+.caf-today-card .caf-src{margin-top:5px;}
+.caf-ask-btn{margin-top:7px;width:100%;padding:8px 10px;border-radius:8px;border:1px solid #ffe0cc;background:#fff0e6;color:var(--orange);font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+/* ==== cafeteria-menu CSS (menu-prep) end ==== */
+</style>
 </head>
 <body>
 
@@ -1840,6 +1886,8 @@
     <div class="info-row"><span class="info-label">교직원식당</span><span>2층 / 11:30 ~ 13:30</span></div>
     <div class="info-row"><span class="info-label">학생식당</span><span>1층 / 11:00 ~ 15:00 (코너별 상이)</span></div>
     <div class="notice" style="font-size:11px">학생식당 메뉴는 한식, 분식으로 구성</div>
+
+    <div id="cafeteriaTodayCard" class="caf-today-card" style="display:none;"></div>
 
     <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
       <a href="https://www.yuhan.ac.kr/ibuilder.do?menu_idx=3180" target="_blank" 
@@ -5072,14 +5120,9 @@ function findEnhancedAnswer(userInput) {
     let raw   = userInput.trim();
     let text  = raw.replace(/\s/g, '').toLowerCase();
 // 👇 [추가된 코드] '메뉴/식단' 관련 질문 무조건 최우선 처리 👇
-    const menuKeywords = ['메뉴', '식단', '오늘학식', '학식', '밥뭐야', '점심', '식당'];
+    const menuKeywords = ['메뉴', '식단', '오늘학식', '학식', '밥뭐야', '점심', '식당', '교식', '교직원식단', '교직원식당', '학생식당', '학생식단', '오늘메뉴', '해식메', '식단표'];
     if (menuKeywords.some(kw => text.includes(kw))) {
-        return '🍱 <strong style="font-size:14.5px; color:var(--orange);">오늘의 맛있는 학식 메뉴가 궁금하시군요!</strong><br><br>' +
-               '이번 주 학생식당과 교직원식당의 상세한 식단표는 아래 버튼을 눌러 바로 확인하실 수 있습니다. 🤤<br><br>📍 <strong>학생식당:<\/strong> 학생회관 1층 11:00~15:00 (코너별 상이)<br>📍 <strong>교직원식당:<\/strong> 학생회관 2층 11:30~13:30<br><br>' +
-               '<div style="display:flex; gap:8px; margin-top:8px;">' +
-               '<a href="https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=2" target="_blank" style="flex:1; display:flex; justify-content:center; align-items:center; gap:6px; background:#fff0e6; color:var(--orange); border:1px solid #ffe0cc; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; text-decoration:none; box-shadow:0 2px 6px rgba(242,101,34,0.15);">🍱 학생식단 보기</a>' +
-               '<a href="https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=1" target="_blank" style="flex:1; display:flex; justify-content:center; align-items:center; gap:6px; background:#e0f7f6; color:var(--teal); border:1px solid #bdf0ed; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; text-decoration:none; box-shadow:0 2px 6px rgba(43,191,179,0.15);">🍲 교직원식단 보기</a>' +
-               '</div>';
+        return cafeteriaAnswerSync(text);
     }
 
     // ── 2. 오타 교정 테이블 ──
@@ -7138,6 +7181,322 @@ function cbLogToSheet(question, answerHtml) {
         body: JSON.stringify({ question: cbMask(question).slice(0, 300), answerType: cbClassify(question, answerHtml) })
     }).catch(() => {});
 }
+
+// ==== cafeteria-menu JS (menu-prep) start ====
+// ═══════════════════════════════════════════════════════════════════
+// 🍚 구내식당 오늘의 메뉴 (cafeteria-menu.json) — menu-prep 통합 스니펫
+//   · GitHub Actions가 저빈도로 수집한 정적 JSON(오늘/이번 주 식단)을 읽어
+//     챗봇 답변과 '구내식당' 안내 카드에 오늘의 메뉴를 바로 보여 준다.
+//   · 원문(유한대 홈페이지) 링크 버튼은 항상 함께 제공하고, JSON을 못 받으면 링크 버튼만 자동 폴백한다.
+//   · 날짜 판단은 KST(+9h) 고정. 오늘이 급식기간 밖이거나 준비중이면 솔직하게 안내하고
+//     가장 최근 등록 주간 메뉴를 '이번 주 전체 식단 보기' 접이식 토글로 제공한다.
+//   · 챗봇 경로: findEnhancedAnswer() 의 menuKeywords 블록 → cafeteriaAnswerSync(text).
+// ═══════════════════════════════════════════════════════════════════
+const CAF_LANG = 'ko';
+const CAF_URL = './cafeteria-menu.json';
+const CAF_LINK_STUDENT = 'https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=2';
+const CAF_LINK_STAFF = 'https://www.yuhan.ac.kr/diet/weekMenu.do?menu_idx=3180&dietType=1';
+
+const CAF_L = CAF_LANG === 'en' ? {
+  head: '🍱 Today’s cafeteria menu',
+  infoHead: "Today's cafeteria menu",
+  btnAskChat: '💬 Ask the chatbot for today’s menu',
+  badgeToday: "Today's menu",
+  lunch: 'Lunch', dinner: 'Dinner', special: 'Special', breakfast: 'Breakfast',
+  notReady: '{date} isn’t ready yet — the menu hasn’t been posted.',
+  preparingNote: 'During the semester the menu is posted on the Yuhan University website.',
+  originalMsg: 'Original message',
+  outOfPeriod: '{date} is outside the posted meal period or the menu isn’t ready yet.',
+  noMenuToday: 'No menu is posted for {date}.',
+  noMenuDay: 'No menu posted',
+  noDays: 'No weekly menu has been posted yet.',
+  weekToggle: "View this week’s full menu",
+  todayWord: 'Today',
+  imageNote: 'The menu is posted as an image on the original page below.',
+  btnStudent: '🍱 Student menu',
+  btnStaff: '🍲 Staff menu',
+  src: 'Posted {posted} · Meal period {period} · Source: Yuhan University website',
+  srcNoPosted: 'Source: Yuhan University website',
+  loading: '⏳ Loading today’s menu...',
+  fallbackMsg: 'The live menu could not be loaded right now. Tap the buttons below to see the original menu on the Yuhan University website.',
+  shortNoMenu: 'No menu for {date}',
+  shortPreparing: 'Menu not ready yet',
+  shortImage: 'Posted as an image',
+  shortStaff: 'Staff',
+  shortStudent: 'Student',
+  hoursLine: '📍 Student cafeteria: Student Union 1F, 11:00–15:00 (varies by corner) · Staff cafeteria: Student Union 2F, 11:30–13:30',
+  staffName: 'Staff cafeteria',
+  studentName: 'Student cafeteria'
+} : {
+  head: '🍱 오늘의 구내식당 메뉴',
+  infoHead: '오늘의 구내식당 메뉴',
+  btnAskChat: '💬 챗봇에서 오늘 메뉴 물어보기',
+  badgeToday: '오늘의 메뉴',
+  lunch: '점심', dinner: '석식', special: '특식', breakfast: '조식',
+  notReady: '오늘 {date}은 식단표가 준비중이에요.',
+  preparingNote: '학기·운영 중에는 유한대 홈페이지에 식단표가 올라와요.',
+  originalMsg: '원문 안내',
+  outOfPeriod: '오늘 {date}은 등록된 급식기간 밖이거나 식단표가 준비중이에요.',
+  noMenuToday: '오늘 {date}은 등록된 식단이 없어요.',
+  noMenuDay: '등록된 식단 없음',
+  noDays: '등록된 주간 식단이 아직 없어요.',
+  weekToggle: '이번 주 전체 식단 보기',
+  todayWord: '오늘',
+  imageNote: '식단표가 이미지로 게시되어 있어요. 아래 원문에서 확인해 주세요.',
+  btnStudent: '🍱 학생식단 보기',
+  btnStaff: '🍲 교직원식단 보기',
+  src: '등록일 {posted} · 급식기간 {period} · 출처: 유한대 홈페이지',
+  srcNoPosted: '출처: 유한대 홈페이지',
+  loading: '⏳ 오늘의 식단을 불러오는 중이에요...',
+  fallbackMsg: '지금은 식단 데이터를 불러오지 못했어요. 아래 버튼으로 유한대 홈페이지 원문 식단표를 확인해 주세요.',
+  shortNoMenu: '오늘 {date} 등록된 식단 없음',
+  shortPreparing: '식단표 준비중',
+  shortImage: '이미지 식단표 게시',
+  shortStaff: '교직원',
+  shortStudent: '학생',
+  hoursLine: '📍 학생식당: 학생회관 1층 11:00~15:00 (코너별 상이) · 교직원식당: 학생회관 2층 11:30~13:30',
+  staffName: '교직원식당',
+  studentName: '학생식당'
+};
+
+let _cafState = null;      // { data, error, fetchedAt }
+let _cafLoading = null;
+let _cafSlotSeq = 0;
+
+// ── 데이터 로더 (1회 비동기 fetch · 메모리 캐시 · 실패 시 링크 버튼 폴백) ──
+function cafeteriaEnsureLoaded(force) {
+  if (_cafState && !force && _cafState.data) return Promise.resolve(_cafState);
+  if (_cafLoading && !force) return _cafLoading;
+  _cafLoading = fetch(CAF_URL, { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => {
+      if (!d || !d.restaurants || !d.restaurants.staff || !d.restaurants.student) throw new Error('cafeteria-menu.json 형식 오류');
+      _cafState = { data: d, error: null, fetchedAt: Date.now() };
+      _cafLoading = null;
+      try { renderCafeteriaInfoCard(); } catch (e) {}
+      return _cafState;
+    })
+    .catch(e => {
+      _cafState = { data: null, error: String((e && e.message) || e), fetchedAt: Date.now() };
+      _cafLoading = null;
+      return _cafState;
+    });
+  return _cafLoading;
+}
+
+// ── 작은 유틸 ──
+function cafEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function cafKst(nowMs) {
+  const d = new Date((typeof nowMs === 'number' ? nowMs : Date.now()) + 9 * 3600 * 1000);
+  const y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+  const wdKo = '일월화수목금토'[d.getUTCDay()];
+  const wdEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()];
+  const key = y + '-' + String(m).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+  return { key: key, y: y, m: m, d: dd, weekday: CAF_LANG === 'en' ? wdEn : wdKo, label: key + ' (' + (CAF_LANG === 'en' ? wdEn : wdKo) + ')' };
+}
+const CAF_WD_EN = { '월': 'Mon', '화': 'Tue', '수': 'Wed', '목': 'Thu', '금': 'Fri', '토': 'Sat', '일': 'Sun' };
+function cafDayLabel(day) {
+  const m = String((day && day.date) || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const wdRaw = (day && day.weekday) || '';
+  const wd = CAF_LANG === 'en' ? (CAF_WD_EN[wdRaw] || wdRaw) : wdRaw;
+  if (m) return parseInt(m[2], 10) + '/' + parseInt(m[3], 10) + ' (' + wd + ')';
+  return (day && day.label) || '';
+}
+function cafHasItems(day) {
+  if (!day) return false;
+  if ((day.lunch && day.lunch.length) || (day.dinner && day.dinner.length) || (day.special && day.special.length) || (day.breakfast && day.breakfast.length)) return true;
+  return (day.others || []).some(o => o && o.items && o.items.length);
+}
+function cafMealRow(label, items) {
+  if (!items || !items.length) return '';
+  return '<div class="caf-meal"><span class="caf-meal-label">' + cafEsc(label) + '</span><div class="caf-meal-items">' +
+    items.map(i => '<span class="caf-item">' + cafEsc(i) + '</span>').join('') + '</div></div>';
+}
+function cafMealsHtml(day, L) {
+  if (!day) return '';
+  let html = '';
+  html += cafMealRow(L.breakfast, day.breakfast);
+  html += cafMealRow(L.lunch, day.lunch);
+  html += cafMealRow(L.dinner, day.dinner);
+  html += cafMealRow(L.special, day.special);
+  (day.others || []).forEach(o => { if (o && o.items && o.items.length) html += cafMealRow(o.label || '', o.items); });
+  return html;
+}
+function cafImagesHtml(rest) {
+  const imgs = (rest.imageUrls || []).slice(0, 4);
+  if (!imgs.length) return '';
+  return '<div class="caf-imgs">' + imgs.map(u =>
+    '<a href="' + cafEsc(rest.url) + '" target="_blank" rel="noopener"><img src="' + cafEsc(u) + '" alt="' + cafEsc(rest.name) + '" loading="lazy"></a>'
+  ).join('') + '</div>';
+}
+function cafLinksHtml(L) {
+  return '<div class="caf-links">' +
+    '<a class="st" href="' + CAF_LINK_STUDENT + '" target="_blank" rel="noopener">' + cafEsc(L.btnStudent) + '</a>' +
+    '<a class="sf" href="' + CAF_LINK_STAFF + '" target="_blank" rel="noopener">' + cafEsc(L.btnStaff) + '</a>' +
+    '</div>';
+}
+function cafSourceText(data, L) {
+  const rs = (data && data.restaurants) || {};
+  const cands = [rs.staff, rs.student].filter(r => r && (r.postedDate || r.periodStart));
+  const r = cands[0];
+  if (!r) return L.srcNoPosted;
+  const posted = r.postedDate || '-';
+  const period = (r.periodStart && r.periodEnd) ? (r.periodStart + ' ~ ' + r.periodEnd) : '-';
+  return L.src.replace('{posted}', posted).replace('{period}', period);
+}
+function cafSourceHtml(data, L) {
+  return '<div class="caf-src">' + cafEsc(cafSourceText(data, L)) + '</div>';
+}
+
+// ── 질문 → 식당 범위 ──
+//   교식·교직원 → 교직원식당만 | 학생식당·학생식단 → 학생식당만
+//   '학식' → 학생식당 우선 + 교직원식당 함께 | 그 외('오늘 메뉴', '점심 뭐야' …) → 둘 다
+function cafScopeFromText(text) {
+  const t = String(text || '').toLowerCase();
+  const staffNamed = /교식|교직원|staff/.test(t);
+  const studentNamed = /학생식당|학생식단|학생메뉴|student/.test(t);
+  const haksik = /학식/.test(t);
+  if (staffNamed && (studentNamed || haksik)) return ['staff', 'student'];
+  if (staffNamed) return ['staff'];
+  if (studentNamed) return ['student'];
+  if (haksik) return ['student', 'staff'];
+  return ['student', 'staff'];
+}
+
+// ── 식당 1곳 섹션 ──
+function cafSectionHtml(rest, nowMs, L) {
+  const t = cafKst(nowMs);
+  const cls = rest.key === 'staff' ? 'staff' : 'student';
+  const icon = rest.key === 'staff' ? '🍲' : '🍱';
+  const nm = rest.key === 'staff' ? L.staffName : L.studentName;
+  const out = [];
+  out.push('<div class="caf-sec ' + cls + '">');
+
+  if (rest.status === 'ok') {
+    const days = rest.days || [];
+    const today = days.find(d => d && d.date === t.key);
+    const inPeriod = !!(rest.periodStart && rest.periodEnd && t.key >= rest.periodStart && t.key <= rest.periodEnd);
+    const todayHas = !!(today && cafHasItems(today));
+    const showToday = todayHas && inPeriod;
+    out.push('<div class="caf-sec-title">' + icon + ' ' + cafEsc(nm) + (showToday ? ' <span class="caf-badge">' + cafEsc(L.badgeToday) + '</span>' : '') + '</div>');
+    if (showToday) {
+      out.push(cafMealsHtml(today, L));
+    } else if (!inPeriod) {
+      out.push('<div class="caf-msg">' + cafEsc(L.outOfPeriod.replace('{date}', t.label)) + '</div>');
+    } else if (todayHas) {
+      out.push(cafMealsHtml(today, L));
+    } else {
+      out.push('<div class="caf-msg">' + cafEsc(L.noMenuToday.replace('{date}', t.label)) + '</div>');
+    }
+    if (days.length) {
+      const rows = days.map(d => {
+        const isToday = d.date === t.key;
+        const head = '<div class="caf-day-head' + (isToday ? ' today' : '') + '">' + (isToday ? '📍 ' + cafEsc(L.todayWord) + ' · ' : '') + cafEsc(cafDayLabel(d)) + '</div>';
+        const body = cafHasItems(d) ? cafMealsHtml(d, L) : '<div class="caf-msg caf-msg-mini">' + cafEsc(L.noMenuDay) + '</div>';
+        return '<div class="caf-day' + (isToday ? ' today' : '') + '">' + head + body + '</div>';
+      }).join('');
+      out.push('<details class="caf-week"><summary>' + cafEsc(L.weekToggle) + '</summary>' + rows + '</details>');
+    } else {
+      out.push('<div class="caf-msg">' + cafEsc(L.noDays) + '</div>');
+    }
+  } else if (rest.status === 'preparing') {
+    out.push('<div class="caf-sec-title">' + icon + ' ' + cafEsc(nm) + '</div>');
+    let h = '<div class="caf-msg">' + cafEsc(L.notReady.replace('{date}', t.label));
+    if (rest.message) h += '<div class="caf-orig">' + cafEsc(L.originalMsg) + ': “' + cafEsc(rest.message) + '”</div>';
+    h += '<div class="caf-note">' + cafEsc(L.preparingNote) + '</div></div>';
+    out.push(h);
+    out.push(cafImagesHtml(rest));
+  } else {
+    out.push('<div class="caf-sec-title">' + icon + ' ' + cafEsc(nm) + '</div>');
+    if (rest.status === 'image') {
+      out.push('<div class="caf-msg">' + cafEsc(L.imageNote) + '</div>' + cafImagesHtml(rest));
+    }
+  }
+  out.push('</div>');
+  return out.join('');
+}
+
+// ── 챗봇 답변 HTML ──
+function cafeteriaAnswerHtml(text, data, nowMs) {
+  const L = CAF_L;
+  const t = cafKst(nowMs);
+  const keys = cafScopeFromText(text);
+  const parts = [];
+  parts.push('<div class="caf-head">' + cafEsc(L.head) + ' <span class="caf-date">' + cafEsc(t.label) + '</span></div>');
+  keys.forEach(k => {
+    const r = (data.restaurants || {})[k];
+    if (r) parts.push(cafSectionHtml(r, nowMs, L));
+  });
+  parts.push('<div class="caf-hours">' + cafEsc(L.hoursLine) + '</div>');
+  parts.push(cafLinksHtml(L));
+  parts.push(cafSourceHtml(data, L));
+  return '<div class="caf-card">' + parts.join('') + '</div>';
+}
+
+// ── 데이터를 못 받았을 때: 기존 링크 버튼만 (자동 폴백) ──
+function cafeteriaFallbackHtml(text) {
+  const L = CAF_L;
+  return '<div class="caf-card"><div class="caf-head">' + cafEsc(L.head) + '</div>' +
+    '<div class="caf-msg">' + cafEsc(L.fallbackMsg) + '</div>' + cafLinksHtml(L) + '</div>';
+}
+
+// findEnhancedAnswer 의 menuKeywords 블록에서 호출 (동기).
+//   데이터가 아직 없으면 자리표시자를 돌려주고, 로드가 끝나면 그 자리를 실제 카드로 바꾼다.
+function cafeteriaAnswerSync(text) {
+  if (_cafState && _cafState.data) return cafeteriaAnswerHtml(text, _cafState.data, Date.now());
+  const slot = 'cafSlot' + (++_cafSlotSeq);
+  cafeteriaEnsureLoaded().then(st => {
+    const el = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById(slot) : null;
+    if (!el) return;
+    el.outerHTML = (st && st.data) ? cafeteriaAnswerHtml(text, st.data, Date.now()) : cafeteriaFallbackHtml(text);
+  }).catch(() => {});
+  return '<div id="' + slot + '" class="caf-loading">' + cafEsc(CAF_L.loading) + '</div>';
+}
+
+// ── '6. 구내식당' 안내 카드 안의 오늘의 메뉴 요약 ──
+function renderCafeteriaInfoCard(nowMs) {
+  if (typeof document === 'undefined' || !document.getElementById) return;
+  const el = document.getElementById('cafeteriaTodayCard');
+  if (!el) return;
+  const L = CAF_L;
+  const t = cafKst(nowMs);
+  if (!_cafState || !_cafState.data) {
+    if (_cafState && _cafState.error) el.innerHTML = '';   // 실패 시 카드 원래 링크 버튼만 남김
+    return;
+  }
+  const data = _cafState.data;
+  const parts = [];
+  parts.push('<div class="caf-today-head">🍚 ' + cafEsc(L.infoHead) + ' <span class="caf-today-date">' + cafEsc(t.label) + '</span></div>');
+  ['staff', 'student'].forEach(k => {
+    const r = data.restaurants && data.restaurants[k];
+    if (!r) return;
+    const icon = k === 'staff' ? '🍲' : '🍱';
+    const shortName = k === 'staff' ? L.shortStaff : L.shortStudent;
+    let body = '';
+    if (r.status === 'ok') {
+      const day = (r.days || []).find(d => d && d.date === t.key);
+      if (day && cafHasItems(day)) body = cafMealsHtml(day, L);
+      else body = '<div class="caf-today-line">' + cafEsc(L.shortNoMenu.replace('{date}', t.label)) + '</div>';
+    } else if (r.status === 'preparing') {
+      body = '<div class="caf-today-line">' + cafEsc(L.shortPreparing) + (r.message ? ' · “' + cafEsc(r.message) + '”' : '') + '</div>';
+    } else {
+      body = '<div class="caf-today-line">' + cafEsc(L.shortImage) + '</div>';
+    }
+    parts.push('<div class="caf-today-row"><div class="caf-today-name">' + icon + ' ' + cafEsc(shortName) + '</div>' + body + '</div>');
+  });
+  parts.push('<div class="caf-src">' + cafEsc(cafSourceText(data, L)) + '</div>');
+  parts.push('<button type="button" class="caf-ask-btn" onclick="cbAsk(\'' + (CAF_LANG === 'en' ? 'cafeteria menu' : '오늘 메뉴') + '\')">' + cafEsc(L.btnAskChat) + '</button>');
+  el.innerHTML = parts.join('');
+  if (el.style) el.style.display = '';
+}
+
+// 페이지 열릴 때 미리 받아 둔다(비블로킹·저빈도 1회). 실패해도 기존 화면·링크는 그대로.
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('load', () => setTimeout(() => { cafeteriaEnsureLoaded(); }, 450));
+}
+// ==== cafeteria-menu JS (menu-prep) end ====
 
 // ── 📊 방문자 로그 전송 함수 ──
 function pageViewLog() {
