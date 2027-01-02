@@ -19,6 +19,39 @@
 <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<!-- 🔔 학교 소식 알림(OneSignal 웹 푸시) · ONESIGNAL_APP_ID 가 비어 있으면 SDK 를 초기화하지 않고 "알림 연동 준비 중" 상태로만 동작합니다.
+     App ID 는 공개 식별자입니다. REST API Key(비밀)는 이 파일·저장소 어디에도 넣지 않고 유한봇 GAS 스크립트 속성에만 둡니다. -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+const ONESIGNAL_APP_ID = '';   // ← OneSignal Settings > Keys & IDs 의 App ID(UUID)를 넣으면 알림을 켤 수 있습니다.
+(function () {
+  function pushBoot() {
+    var appId = String(ONESIGNAL_APP_ID || '').trim();
+    if (!appId) { if (typeof window.initPushUI === 'function') window.initPushUI(); return; }   // 빈 값 안전 모드: 자동 팝업·외부 요청 없음
+    if (typeof window.OneSignal === 'undefined' && typeof window.OneSignalDeferred === 'undefined') {
+      if (typeof window.initPushUI === 'function') window.initPushUI();
+      return;
+    }
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(function (OneSignal) {
+      return OneSignal.init({
+        appId: appId,
+        serviceWorkerPath: '2026-Yuhan-Guide/push/OneSignalSDKWorker.js',   // 출처 루트 기준(앞 / 없이)
+        serviceWorkerParam: { scope: '/2026-Yuhan-Guide/push/' },           // 기존 sw.js(/2026-Yuhan-Guide/)와 스코프가 겹치지 않음
+        autoResubscribe: true,
+        promptOptions: { slidedown: { prompts: [{ type: 'push', autoPrompt: false }] } },   // 첫 화면 자동 팝업 금지
+        welcomeNotification: { title: '유한대 알림', message: '알림을 켰습니다. 새 소식이 올라오면 알려 드릴게요.' }
+      }).then(function () {
+        window.__os = OneSignal;
+        if (/[?&]push_test=1/.test(location.search)) { try { OneSignal.User.addTag('push_test', '1'); } catch (e) {} }
+        if (typeof window.initPushUI === 'function') window.initPushUI();
+      }).catch(function () { if (typeof window.initPushUI === 'function') window.initPushUI(); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pushBoot);
+  else pushBoot();
+})();
+</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
 
@@ -525,6 +558,12 @@
   /* 챗봇 탭이 열려 있으면 설치 배너·iOS 설치 안내를 숨겨 입력창을 가리지 않게 함 (showTab 에서 body.cb-open 토글) */
   body.cb-open .install-banner,
   body.cb-open .ios-guide { display: none !important; }
+  /* 🔔 학교 소식 알림 카드 (공지사항 탭 맨 위) */
+  #pushNoticeCard { border: 1px solid #dbe4ff; background: linear-gradient(135deg, #f8faff, #eef3ff); }
+  #pushNoticeCard .push-btn { flex-shrink: 0; background: var(--blue); color: #fff; border: none; border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 800; font-family: 'Noto Sans KR', sans-serif; cursor: pointer; }
+  #pushNoticeCard .push-btn:active { opacity: .8; }
+  #pushNoticeCard .push-btn.off { background: #fff; color: var(--blue); border: 1px solid #c9d6ff; }
+  .on-hi { display: inline-block; padding: 1px 6px; border-radius: 6px; background: #fff3cd; color: #8a5a00; font-size: 10.5px; font-weight: 800; margin-left: 4px; }
 
   /* ══ 웰니스스테이션 섹션 CSS ══ */
   .wellness-hero {
@@ -2706,6 +2745,18 @@
   <div class="section-title">
     <span class="icon" style="background:#fde8ef;color:var(--pink);">📢</span>
     공지사항
+  </div>
+
+  <!-- 🔔 학교 소식 알림 받기 (OneSignal 웹 푸시) — 켜기/끄기/상태. ONESIGNAL_APP_ID 가 비어 있으면 "알림 연동 준비 중" -->
+  <div class="card" id="pushNoticeCard" style="padding:12px 14px;display:none;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="font-size:22px;flex-shrink:0;">🔔</div>
+      <div style="flex:1;min-width:0;">
+        <div id="pushCardTitle" style="font-size:13.5px;font-weight:800;color:var(--blue);">학교 소식 알림 받기</div>
+        <div id="pushCardDesc" style="font-size:11.5px;color:var(--text-muted);line-height:1.5;margin-top:2px;">새 공지가 올라오면 폰으로 알려 드려요.</div>
+      </div>
+      <button type="button" id="pushCardBtn" class="push-btn" style="display:none;">알림 켜기</button>
+    </div>
   </div>
 
   <!-- 🏫 학교 공식 최신 공지 (official-notices.json) — 이 탭의 본문 -->
@@ -6091,6 +6142,64 @@ if('serviceWorker' in navigator){
   });
 }
 
+// ═══════════ 🔔 학교 소식 알림 (OneSignal 웹 푸시) ═══════════
+//  · 권한 요청은 오직 사용자가 [알림 켜기] 버튼을 눌렀을 때만(사용자 제스처 안에서) 합니다.
+//  · window.__os 는 OneSignal.init 이 끝난 뒤에만 채워짐 — 없으면 카드를 숨깁니다.
+function pushEnv(){
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches));
+  var ua = navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  return { standalone: !!standalone, isIOS: isIOS };
+}
+function initPushUI(){
+  updatePushCard();
+  var os = window.__os; if (!os) return;
+  try {
+    os.Notifications.addEventListener('permissionChange', updatePushCard);
+    os.User.PushSubscription.addEventListener('change', updatePushCard);
+  } catch (e) {}
+}
+function updatePushCard(){
+  var card = document.getElementById('pushNoticeCard'); if (!card) return;
+  var t = document.getElementById('pushCardTitle'), d = document.getElementById('pushCardDesc'), b = document.getElementById('pushCardBtn');
+  if (!t || !d || !b) return;
+  function show(title, desc, btnText, fn, off){
+    t.textContent = title; d.textContent = desc;
+    if (btnText) { b.style.display = ''; b.textContent = btnText; b.className = 'push-btn' + (off ? ' off' : ''); b.onclick = fn; }
+    else { b.style.display = 'none'; b.onclick = null; }
+    card.style.display = '';
+  }
+  var appId = String((typeof ONESIGNAL_APP_ID !== 'undefined' ? ONESIGNAL_APP_ID : window.ONESIGNAL_APP_ID) || '').trim();
+  if (!appId) {   // ① 아직 App ID 미등록 — 자동 팝업·오류 없이 준비 중 안내만
+    return show('🔔 학교 소식 알림 받기', '알림 연동 준비 중이에요. 새 소식이 올라오면 폰으로 알려 드릴 수 있도록 준비하고 있어요.', null, null);
+  }
+  var env = pushEnv();
+  if (env.isIOS && !env.standalone) {          // ② 아이폰 사파리 탭 → 설치 안내만
+    return show('🔔 아이폰 알림은 홈 화면 앱에서만 켤 수 있어요',
+      '하단 공유 버튼(□↑) → 홈 화면에 추가 → 홈 화면의 유한대학교 아이콘으로 연 뒤 알림을 켜 주세요.',
+      '설치 방법 보기', function(){ var g = document.getElementById('ios-guide'); if (g) g.style.display = 'block'; });
+  }
+  var os = window.__os;
+  if (!os || !os.Notifications || !os.Notifications.isPushSupported || !os.Notifications.isPushSupported()) { card.style.display = 'none'; return; }
+  var perm = os.Notifications.permission;          // 불리언(브라우저 권한)
+  var native = os.Notifications.permissionNative;  // 'default' | 'granted' | 'denied'
+  if (os.User.PushSubscription.optedIn) {          // ③ 켜짐
+    return show('🔔 학교 소식 알림이 켜져 있어요', '새 공지가 올라오면 알림으로 알려 드려요.',
+      '알림 끄기', function(){ os.User.PushSubscription.optOut(); }, true);
+  }
+  if (native === 'denied') {                       // ④ 차단
+    return show('🔕 알림이 차단되어 있어요', '브라우저(또는 폰 설정)에서 이 앱의 알림을 허용으로 바꾼 뒤 다시 켜 주세요.', null, null);
+  }
+  if (perm) {                                      // ⑤ 권한은 있는데 꺼 둠
+    return show('🔔 학교 소식 알림 받기', '알림이 잠시 꺼져 있어요. 다시 켜면 새 공지를 알려 드려요.',
+      '다시 켜기', function(){ os.User.PushSubscription.optIn(); });
+  }
+  return show('🔔 학교 소식 알림 받기', '새 공지가 올라오면 폰으로 알려 드려요. (언제든 끌 수 있어요)',  // ⑥ 첫 사용
+    '알림 켜기', function(){ os.Notifications.requestPermission(); });  // ← 탭 안에서 곧바로 호출(사용자 제스처 유지)
+}
+window.addEventListener('load', function(){ setTimeout(function(){ if (!window.__os) updatePushCard(); }, 0); });
+
 let deferredPrompt;
 const installBanner=document.getElementById('install-banner');
 const installBtn=document.getElementById('install-btn');
@@ -6731,6 +6840,7 @@ function _offItemScore(title, tokens) {
 
 function _offSortItems(list) {
   return list.slice().sort((a, b) => {
+    if (!!b.highlight !== !!a.highlight) return b.highlight ? 1 : -1;   // ⭐ 중요(관리자 강조·핀) → 게시판 고정(pinned) → 최신 게시일 → 번호
     if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
     const d = String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
     if (d !== 0) return d;
@@ -6748,7 +6858,7 @@ function officialNoticePick(q, data) {
     const need = (gate.mode === 'ask') ? 2 : OFF_TOKEN_MIN_SCORE;
     picked = usable.map(n => ({ n: n, score: _offItemScore(n.title, gate.tokens) }))
       .filter(x => x.score >= need)
-      .sort((a, b) => (b.score - a.score) || (Number(!!b.n.pinned) - Number(!!a.n.pinned)) ||
+      .sort((a, b) => (b.score - a.score) || (Number(!!b.n.highlight) - Number(!!a.n.highlight)) || (Number(!!b.n.pinned) - Number(!!a.n.pinned)) ||
         String(b.n.publishedAt || '').localeCompare(String(a.n.publishedAt || '')) ||
         String(b.n.id || '').localeCompare(String(a.n.id || '')))
       .slice(0, OFF_MAX_HITS).map(x => x.n);
@@ -6778,10 +6888,11 @@ function officialNoticeRowsHtml(items, fr) {
     const meta = [n.department || '', n.publishedAt || ''].filter(Boolean).join(' · ');
     const att = n.hasAttachment ? ' <span style="display:inline-block;padding:1px 6px;border-radius:6px;background:#fff2cc;color:#7a5b00;font-size:10.5px;font-weight:700;">첨부</span>' : '';
     const pin = n.pinned ? ' <span style="font-size:10.5px;color:#1a3fa8;font-weight:700;">고정</span>' : '';
+    const hi = n.highlight ? ' <span style="display:inline-block;padding:1px 6px;border-radius:6px;background:#fff3cd;color:#8a5a00;font-size:10.5px;font-weight:800;">⭐ 중요</span>' : '';
     const old = fr.level === 'stale' ? ' style="color:#555;"' : '';
     return '<div style="padding:9px 0;border-top:1px solid #e6ebf5;">' +
       '<div style="margin-bottom:3px;">' +
-        '<span style="display:inline-block;padding:1px 7px;border-radius:6px;font-size:10.5px;font-weight:700;background:' + _offCatStyle(cat) + '">' + escNotice(cat) + '</span>' + att + pin +
+        '<span style="display:inline-block;padding:1px 7px;border-radius:6px;font-size:10.5px;font-weight:700;background:' + _offCatStyle(cat) + '">' + escNotice(cat) + '</span>' + att + hi + pin +
       '</div>' +
       '<div style="font-weight:700;font-size:13px;line-height:1.5;color:var(--text,#1f2937);">' +
         '<a href="' + escNotice(n.url || NOTICE_SITE) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;"' + old + '>' + escNotice(n.title) + '</a>' +
@@ -6960,10 +7071,11 @@ function officialTabItemHtml(n, fr) {
   const meta = [n.department || '', n.publishedAt || ''].filter(Boolean).join(' · ');
   const old = fr.level === 'stale' ? 'color:#555;' : '';
   const pin = n.pinned ? '<span class="on-pin">고정</span>' : '';
+  const hi = n.highlight ? '<span class="on-hi">⭐ 중요</span>' : '';
   const att = n.hasAttachment ? '<span title="첨부파일 있음" style="font-size:11.5px;color:#7a5b00;margin-left:5px;">📎</span>' : '';
   return '<div class="on-item" data-cat="' + escNotice(cat) + '">' +
     '<div style="margin-bottom:4px;">' +
-      '<span class="on-tag" style="background:' + _offCatStyle(cat) + '">' + escNotice(cat) + '</span>' + pin + att +
+      '<span class="on-tag" style="background:' + _offCatStyle(cat) + '">' + escNotice(cat) + '</span>' + hi + pin + att +
     '</div>' +
     '<div style="font-weight:700;font-size:13px;line-height:1.5;color:var(--text,#1f2937);">' +
       '<a href="' + escNotice(n.url || NOTICE_SITE) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;' + old + '">' + escNotice(n.title) + '</a>' +

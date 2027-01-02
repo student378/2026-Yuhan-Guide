@@ -126,6 +126,68 @@ table.grid input[type=text]{width:100%}
 .rule-view{font-size:13px;line-height:1.75;max-height:60vh;overflow:auto}
 .rule-view table{border-collapse:collapse;font-size:11.5px;margin:6px 0}
 .rule-view td{border:1px solid #cfd8f0;padding:3px 5px}
+  /* 🔔 학생 푸시 발송 */
+  .push-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:14px;align-items:start}
+  .push-field{margin-bottom:10px}
+  .push-field label{display:block;font-size:12.5px;font-weight:800;color:#344054;margin-bottom:4px}
+  .push-field input[type=text],.push-field textarea{width:100%}
+  .push-field textarea{min-height:74px;font-family:inherit;font-size:13.5px}
+  .push-cnt{float:right;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .push-cnt.over{color:var(--red)}
+  .push-aud{display:flex;flex-wrap:wrap;gap:6px}
+  .push-aud label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;color:#344054;background:#fff;cursor:pointer;margin:0}
+  .push-aud label.on{border-color:var(--blue);background:var(--soft);color:var(--blue)}
+  .push-aud input{margin:0}
+  .phone-pv{background:#0f172a;border-radius:18px;padding:14px;color:#fff}
+  .phone-pv .pv-clock{font-size:11px;color:#94a3b8;text-align:right;margin-bottom:8px}
+  .phone-pv .notif{background:#fff;color:#111827;border-radius:14px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .phone-pv .notif .ico{display:inline-flex;width:18px;height:18px;border-radius:5px;background:var(--blue);color:#fff;font-size:11px;align-items:center;justify-content:center;margin-right:5px;vertical-align:middle;font-weight:800}
+  .phone-pv .nt{font-weight:800;font-size:13px;line-height:1.45;word-break:break-word}
+  .phone-pv .nb{font-size:12.5px;color:#374151;line-height:1.5;margin-top:3px;word-break:break-word}
+  .phone-pv .nl{font-size:10.5px;color:#6b7280;margin-top:6px;word-break:break-all}
+  .push-status{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6;margin-bottom:12px}
+  .push-status.ok{background:#ecfdf3;border:1px solid #abefc6;color:#067647}
+  .push-status.warn{background:#fef3f2;border:1px solid #fecdca;color:#b42318}
+  .push-status.info{background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8}
+  /* 🏫 공지 관리 */
+  .nrow{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .nrow.hl{border-color:#f5c84c;box-shadow:0 0 0 2px #fff7df}
+  .nrow.hidden-row{background:#fafafa}
+  .nrow .ntitle{font-weight:800;font-size:13.5px;line-height:1.5;word-break:break-word}
+  .nrow .ntitle a{color:inherit;text-decoration:none}
+  .nrow .ntitle a:hover{text-decoration:underline}
+  .nrow .nmeta{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6;word-break:break-word}
+  .nrow .nreasons{font-size:11.5px;color:#b42318;margin-top:3px;line-height:1.5;word-break:break-word}
+  .nrow .nacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+  .nrow .nold{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5;word-break:break-word}
+  .nbadge{display:inline-block;padding:1px 7px;border-radius:6px;font-size:10.5px;font-weight:800;white-space:nowrap;margin-right:3px}
+  .nb-edited{background:#fff1e6;color:#b45309;border:1px solid #fbd5a5}
+  .nb-hl{background:#fff3cd;color:#8a5a00}
+  .nb-hidden{background:#f2f4f7;color:#667085}
+  .nb-inc{background:#e9f7ef;color:#146c43}
+  .nb-auto{background:#eef2ff;color:#1a3fa8}
+  .nb-ttl{background:#fef3f2;color:#b42318}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:#f8faff;gap:2px}
+  .seg button{border:0;background:none;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:#475467}
+  .seg button.on{background:var(--blue);color:#fff}
+  .seg button.on[data-st="exclude"]{background:#667085}
+  .seg button.on[data-st="highlight"]{background:#d97706}
+  .nfilter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .nchip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:#fff;color:#475467;cursor:pointer}
+  .nchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .dept-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 11px;font-size:12.5px;font-weight:700;background:#fff}
+  .dept-chip .n{color:var(--muted);font-weight:700}
+  .dept-chip.allow{border-color:#abefc6;background:#f0fdf4}
+  .dept-chip.block{border-color:#fecdca;background:#fef3f2}
+  .dept-chip.pending{border-color:#fde68a;background:#fffbeb}
+  .dept-chip button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:700;color:#344054}
+  .dept-chip button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .rx{display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid #eef1f7;font-size:12.5px}
+  .rx code{flex:1;min-width:0;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
+  .rx .n{white-space:nowrap;color:var(--muted);font-size:11.5px}
+  @media (max-width:900px){
+    .push-grid{grid-template-columns:1fr}
+  }
 @media (max-width:900px){
   .layout{flex-direction:column}
   .nav{width:auto;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}
@@ -163,6 +225,8 @@ table.grid input[type=text]{width:100%}
     <button data-p="dept">🎓 학과 연락처</button>
     <button data-p="rules">📖 규정</button>
     <button data-p="sched">📅 학사일정</button>
+    <button data-p="notices">🏫 공식 공지 관리</button>
+    <button data-p="push">🔔 학생 푸시 발송</button>
     <button data-p="replace">🔍 찾아 바꾸기</button>
     <button data-p="menu">🧭 상단 메뉴·영상</button>
     <button data-p="hp">🏫 홈페이지 안내</button>
@@ -452,6 +516,107 @@ table.grid input[type=text]{width:100%}
       </div>
     </section>
 
+    <!-- 🏫 공식 공지 관리 -->
+    <section class="panel" id="p-notices">
+      <div class="card">
+        <h2>🏫 공식 공지 관리 <span class="small" id="no-sum"></span></h2>
+        <p class="desc">학교 홈페이지 공지게시판에서 자동 수집한 글을 앱에 보이게 하거나 숨기고, 제목·분류를 다듬고, ⭐ 중요(강조)로 맨 위에 올립니다. 목록에서 <b>🔔 푸시 작성</b>을 누르면 그 글로 알림 초안이 채워집니다.</p>
+        <div class="push-status info" id="no-notice">유한대 홈페이지 원본 글은 바뀌지 않으며, 유한봇 앱 표시(제목·분류 수정, 숨김/삭제, 강조, 수동 포함)만 제어합니다. 하루 2회(09·16시) 자동 동기화 시에도 설정이 유지됩니다.</div>
+        <div id="no-state"></div>
+        <div class="row" style="margin:6px 0 2px">
+          <input type="search" id="no-q" placeholder="제목·부서 검색" oninput="renderNoticesAdmin()" style="flex:1;min-width:150px">
+          <button class="btn" onclick="loadNoticesData(true)">↻ 새로 불러오기</button>
+        </div>
+        <div class="nfilter" id="no-filters"></div>
+        <div id="no-list"><p class="empty">불러오는 중입니다…</p></div>
+        <div class="row" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+          <button class="btn blue" id="no-save-btn" onclick="saveNoticeOverrides()">💾 공지 설정 저장</button>
+          <button class="btn" onclick="downloadNoticeFilter()">⬇ notice_filter.json 내려받기</button>
+          <span class="small" id="no-dirty"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>🧹 규칙 편집 <span class="small">(부서 허용·차단 · 제목 제외어)</span></h2>
+        <p class="desc">여기서 바꾼 규칙은 위 <b>공지 설정 저장</b>을 눌러야 저장됩니다. 아래 미리보기는 브라우저 계산 참고값이고, 실제 판정은 다음 수집에서 서버 스크립트가 합니다.</p>
+        <h3 style="margin-top:0">부서 (현재 스캔 빈도순)</h3>
+        <div class="chips" id="no-depts"></div>
+        <p class="small" style="margin-top:6px">부서값은 '교무처/학사지원팀'처럼 '/'로 합쳐질 수 있어 토큰(낱말) 단위로 비교합니다. <b>차단</b>은 부서 차단 목록에, <b>허용</b>은 허용 목록에 넣습니다(기준 설정은 notice_filter.json).</p>
+        <h3>제목 제외어 (정규식 · 대소문자 무시)</h3>
+        <div id="no-rx-list"></div>
+        <div class="row" style="margin-top:8px">
+          <input type="text" id="no-rx-new" placeholder="예: 채용\s*공고  (추가할 정규식)" style="flex:1;min-width:180px" oninput="onRxInput()">
+          <button class="btn sm blue" onclick="addTitleBlock()">＋ 추가</button>
+        </div>
+        <div id="no-rx-msg" class="small" style="margin-top:4px"></div>
+        <div id="no-preview" class="preview-line" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- 🔔 학생 푸시 발송 -->
+    <section class="panel" id="p-push">
+      <div class="card">
+        <h2>🔔 학생 푸시 발송</h2>
+        <p class="desc">앱에서 알림을 켠 학생의 폰으로 학교 소식을 보냅니다(OneSignal 무료 웹 푸시). 발송은 유한봇 GAS가 대행하고, OneSignal 키는 브라우저로 오지 않습니다.</p>
+        <div class="push-status info" id="push-status">푸시 서버 상태를 확인하는 중입니다…</div>
+        <div class="push-grid">
+          <div>
+            <div class="push-field">
+              <label for="push-notice-pick">공지에서 불러오기</label>
+              <select id="push-notice-pick" onchange="pushPickNotice(this.value)" style="width:100%"></select>
+            </div>
+            <div class="push-field">
+              <label for="push-title">제목 <span class="push-cnt" id="push-title-cnt">0/60</span></label>
+              <input type="text" id="push-title" maxlength="60" oninput="renderPushPreview()" placeholder="예: 📢 2026학년도 2학기 성적표 조회 안내">
+            </div>
+            <div class="push-field">
+              <label for="push-body">내용 <span class="push-cnt" id="push-body-cnt">0/160</span></label>
+              <textarea id="push-body" maxlength="160" oninput="renderPushPreview()" placeholder="예: [학사지원팀] 2026-12-31 새 공지가 올라왔어요. 앱 공지사항에서 확인하세요."></textarea>
+            </div>
+            <div class="push-field">
+              <label for="push-url">이동 링크 <span class="small">(yuhan.ac.kr 또는 student378.github.io/2026-Yuhan-Guide/ 만)</span></label>
+              <input type="text" id="push-url" oninput="renderPushPreview()" placeholder="https://student378.github.io/2026-Yuhan-Guide/">
+              <div class="row" style="margin-top:6px">
+                <button class="btn sm" type="button" onclick="setPushUrl('https://student378.github.io/2026-Yuhan-Guide/')">앱 열기</button>
+                <button class="btn sm" type="button" onclick="setPushUrl('https://www.yuhan.ac.kr/bbs/data/list.do?menu_idx=3160')">공지게시판</button>
+              </div>
+              <div class="small" id="push-url-msg" style="margin-top:4px"></div>
+            </div>
+            <div class="push-field">
+              <label>대상</label>
+              <div class="push-aud" id="push-aud">
+                <label class="on"><input type="radio" name="push-aud" value="all" data-label="전체" checked onchange="renderPushPreview()">전체 발송</label>
+                <label><input type="radio" name="push-aud" value="test" data-label="테스트 기기(push_test)" onchange="renderPushPreview()">테스트 기기(push_test)</label>
+                <label><input type="radio" name="push-aud" value="breakfast" data-label="천원의 아침밥" onchange="renderPushPreview()">천원의 아침밥</label>
+                <label><input type="radio" name="push-aud" value="scholarship" data-label="장학" onchange="renderPushPreview()">장학</label>
+                <label><input type="radio" name="push-aud" value="academic" data-label="학사" onchange="renderPushPreview()">학사</label>
+              </div>
+              <div class="small" style="margin-top:5px">처음에는 <b>테스트 기기</b>로 먼저 받아 본 뒤 전체 발송을 권합니다. 천원의 아침밥·장학·학사 태그는 2단계(학생 앱 주제 선택)에서 켜집니다.</div>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <button class="btn blue" id="push-send-btn" onclick="sendPush()">🚀 지금 발송</button>
+              <span class="small">발송 전 확인창 2번 · 60초 쿨다운 · 같은 내용 10분 중복 차단</span>
+            </div>
+          </div>
+          <div>
+            <div class="small" style="font-weight:700;margin-bottom:6px">스마트폰 알림 미리보기</div>
+            <div class="phone-pv">
+              <div class="pv-clock" id="push-pv-time"></div>
+              <div class="notif">
+                <div class="nt"><span class="ico">🎓</span><span id="push-pv-title">제목을 입력하면 여기에 보입니다</span></div>
+                <div class="nb" id="push-pv-body">내용을 입력하면 여기에 보입니다</div>
+                <div class="nl" id="push-pv-link">https://student378.github.io/2026-Yuhan-Guide/</div>
+              </div>
+            </div>
+            <p class="small" style="margin-top:8px;line-height:1.6">실제 알림 모양은 폰마다 조금 다릅니다. 알림을 누르면 위 링크가 열립니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>📜 최근 발송 이력 <span class="small">(push_log 최신 20건)</span></h2>
+        <div id="push-history"><p class="small">불러오는 중입니다…</p></div>
+      </div>
+    </section>
+
     <!-- 8. 저장 -->
     <section class="panel" id="p-save">
       <div class="card">
@@ -539,6 +704,29 @@ table.grid input[type=text]{width:100%}
   </div>
 </div>
 
+<div class="modal" id="no-edit-modal">
+  <div class="box" style="max-width:520px">
+    <h2 style="margin:0 0 4px;font-size:16px">✏ 공지 표시 수정</h2>
+    <div class="small" id="no-edit-id" style="word-break:break-all"></div>
+    <div style="margin-top:8px;background:#f8faff;border:1px solid #dbe4ff;border-radius:9px;padding:8px 10px;font-size:12.5px;line-height:1.6">
+      <div><b>원본 제목</b> <span id="no-edit-orig-title"></span></div>
+      <div style="margin-top:3px"><b>원본 분류</b> <span id="no-edit-orig-cat"></span></div>
+    </div>
+    <label for="no-edit-title">앱 표시 제목 <span class="small">(비우면 원본 제목)</span></label>
+    <input type="text" id="no-edit-title" maxlength="200" style="width:100%">
+    <label for="no-edit-cat">분류</label>
+    <select id="no-edit-cat" style="width:100%"></select>
+    <label for="no-edit-note">관리자 메모 <span class="small">(학생 화면에는 안 보임)</span></label>
+    <input type="text" id="no-edit-note" maxlength="200" style="width:100%">
+    <div class="row" style="margin-top:14px;justify-content:flex-end">
+      <button type="button" class="btn red" id="no-edit-reset" onclick="resetNoticeEdit()">원본 복원</button>
+      <span style="flex:1"></span>
+      <button type="button" class="btn" onclick="$('no-edit-modal').classList.remove('on')">취소</button>
+      <button type="button" class="btn blue" onclick="applyNoticeEdit()">적용</button>
+    </div>
+  </div>
+</div>
+
 <script>
 'use strict';
 // ════════════════════════════════════════════════════════════
@@ -550,7 +738,9 @@ const FILES = { ko: 'index.html', en: 'en.html' };
 const DRAFT_KEY = l => 'yg_admin_draft_' + l;
 // 앱 실행 중에 자동으로 채워지는 칸 (여기서 고쳐도 덮어써짐)
 const LOCK_IDS = ['store-modal-icon','store-modal-title','store-modal-body','founder-quiz-box','mbti-content',
-  'w-last','w-kpi','w-fac','w-karaoke','w-ch','w-leg','noticeList','liveChips','schedBox'];
+  'w-last','w-kpi','w-fac','w-karaoke','w-ch','w-leg','noticeList','liveChips','schedBox',
+  'officialNoticeCard','officialNoticeTitle','officialNoticeBadge','officialNoticeWarn','officialNoticeChips','officialNoticeList','officialNoticeMore',
+  'pushNoticeCard','pushCardTitle','pushCardDesc','pushCardBtn'];
 const DAY_KO = ['일','월','화','수','목','금','토'];
 
 let S = null;               // 현재 편집 상태
@@ -573,6 +763,8 @@ function go(p){
   if (p === 'save') renderSave();
   if (p === 'rules') openRules();
   if (p === 'sched') openSched();
+  if (p === 'notices') openNoticesAdmin();
+  if (p === 'push') openPushAdmin();
   if (p === 'fb') loadFeedback();
   if (p === 'menu') renderMenuCfg();
   if (p === 'hp') loadHpCurrent();
@@ -2586,6 +2778,657 @@ function downloadSched(){
   download('schedule.json', JSON.stringify(SC.data, null, 1), 'application/json');
   toast('schedule.json을 내려받았습니다. GitHub에 올려 주세요');
 }
+
+// ═══════════ 🔔 학생 푸시 발송 ═══════════
+const PUSH_APP_URL = 'https://student378.github.io/2026-Yuhan-Guide/';
+const PUSH_URL_RULES = [
+  { host: 'yuhan.ac.kr', path: '/' },
+  { host: 'www.yuhan.ac.kr', path: '/' },
+  { host: 'student378.github.io', path: '/2026-Yuhan-Guide/' }
+];
+const PUSH_AUD_LABELS = { all: '전체', test: '테스트 기기(push_test)', breakfast: '천원의 아침밥', scholarship: '장학', academic: '학사' };
+let PUSH_READY = false, PUSH_NOTICES = null;
+
+function pushUrlOk(url){
+  const u = String(url || '').trim();
+  if (!u || u.length > 500 || /\s/.test(u)) return false;
+  if (u.indexOf('@') !== -1) return false;                 // user:pass@host 같은 속임수 차단
+  const m = u.match(/^https:\/\/([^\/?#]+)(\/[^?#]*)?(\?[^#]*)?(#.*)?$/i);
+  if (!m) return false;                                     // https 만 허용
+  const host = m[1].toLowerCase(), path = m[2] || '/';
+  return PUSH_URL_RULES.some(a => a.host === host && path.indexOf(a.path) === 0);
+}
+function openPushAdmin(){
+  loadPushStatus();
+  loadPushNoticeOptions();
+  loadPushHistory();
+  renderPushPreview();
+}
+async function loadPushStatus(){
+  const el = $('push-status'); if (!el) return;
+  el.className = 'push-status info'; el.textContent = '푸시 서버 상태를 확인하는 중입니다…';
+  PUSH_READY = false;
+  try {
+    const r = await api({ action: 'guidePushStatus', token: TOKEN });
+    if (r.code === 'AUTH') { el.className = 'push-status warn'; el.textContent = '로그인이 만료되었습니다. 다시 로그인해 주세요.'; return renderPushPreview(); }
+    if (r.result !== 'success') { el.className = 'push-status warn'; el.textContent = '서버가 아직 푸시 기능을 지원하지 않습니다. 유한봇 Apps Script에 push_and_notices_addon.gs를 붙이고 새 버전으로 배포해 주세요.'; return renderPushPreview(); }
+    PUSH_READY = !!r.configured;
+    el.className = 'push-status ' + (PUSH_READY ? 'ok' : 'warn');
+    el.textContent = PUSH_READY ? 'OneSignal 연결 준비 완료 — 발송할 수 있습니다.'
+      : '아직 OneSignal 키가 등록되지 않았습니다(Script Properties 설정 대기 중). Apps Script 스크립트 속성에 ONESIGNAL_APP_ID · ONESIGNAL_REST_API_KEY를 넣어 주세요.';
+    renderPushPreview();
+  } catch (e) { el.className = 'push-status warn'; el.textContent = '서버에 연결하지 못했습니다.'; renderPushPreview(); }
+}
+async function loadPushNoticeOptions(){
+  const sel = $('push-notice-pick'); if (!sel) return;
+  if (!PUSH_NOTICES) {
+    try {
+      const r = await fetch('official-notices.json?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) { const d = await r.json(); PUSH_NOTICES = d.items || []; }
+    } catch (e) { PUSH_NOTICES = []; }
+  }
+  sel.innerHTML = '<option value="">— 공지를 고르면 제목·내용·링크가 채워집니다 —</option>' +
+    (PUSH_NOTICES || []).map(n => '<option value="' + esc(n.id) + '">' + esc((n.highlight ? '⭐ ' : n.pinned ? '📌 ' : '') + n.title) + '</option>').join('');
+}
+function pushPickNotice(id){ if (id) pushDraftFromNotice(id); }
+function pushDraftFromNotice(id, noticeObj){
+  const list = noticeObj ? [noticeObj] : (PUSH_NOTICES || []);
+  const n = list.find(x => x.id === id);
+  if (!n) { toast('공지 정보를 찾지 못했습니다'); return; }
+  const cut = (s, lim) => s.length > lim ? s.slice(0, lim - 1) + '…' : s;
+  $('push-title').value = cut('📢 ' + n.title, 60);
+  $('push-body').value = cut((n.department ? '[' + n.department + '] ' : '') + (n.publishedAt || '') + ' 새 공지가 올라왔어요. 앱 공지사항에서 확인하세요.', 160);
+  $('push-url').value = n.url || PUSH_APP_URL;
+  const sel = $('push-notice-pick'); if (sel) sel.value = '';
+  go('push');
+  renderPushPreview();
+  toast('공지에서 푸시 초안을 채웠습니다. 확인 후 발송하세요');
+}
+function renderPushPreview(){
+  const tEl = $('push-title'), bEl = $('push-body'), uEl = $('push-url');
+  if (!tEl || !bEl || !uEl) return;
+  const t = tEl.value.trim(), b = bEl.value.trim(), u = uEl.value.trim() || PUSH_APP_URL;
+  const tc = $('push-title-cnt'), bc = $('push-body-cnt');
+  if (tc) { tc.textContent = t.length + '/60'; tc.classList.toggle('over', t.length > 60); }
+  if (bc) { bc.textContent = b.length + '/160'; bc.classList.toggle('over', b.length > 160); }
+  if ($('push-pv-title')) $('push-pv-title').textContent = t || '제목을 입력하면 여기에 보입니다';
+  if ($('push-pv-body')) $('push-pv-body').textContent = b || '내용을 입력하면 여기에 보입니다';
+  if ($('push-pv-link')) $('push-pv-link').textContent = u;
+  const okUrl = pushUrlOk(u);
+  const um = $('push-url-msg');
+  if (um) {
+    um.textContent = okUrl ? '✔ 허용된 주소입니다' : '⚠ 유한대 홈페이지(yuhan.ac.kr) 또는 student378.github.io/2026-Yuhan-Guide/ 주소만 넣을 수 있습니다';
+    um.style.color = okUrl ? '#067647' : '#b42318';
+  }
+  document.querySelectorAll('#push-aud label').forEach(l => { const inp = l.querySelector('input'); if (inp) l.classList.toggle('on', inp.checked); });
+  const btn = $('push-send-btn');
+  if (btn) btn.disabled = !(PUSH_READY && t && b && t.length <= 60 && b.length <= 160 && okUrl);
+  const pv = $('push-pv-time');
+  if (pv && !pv.textContent) { const d = new Date(); pv.textContent = '지금 · ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+}
+function setPushUrl(u){ $('push-url').value = u; renderPushPreview(); }
+async function sendPush(){
+  const title = ($('push-title').value || '').trim(), body = ($('push-body').value || '').trim();
+  const url = ($('push-url').value || '').trim() || PUSH_APP_URL;
+  const audEl = document.querySelector('input[name="push-aud"]:checked');
+  const audience = audEl ? audEl.value : 'all';
+  const audLabel = audEl ? audEl.getAttribute('data-label') : '전체';
+  if (!PUSH_READY) return toast('OneSignal 키가 아직 등록되지 않았습니다');
+  if (!title || !body) return toast('제목과 내용을 입력해 주세요');
+  if (title.length > 60) return toast('제목은 60자까지입니다');
+  if (body.length > 160) return toast('내용은 160자까지입니다');
+  if (!pushUrlOk(url)) return toast('이동 링크는 유한대 홈페이지(yuhan.ac.kr) 또는 안내 앱(student378.github.io/2026-Yuhan-Guide/) 주소만 넣을 수 있습니다');
+  // 1차 확인 — 되돌릴 수 없음을 분명히
+  if (!confirm('⚠ ' + (audience === 'all' ? '구독자 전원(알림을 켠 모든 기기)' : '선택한 대상(' + audLabel + ')') + '에게 즉시 발송됩니다. 되돌릴 수 없습니다.\n\n제목: ' + title + '\n내용: ' + body + '\n링크: ' + url + '\n대상: ' + audLabel)) return;
+  // 2차 확인
+  if (!confirm('정말 발송할까요? 발송 후에는 취소·삭제할 수 없습니다.')) return;
+  const btn = $('push-send-btn'); btn.disabled = true;
+  try {
+    const r = await api({ action: 'guidePushSend', token: TOKEN, title, body, url, audience });
+    if (r.result === 'success') toast('발송 요청 완료 · ' + String(r.id).slice(0, 8));
+    else if (r.code === 'AUTH') toast('로그인이 만료되었습니다. 다시 로그인해 주세요');
+    else alert('발송하지 못했습니다.\n' + (r.message || r.code));
+  } catch (e) { alert('서버에 연결하지 못했습니다. 이력에서 발송 여부를 꼭 확인해 주세요.'); }
+  renderPushPreview();
+  loadPushHistory();
+}
+async function loadPushHistory(){
+  const box = $('push-history'); if (!box) return;
+  box.innerHTML = '<p class="small">불러오는 중입니다…</p>';
+  try {
+    const r = await api({ action: 'guidePushHistory', token: TOKEN });
+    if (r.code === 'AUTH') { box.innerHTML = '<div class="warn">로그인이 만료되었습니다.</div>'; return; }
+    if (r.result !== 'success') { box.innerHTML = '<div class="warn">' + esc(r.message || '이력을 불러오지 못했습니다. (서버에 push_and_notices_addon.gs 를 붙였는지 확인)') + '</div>'; return; }
+    if (!r.items || !r.items.length) { box.innerHTML = '<p class="empty">아직 발송 이력이 없습니다.</p>'; return; }
+    box.innerHTML = '<div style="overflow-x:auto"><table class="grid"><thead><tr><th>시각</th><th>제목</th><th>대상</th><th>결과</th><th>접수 ID</th><th>비고</th></tr></thead><tbody></tbody></table></div>';
+    const tb = box.querySelector('tbody');
+    r.items.forEach(it => {
+      const tr = document.createElement('tr');
+      const aud = PUSH_AUD_LABELS[it.audience] || it.audience || '';
+      tr.innerHTML = '<td class="small" style="white-space:nowrap">' + esc(it.at) + '</td>' +
+        '<td>' + esc(it.title) + '<div class="small">' + esc(it.body) + '</div></td>' +
+        '<td class="small">' + esc(aud) + '</td><td class="small">' + esc(it.status) + '</td>' +
+        '<td class="small">' + esc(String(it.id || '').slice(0, 8)) + '</td><td class="small">' + esc(it.error || '') + '</td>';
+      tb.appendChild(tr);
+    });
+  } catch (e) { box.innerHTML = '<div class="warn">서버에 연결하지 못했습니다.</div>'; }
+}
+
+// ═══════════ 🏫 공식 공지 관리 ═══════════
+//  · official-notices.json · notice-candidates.json · scripts/notice_filter.json 을 cache:'no-store' 로 읽고
+//    GAS guideNoticeOverridesGet 으로 저장된 설정(수동 포함/제외/강조/수정/메모/규칙)을 합쳐 보여 줍니다.
+//  · 저장은 GAS guideNoticeOverridesSave 하나로만 합니다(브라우저에 GitHub 토큰 없음).
+const NO_CATS = ['성적', '학적/교칙', '수업/수강', '장학/대출', '역량강화', '학생처'];
+const NO_FILTERS = [
+  { key: 'all', label: '전체' },
+  { key: 'auto-in', label: '자동 포함' },
+  { key: 'auto-out', label: '자동 제외' },
+  { key: 'review', label: '검토 대기' },
+  { key: 'include', label: '수동 포함' },
+  { key: 'exclude', label: '수동 제외(숨김)' },
+  { key: 'highlight', label: '강조' },
+  { key: 'edited', label: '수정됨' }
+];
+let NO = null, noSeq = 0, NO_EDIT_ID = null;
+
+function openNoticesAdmin(){ if (!NO) loadNoticesData(); else renderNoticesAdmin(); }
+async function loadNoticesData(force){
+  const my = ++noSeq;
+  if (force || !NO) {
+    NO = { loading: true, rows: [], items: {}, rules: [], filter: (NO && NO.filter) || 'all', warn: [] };
+    renderNoticesAdmin();
+  }
+  try {
+    const [offR, candR, filtR] = await Promise.all([
+      fetch('official-notices.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null),
+      fetch('notice-candidates.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null),
+      fetch('scripts/notice_filter.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null)
+    ]);
+    if (my !== noSeq) return;
+    let official = null, candidates = null, baseCfg = null;
+    try { if (offR && offR.ok) official = await offR.json(); } catch (e) {}
+    try { if (candR && candR.ok) candidates = await candR.json(); } catch (e) {}
+    try { if (filtR && filtR.ok) baseCfg = await filtR.json(); } catch (e) {}
+    if (!official && !candidates) {
+      NO = { error: 'official-notices.json · notice-candidates.json 을 불러오지 못했습니다. 잠시 뒤 [새로 불러오기]를 눌러 주세요.', rows: [], items: {}, rules: [], filter: 'all', warn: [] };
+      return renderNoticesAdmin();
+    }
+    const warn = [];
+    let rows = [];
+    if (candidates && Array.isArray(candidates.rows)) {
+      rows = candidates.rows.concat(Array.isArray(candidates.carried) ? candidates.carried : []);
+    } else {
+      // notice-candidates.json 이 없는 첫 배포 — official-notices.json 으로 안전하게 대신 보여 줌
+      rows = ((official && official.items) || []).map(it => ({
+        id: it.id, title: it.title, origTitle: it.origTitle || it.title,
+        category: it.category, origCategory: it.origCategory || it.category,
+        edited: !!it.edited, note: '', department: it.department || '', publishedAt: it.publishedAt || '',
+        url: it.url || '', hasAttachment: !!it.hasAttachment, pinned: !!it.pinned,
+        autoIncluded: true, included: it.searchable !== false, reasons: [], autoReasons: [],
+        override: it.override || null, highlight: !!it.highlight,
+        ttl: { retained: true, searchable: it.searchable !== false, ageDays: null },
+        searchable: it.searchable !== false, carried: false
+      }));
+      warn.push('notice-candidates.json 이 아직 없어 지금 앱에 반영된 공지만 보여 줍니다. 다음 동기화부터는 지난 스캔에서 자동 제외된 글까지 모두 보입니다.');
+    }
+    if (!baseCfg) warn.push('scripts/notice_filter.json 을 불러오지 못해 규칙 편집(부서·제목 제외어)은 잠시 사용할 수 없습니다.');
+    rows = rows.map(r => Object.assign({}, r, {
+      origTitle: r.origTitle || r.title || '',
+      origCategory: r.origCategory || r.category || '',
+      department: r.department || '', publishedAt: r.publishedAt || '', url: r.url || '',
+      autoIncluded: !!r.autoIncluded,
+      autoReasons: Array.isArray(r.autoReasons) ? r.autoReasons : (Array.isArray(r.reasons) ? r.reasons : []),
+      reasons: Array.isArray(r.reasons) ? r.reasons : [],
+      override: r.override || null, highlight: !!r.highlight, carried: !!r.carried
+    }));
+    NO = {
+      official, candidates, baseCfg, rows, items: {}, rules: [],
+      filter: (NO && NO.filter) || 'all', warn, gasOk: false, message: '',
+      server: {
+        updatedAt: (official && official.overridesUpdatedAt) || '',
+        syncedAt: (official && official.overridesUpdatedAt) || '',
+        syncedHash: (official && official.overridesHash) || '',
+        syncedFilter: (official && official.filterVersion) || '',
+        savedHash: '', savedAt: ''
+      }
+    };
+    try {
+      const r = await api({ action: 'guideNoticeOverridesGet', token: TOKEN });
+      if (my !== noSeq) return;
+      if (r.result === 'success') {
+        NO.gasOk = true;
+        NO.server.savedHash = r.overridesHash || '';
+        NO.server.savedAt = r.updatedAt || '';
+        (r.items || []).forEach(it => {
+          if (!it || !it.id) return;
+          const o = { state: it.state || 'auto', note: it.note || '', title: it.title || '', category: it.category || '' };
+          if (o.state !== 'auto' || o.note || o.title || o.category) NO.items[it.id] = o;
+        });
+        NO.rules = (r.rules || []).map(x => ({ type: x.type, op: x.op === 'remove' ? 'remove' : 'add', value: x.value }));
+      } else if (r.code === 'AUTH') {
+        NO.message = '로그인이 만료되었습니다. 다시 로그인하면 저장된 설정을 불러옵니다.';
+      } else {
+        NO.message = '서버가 아직 공지 관리 저장을 지원하지 않습니다(push_and_notices_addon.gs 붙인 뒤 새 버전으로 배포). 지금은 마지막 동기화 결과를 읽기 전용으로 보여 줍니다.';
+      }
+    } catch (e) { NO.message = '서버에 연결하지 못해 저장된 설정을 불러오지 못했습니다.'; }
+    if (!NO.gasOk) {
+      // 서버 설정을 못 읽으면 마지막 동기화 결과(official-notices.json)에서 상태를 추정 — 읽기 전용
+      rows.forEach(r => {
+        const st = r.override === 'exclude' ? 'exclude' : (r.override === 'highlight' || r.highlight) ? 'highlight' : r.override === 'include' ? 'include' : 'auto';
+        const title = (r.edited && r.title && r.title !== r.origTitle) ? r.title : '';
+        const cat = (r.edited && r.category && r.category !== r.origCategory) ? r.category : '';
+        if (st !== 'auto' || title || cat || r.note) NO.items[r.id] = { state: st, note: r.note || '', title: title, category: cat };
+      });
+      NO.rules = [];
+    }
+    NO.snap = noSnapshot();
+    renderNoticesAdmin();
+  } catch (e) {
+    if (my === noSeq) { NO = { error: '불러오는 중 오류가 났습니다: ' + ((e && e.message) || e), rows: [], items: {}, rules: [], filter: 'all', warn: [] }; renderNoticesAdmin(); }
+  }
+}
+function noSnapshot(){
+  if (!NO) return '';
+  const it = Object.keys(NO.items).sort().map(id => [id, NO.items[id].state || 'auto', NO.items[id].note || '', NO.items[id].title || '', NO.items[id].category || '']);
+  const ru = NO.rules.map(r => [r.type, r.op || 'add', r.value]).sort((a, b) => String(a).localeCompare(String(b)));
+  return JSON.stringify({ i: it, r: ru });
+}
+function noIsDirty(){ return !!(NO && NO.snap && noSnapshot() !== NO.snap); }
+function noRowById(id){ return NO ? NO.rows.find(r => r.id === id) : null; }
+function noItem(id){ return (NO.items[id]) || { state: 'auto', note: '', title: '', category: '' }; }
+function noItemSet(id, obj){
+  const o = Object.assign({ state: 'auto', note: '', title: '', category: '' }, obj || {});
+  o.note = String(o.note || '').trim(); o.title = String(o.title || '').trim(); o.category = String(o.category || '').trim();
+  if (o.state === 'auto' && !o.note && !o.title && !o.category) delete NO.items[id]; else NO.items[id] = o;
+}
+function noDisplay(row){ const it = NO.items[row.id]; return { title: (it && it.title) || row.origTitle || row.title || '', category: (it && it.category) || row.origCategory || row.category || '' }; }
+function noRowState(row){ const it = NO.items[row.id]; return (it && it.state) || 'auto'; }
+function noRowEdited(row){ const it = NO.items[row.id]; return !!(it && (it.title || it.category)); }
+function noRowPasses(row, key){
+  const st = noRowState(row), auto = !!row.autoIncluded, edited = noRowEdited(row);
+  if (key === 'auto-in') return st === 'auto' && auto;
+  if (key === 'auto-out') return st === 'auto' && !auto;
+  if (key === 'review') return (row.autoReasons || []).some(x => String(x).indexOf('L2_DEPT_REVIEW_PENDING') === 0);
+  if (key === 'include') return st === 'include';
+  if (key === 'exclude') return st === 'exclude';
+  if (key === 'highlight') return st === 'highlight';
+  if (key === 'edited') return edited;
+  return true;
+}
+function noRowHtml(r){
+  const it = noItem(r.id), st = it.state || 'auto', d = noDisplay(r), edited = !!(it.title || it.category);
+  const ttl = r.ttl;
+  const badges = [];
+  if (edited) badges.push('<span class="nbadge nb-edited" title="원본 제목·분류와 다르게 앱에 표시됩니다">수정됨</span>');
+  if (st === 'highlight') badges.push('<span class="nbadge nb-hl">⭐ 중요(강조)</span>');
+  else if (st === 'include') badges.push('<span class="nbadge nb-inc">수동 포함</span>');
+  else if (st === 'exclude') badges.push('<span class="nbadge nb-hidden">숨김</span>');
+  if (ttl && ttl.searchable === false) badges.push('<span class="nbadge nb-ttl" title="노출 TTL(90일)이 지나 파일에는 남지만 학생 화면에는 안 보입니다">노출 TTL 지남 — 파일에만 남음</span>');
+  if (r.carried) badges.push('<span class="nbadge nb-auto" title="이번 스캔 페이지 밖이지만 보관 기간 안이라 이월된 글">이월</span>');
+  if (!r.autoIncluded && st === 'auto') badges.push('<span class="nbadge nb-hidden">자동 제외</span>');
+  const meta = [d.category, r.department, r.publishedAt, r.hasAttachment ? '📎 첨부' : '', r.pinned ? '📌 게시판 고정' : ''].filter(Boolean).join(' · ');
+  const reasons = r.autoIncluded ? [] : ((r.autoReasons && r.autoReasons.length) ? r.autoReasons : (r.reasons || []));
+  const reasonLine = reasons.length ? '<div class="nreasons">자동 판정: ' + esc(reasons.join(' · ')) + '</div>' : '';
+  let oldLine = '';
+  if (edited) oldLine += '<div class="nold">원본: ' + esc(r.origTitle) + ' · ' + esc(r.origCategory) + '</div>';
+  if (it.note) oldLine += '<div class="nold">메모: ' + esc(it.note) + '</div>';
+  const seg = [['auto', '자동'], ['include', '수동포함'], ['exclude', '수동제외(숨김)'], ['highlight', '강조·핀']]
+    .map(x => '<button type="button" data-act="st" data-st="' + x[0] + '" class="' + (st === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('');
+  return '<div class="nrow' + (st === 'highlight' ? ' hl' : '') + (st === 'exclude' ? ' hidden-row' : '') + '" data-id="' + esc(r.id) + '">' +
+    '<div class="ntitle">' + badges.join('') + '<a href="' + esc(r.url || '#') + '" target="_blank" rel="noopener">' + esc(d.title) + '</a></div>' +
+    oldLine +
+    '<div class="nmeta">' + esc(meta) + ' · <span style="opacity:.7">' + esc(r.id) + '</span></div>' +
+    reasonLine +
+    '<div class="nacts"><div class="seg" role="group" aria-label="공지 표시 상태">' + seg + '</div>' +
+      '<button type="button" class="btn sm" data-act="edit">✏ 수정</button>' +
+      '<button type="button" class="btn sm" data-act="push">🔔 푸시 작성</button>' +
+    '</div></div>';
+}
+function renderNoticesAdmin(){
+  if (!NO) return;
+  const stEl = $('no-state'), listEl = $('no-list'), flEl = $('no-filters');
+  if (!stEl || !listEl || !flEl) return;
+  if (NO.error) {
+    if ($('no-sum')) $('no-sum').textContent = '';
+    stEl.innerHTML = '<div class="warn">' + esc(NO.error) + '</div>';
+    flEl.innerHTML = ''; listEl.innerHTML = '';
+    return;
+  }
+  if (NO.loading) { listEl.innerHTML = '<p class="empty">불러오는 중입니다…</p>'; return; }
+  // 상태 배너 + 반영 상태
+  const parts = [];
+  if (NO.message) parts.push('<div class="warn">' + esc(NO.message) + '</div>');
+  (NO.warn || []).forEach(w => parts.push('<div class="warn" style="margin-top:6px">' + esc(w) + '</div>'));
+  const srv = NO.server || {};
+  let syncLine;
+  if (NO.gasOk) {
+    if ((srv.savedHash || '') === (srv.syncedHash || '')) {
+      syncLine = '<span style="color:#067647;font-weight:800">반영됨 ✅</span> — 학생 화면 파일에 반영된 설정과 저장된 설정이 같습니다.' + (srv.syncedAt ? ' (마지막 반영 ' + esc(srv.syncedAt) + ')' : '');
+    } else {
+      syncLine = '<span style="color:#b45309;font-weight:800">다음 수집 대기 ⏳</span> — 저장 ' + esc(srv.savedAt || '-') + ' · 마지막 반영 ' + esc(srv.syncedAt || '없음') + ' (하루 2회 09·16시 KST 자동 · 지금 반영하려면 GitHub Actions에서 Sync official notices 수동 실행)';
+    }
+  } else syncLine = '서버 설정을 읽지 못해 반영 상태를 확인할 수 없습니다.';
+  parts.push('<div class="small" style="margin-top:8px;line-height:1.7">' + syncLine + '</div>');
+  stEl.innerHTML = parts.join('');
+
+  let autoIn = 0, autoOut = 0, fIn = 0, vis = 0, hl = 0, ed = 0, rev = 0;
+  NO.rows.forEach(r => {
+    const st = noRowState(r);
+    if (r.autoIncluded) autoIn++; else autoOut++;
+    if (st === 'highlight') hl++;
+    if (noRowEdited(r)) ed++;
+    if ((r.autoReasons || []).some(x => String(x).indexOf('L2_DEPT_REVIEW_PENDING') === 0)) rev++;
+    const retained = r.ttl ? r.ttl.retained !== false : true;
+    const searchable = r.ttl ? r.ttl.searchable !== false : r.searchable !== false;
+    const inc = (st === 'include' || st === 'highlight') ? true : st === 'exclude' ? false : !!r.autoIncluded;
+    if (retained && inc) { fIn++; if (searchable) vis++; }
+  });
+  if ($('no-sum')) $('no-sum').textContent = '현재 스캔 ' + NO.rows.length + '행 → 자동 포함 ' + autoIn + ' / 자동 제외 ' + autoOut + ' → 내 설정 적용 시 포함 ' + fIn + '건 (학생 노출 가능 ' + vis + '건 · 강조 ' + hl + ' · 수정 ' + ed + ')';
+  const cnt = key => NO.rows.filter(r => noRowPasses(r, key)).length;
+  flEl.innerHTML = NO_FILTERS.map(f => '<button type="button" class="nchip' + (NO.filter === f.key ? ' on' : '') + '" onclick="setNoFilter(\'' + f.key + '\')">' + esc(f.label) + ' <span style="opacity:.75">' + cnt(f.key) + '</span></button>').join('');
+
+  const q = (($('no-q') && $('no-q').value) || '').trim().toLowerCase();
+  let rows = NO.rows.filter(r => noRowPasses(r, NO.filter));
+  if (q) rows = rows.filter(r => (noDisplay(r).title + ' ' + r.origTitle + ' ' + (r.department || '') + ' ' + noDisplay(r).category + ' ' + r.id).toLowerCase().indexOf(q) >= 0);
+  rows = rows.slice().sort((a, b) => (noRowState(b) === 'highlight' ? 1 : 0) - (noRowState(a) === 'highlight' ? 1 : 0));
+  listEl.innerHTML = rows.length ? rows.map(noRowHtml).join('') : '<p class="empty">조건에 맞는 공지가 없습니다.</p>';
+
+  renderNoDepts();
+  renderNoRx();
+  noHtmlPreview();
+  const saveBtn = $('no-save-btn');
+  if (saveBtn) { saveBtn.disabled = !NO.gasOk; saveBtn.title = NO.gasOk ? '' : '서버 저장 기능을 사용할 수 없습니다'; }
+  const dirtyEl = $('no-dirty');
+  if (dirtyEl) dirtyEl.textContent = noIsDirty() ? '● 저장하지 않은 변경이 있습니다' : (NO.gasOk ? '저장된 설정과 같습니다' : '');
+}
+function setNoFilter(key){ if (!NO) return; NO.filter = key; renderNoticesAdmin(); }
+function setNoticeState(id, st){
+  const cur = Object.assign({ state: 'auto', note: '', title: '', category: '' }, NO.items[id] || {});
+  cur.state = st || 'auto';
+  noItemSet(id, cur);
+  renderNoticesAdmin();
+}
+function noticeToPush(id){
+  const r = noRowById(id); if (!r) return;
+  const d = noDisplay(r);
+  pushDraftFromNotice(id, { id: r.id, title: d.title, department: r.department, publishedAt: r.publishedAt, url: r.url });
+}
+
+// ── 공지 표시 수정 모달 ──
+function openNoticeEdit(id){
+  const row = noRowById(id); if (!row) return;
+  NO_EDIT_ID = id;
+  const it = noItem(id);
+  $('no-edit-id').textContent = id + ' · ' + row.department + ' · ' + row.publishedAt;
+  $('no-edit-orig-title').textContent = row.origTitle || '';
+  $('no-edit-orig-cat').textContent = row.origCategory || '';
+  $('no-edit-title').value = it.title || '';
+  const sel = $('no-edit-cat');
+  const opts = NO_CATS.slice();
+  if (row.origCategory && opts.indexOf(row.origCategory) < 0) opts.unshift(row.origCategory);
+  sel.innerHTML = '<option value="">원본 그대로 (' + esc(row.origCategory || '') + ')</option>' + opts.map(c => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join('');
+  sel.value = it.category || '';
+  $('no-edit-note').value = it.note || '';
+  $('no-edit-modal').classList.add('on');
+  setTimeout(() => $('no-edit-title').focus(), 50);
+}
+function applyNoticeEdit(){
+  const id = NO_EDIT_ID; if (!id) return;
+  const row = noRowById(id); if (!row) return;
+  const cur = Object.assign({ state: 'auto', note: '', title: '', category: '' }, NO.items[id] || {});
+  let title = $('no-edit-title').value.trim();
+  const category = $('no-edit-cat').value.trim();
+  const note = $('no-edit-note').value.trim();
+  if (title === (row.origTitle || '')) title = '';                       // 원본과 같으면 수정 아님
+  cur.title = title;
+  cur.category = (category && category !== (row.origCategory || '')) ? category : '';
+  cur.note = note;
+  noItemSet(id, cur);
+  $('no-edit-modal').classList.remove('on');
+  renderNoticesAdmin();
+  toast('표시 내용을 바꿨습니다. [공지 설정 저장]을 눌러야 반영됩니다');
+}
+function resetNoticeEdit(){
+  const id = NO_EDIT_ID; if (!id) return;
+  $('no-edit-title').value = ''; $('no-edit-cat').value = ''; $('no-edit-note').value = '';
+  const cur = Object.assign({ state: 'auto', note: '', title: '', category: '' }, NO.items[id] || {});
+  cur.title = ''; cur.category = ''; cur.note = '';
+  noItemSet(id, cur);
+  $('no-edit-modal').classList.remove('on');
+  renderNoticesAdmin();
+  toast('원본 제목·분류로 되돌렸습니다(저장 전)');
+}
+
+// ── 저장 · 내려받기 ──
+async function saveNoticeOverrides(){
+  if (!NO || NO.loading) return;
+  if (!NO.gasOk) return toast(NO.message || '서버 저장 기능을 사용할 수 없습니다');
+  const items = Object.keys(NO.items).sort().map(id => Object.assign({ id: id }, NO.items[id]));
+  const rules = NO.rules.slice();
+  const nState = items.filter(x => x.state === 'include').length + ' 포함 · ' + items.filter(x => x.state === 'exclude').length + ' 숨김 · ' + items.filter(x => x.state === 'highlight').length + ' 강조';
+  const nPatch = items.filter(x => x.title || x.category).length, nNote = items.filter(x => x.note).length;
+  const msg = '공지 관리 설정을 저장할까요?\n\n수동 설정: ' + nState + ' · 제목·분류 수정 ' + nPatch + ' · 메모 ' + nNote + ' · 규칙 ' + rules.length + '개\n\n저장하면 다음 자동 수집(09:00·16:00 KST) 또는 GitHub Actions 수동 실행 때 학생 화면에 반영됩니다. 유한대 홈페이지 원본 글은 바뀌지 않습니다.';
+  if (!confirm(msg)) return;
+  if (!confirm('정말 저장할까요? 저장 뒤에도 이 화면에서 다시 바꿔 저장할 수 있습니다.')) return;
+  const btn = $('no-save-btn'); if (btn) btn.disabled = true;
+  try {
+    const r = await api({ action: 'guideNoticeOverridesSave', token: TOKEN, items: items, rules: rules });
+    if (r.result === 'success') {
+      NO.server.savedHash = r.overridesHash || ''; NO.server.savedAt = r.updatedAt || '';
+      NO.snap = noSnapshot();
+      toast('공지 설정을 저장했습니다 · 다음 수집에 반영' + (r.summary ? ' (' + r.summary + ')' : ''));
+      if (r.skipped && r.skipped.length) console.warn('저장에서 건너뛴 값:', r.skipped);
+    } else if (r.code === 'AUTH') toast('로그인이 만료되었습니다. 다시 로그인해 주세요');
+    else alert('저장하지 못했습니다.\n' + (r.message || r.code));
+  } catch (e) { alert('서버에 연결하지 못했습니다. 저장하지 못했습니다.'); }
+  renderNoticesAdmin();
+}
+function downloadNoticeFilter(){
+  if (!NO || !NO.baseCfg) return toast('notice_filter.json 을 불러오지 못했습니다');
+  const cfg = JSON.parse(JSON.stringify(NO.baseCfg));
+  cfg.layer2_dept_allowlist = noEffList('dept_allow');
+  cfg.layer2_dept_blocklist = noEffList('dept_block');
+  cfg.layer3_title_block_patterns = noEffList('title_block');
+  cfg.layer3_title_allow_patterns = noEffList('title_allow');
+  const items = Object.keys(NO.items).map(id => Object.assign({ id: id }, NO.items[id]));
+  cfg.force_include_ids = items.filter(x => x.state === 'include').map(x => x.id);
+  cfg.force_exclude_ids = items.filter(x => x.state === 'exclude').map(x => x.id);
+  cfg.highlight_ids = items.filter(x => x.state === 'highlight').map(x => x.id);
+  cfg._doc_highlight = '관리자 강조·핀(새 키). 학생 화면에서 게시판 고정(pinned)보다 위에 ⭐ 중요 로 표시된다.';
+  cfg._doc_manual = '보조 내려받기 — 글별 제목·분류 수정과 메모(patches)는 이 파일에 담기지 않으므로, 평소에는 관리자 화면의 [공지 설정 저장](GAS 시트)을 쓰세요.';
+  const t = new Date();
+  cfg.configVersion = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0') + '.1';
+  download('notice_filter.json', JSON.stringify(cfg, null, 2) + '\n', 'application/json');
+  toast('notice_filter.json 을 내려받았습니다. GitHub scripts/notice_filter.json 에 올리면 반영됩니다');
+}
+
+// ── 규칙 편집: 부서 칩 · 제목 제외어(정규식) ──
+function noDeptCounts(){
+  const m = {};
+  NO.rows.forEach(r => { const d = r.department || '(빈값)'; m[d] = (m[d] || 0) + 1; });
+  return Object.keys(m).map(k => ({ name: k, n: m[k] })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+}
+function noDeptTokens(dept){
+  const set = new Set();
+  String(dept || '').split(/[\/·,>]+/).forEach(p => { const t = p.replace(/\s+/g, ''); if (t) set.add(t); });
+  const whole = String(dept || '').replace(/\s+/g, ''); if (whole) set.add(whole);
+  return Array.from(set);
+}
+function noDeptMatch(dept, list){       // python dept_matches 와 같은 방식(토큰 일치 우선, 없으면 부분 문자열)
+  const toks = noDeptTokens(dept);
+  let exact = null, best = null;
+  (list || []).forEach(raw => {
+    const e2 = String(raw).replace(/\s+/g, ''); if (!e2) return;
+    if (toks.indexOf(e2) >= 0) { if (!exact) exact = e2; return; }
+    toks.forEach(t => { if (t.indexOf(e2) >= 0 && (best === null || e2.length > best.length)) best = e2; });
+  });
+  return exact || best;
+}
+function noRuleValues(type, op){ return NO.rules.filter(r => r.type === type && (r.op || 'add') === op).map(r => r.value); }
+function noEffList(kind){
+  const cfg = NO.baseCfg || {};
+  const base = kind === 'dept_allow' ? (cfg.layer2_dept_allowlist || []) : kind === 'dept_block' ? (cfg.layer2_dept_blocklist || []) : kind === 'title_block' ? (cfg.layer3_title_block_patterns || []) : (cfg.layer3_title_allow_patterns || []);
+  const rem = noRuleValues(kind, 'remove'), add = noRuleValues(kind, 'add');
+  const out = base.filter(x => rem.indexOf(x) < 0);
+  add.forEach(x => { if (out.indexOf(x) < 0) out.push(x); });
+  return out;
+}
+function noDeptState(dept){
+  if (!NO.baseCfg) return 'pending';
+  if (noDeptMatch(dept, noEffList('dept_block'))) return 'block';
+  const allow = noEffList('dept_allow');
+  if (allow.length && noDeptMatch(dept, allow)) return 'allow';
+  return 'pending';
+}
+function renderNoDepts(){
+  const box = $('no-depts'); if (!box) return;
+  if (!NO.baseCfg) { box.innerHTML = '<span class="small">notice_filter.json 을 불러오지 못해 표시할 수 없습니다.</span>'; return; }
+  box.innerHTML = noDeptCounts().map(d => {
+    const st = noDeptState(d.name);
+    const has = NO.rules.some(r => (r.type === 'dept_allow' || r.type === 'dept_block') && r.value === d.name);
+    const label = st === 'allow' ? '허용' : st === 'block' ? '차단' : '검토 대기';
+    return '<span class="dept-chip ' + st + '">' + esc(d.name) + ' <span class="n">' + d.n + '</span>' +
+      '<span class="small" style="font-weight:800">' + label + '</span>' +
+      (st !== 'allow' ? '<button type="button" data-dact="allow" data-dept="' + esc(d.name) + '">허용</button>' : '') +
+      (st !== 'block' ? '<button type="button" data-dact="block" data-dept="' + esc(d.name) + '">차단</button>' : '') +
+      (has ? '<button type="button" data-dact="default" data-dept="' + esc(d.name) + '" title="기준 설정(notice_filter.json)으로 되돌리기">↺</button>' : '') +
+      '</span>';
+  }).join('');
+}
+function setDeptState(dept, target){
+  if (!NO || !NO.baseCfg) return toast('notice_filter.json 을 불러오지 못해 규칙을 편집할 수 없습니다');
+  const norm = x => String(x).replace(/\s+/g, '');
+  const inBase = (list, d) => (list || []).some(x => norm(x) === norm(d));
+  const baseBlock = NO.baseCfg.layer2_dept_blocklist || [], baseAllow = NO.baseCfg.layer2_dept_allowlist || [];
+  NO.rules = NO.rules.filter(r => !((r.type === 'dept_allow' || r.type === 'dept_block') && r.value === dept));
+  if (target === 'block') {
+    if (!inBase(baseBlock, dept)) NO.rules.push({ type: 'dept_block', op: 'add', value: dept });
+  } else if (target === 'allow') {
+    if (inBase(baseBlock, dept)) NO.rules.push({ type: 'dept_block', op: 'remove', value: dept });
+    if (!inBase(baseAllow, dept)) NO.rules.push({ type: 'dept_allow', op: 'add', value: dept });
+  } // target === 'default' → 규칙만 지워 기준 설정으로
+  renderNoticesAdmin();
+  toast(target === 'default' ? '부서 규칙을 기준 설정으로 되돌렸습니다(저장 전)' : '부서를 ' + (target === 'allow' ? '허용' : '차단') + '으로 바꿨습니다. [공지 설정 저장]을 눌러야 반영됩니다');
+}
+function noRxCount(p){ try { const rx = new RegExp(p, 'i'); return NO.rows.filter(r => rx.test(r.origTitle || '')).length; } catch (e) { return -1; } }
+function renderNoRx(){
+  const box = $('no-rx-list'); if (!box) return;
+  if (!NO.baseCfg) { box.innerHTML = '<span class="small">notice_filter.json 을 불러오지 못해 표시할 수 없습니다.</span>'; return; }
+  const base = NO.baseCfg.layer3_title_block_patterns || [];
+  const eff = noEffList('title_block');
+  let html = eff.length ? eff.map(p => {
+    const isBase = base.indexOf(p) >= 0;
+    const c = noRxCount(p);
+    return '<div class="rx"><code>' + esc(p) + '</code><span class="n">' + (c < 0 ? '정규식 오류' : '이번 스캔 제목 ' + c + '건') + (isBase ? ' · 기준' : ' · 추가') + '</span>' +
+      (isBase ? '<button type="button" class="btn sm" data-rxact="remove" data-p="' + esc(p) + '" title="기준 제외어를 빼기">빼기</button>'
+              : '<button type="button" class="btn sm red" data-rxact="del" data-p="' + esc(p) + '" title="추가한 제외어 삭제">삭제</button>') + '</div>';
+  }).join('') : '<span class="small">등록된 제목 제외어가 없습니다.</span>';
+  const removed = noRuleValues('title_block', 'remove');
+  if (removed.length) html += '<div class="small" style="margin-top:6px;line-height:2">빼 둔 기준 제외어: ' + removed.map(p => '<button type="button" class="btn sm" data-rxact="restore" data-p="' + esc(p) + '">↺ ' + esc(p) + '</button>').join(' ') + '</div>';
+  box.innerHTML = html;
+}
+function onRxInput(){
+  const v = ($('no-rx-new').value || '').trim(); const m = $('no-rx-msg'); if (!m) return;
+  if (!v) { m.textContent = ''; return; }
+  try {
+    const rx = new RegExp(v, 'i');
+    const n = NO ? NO.rows.filter(r => rx.test(r.origTitle || '')).length : 0;
+    m.style.color = '#067647'; m.textContent = '✔ 올바른 정규식입니다 · 이번 스캔 제목 ' + n + '건에 걸립니다';
+  } catch (e) { m.style.color = '#b42318'; m.textContent = '⚠ 정규식 문법 오류: ' + e.message; }
+}
+function addTitleBlock(){
+  const inp = $('no-rx-new'); const v = (inp.value || '').trim();
+  if (!v) return;
+  if (!NO || !NO.baseCfg) return toast('규칙을 편집할 수 없습니다');
+  if (v.length > 120) return toast('정규식은 120자까지입니다');
+  try { new RegExp(v, 'i'); } catch (e) { toast('정규식 문법이 맞지 않습니다: ' + e.message); return; }
+  if (noEffList('title_block').indexOf(v) >= 0) return toast('이미 있는 제외어입니다');
+  NO.rules = NO.rules.filter(r => !(r.type === 'title_block' && r.op === 'remove' && r.value === v));
+  NO.rules.push({ type: 'title_block', op: 'add', value: v });
+  inp.value = ''; $('no-rx-msg').textContent = '';
+  renderNoticesAdmin();
+  toast('제목 제외어를 추가했습니다. [공지 설정 저장]을 눌러야 반영됩니다');
+}
+function rxAction(act, p){
+  if (!NO) return;
+  if (act === 'remove') {
+    NO.rules = NO.rules.filter(r => !(r.type === 'title_block' && r.op === 'add' && r.value === p));
+    if (!NO.rules.some(r => r.type === 'title_block' && r.op === 'remove' && r.value === p)) NO.rules.push({ type: 'title_block', op: 'remove', value: p });
+  } else if (act === 'del') {
+    NO.rules = NO.rules.filter(r => !(r.type === 'title_block' && r.op === 'add' && r.value === p));
+  } else if (act === 'restore') {
+    NO.rules = NO.rules.filter(r => !(r.type === 'title_block' && r.op === 'remove' && r.value === p));
+  }
+  renderNoticesAdmin();
+}
+function noRxTest(p, s){ try { return new RegExp(p, 'i').test(s); } catch (e) { return false; } }
+function noEvalAuto(row){        // 브라우저 참고 계산 — python evaluate_row 와 같은 우선순위(L1→L2→L3)
+  const cfg = NO.baseCfg;
+  if (!cfg) return { autoIncluded: !!row.autoIncluded, reasons: row.autoReasons || [] };
+  const reasons = [];
+  const cat = row.origCategory || '', dept = row.department || '', title = row.origTitle || '';
+  if ((cfg.layer1_category_allowlist || []).indexOf(cat) < 0) reasons.push('L1 분류 밖(' + (cat || '빈값') + ')');
+  const tBlock = noEffList('title_block').find(p => noRxTest(p, title)) || null;
+  const tAllow = noEffList('title_allow').some(p => noRxTest(p, title));
+  const blockedBy = noDeptMatch(dept, noEffList('dept_block'));
+  let deptOkForAllow = true;
+  if (blockedBy) {
+    let exempt = false;
+    if ((cfg.layer2_dept_block_exempt_categories || []).indexOf(cat) >= 0) {
+      const tExempt = (cfg.layer2_dept_block_exempt_title_patterns || []).some(p => noRxTest(p, title));
+      if (tExempt && !(tBlock && !tAllow)) exempt = true;
+    }
+    if (exempt) deptOkForAllow = false;
+    else { reasons.push('L2 차단 부서(' + blockedBy + ')'); deptOkForAllow = false; }
+  }
+  if (deptOkForAllow) {
+    const allowList = noEffList('dept_allow');
+    if (allowList.length && !noDeptMatch(dept, allowList)) {
+      if ((cfg.layer2_unknown_dept_policy || 'exclude_review_pending') !== 'include') reasons.push('L2 검토 대기(' + (dept || '빈값') + ')');
+    }
+  }
+  if (tBlock && !tAllow) reasons.push('L3 제목 제외어(' + tBlock + ')');
+  return { autoIncluded: reasons.length === 0, reasons: reasons };
+}
+function noHtmlPreview(){
+  const el = $('no-preview'); if (!el) return;
+  if (!NO || !NO.rows.length || !NO.baseCfg) { if (el) el.style.display = 'none'; return; }
+  let aIn = 0, aOut = 0, fIn = 0, vis = 0, chg = [];
+  NO.rows.forEach(r => {
+    const ev = noEvalAuto(r);
+    if (ev.autoIncluded) aIn++; else aOut++;
+    const st = noRowState(r);
+    const retained = r.ttl ? r.ttl.retained !== false : true;
+    const searchable = r.ttl ? r.ttl.searchable !== false : r.searchable !== false;
+    const inc = (st === 'include' || st === 'highlight') ? true : st === 'exclude' ? false : ev.autoIncluded;
+    if (retained && inc) { fIn++; if (searchable) vis++; }
+    if (!!r.autoIncluded !== ev.autoIncluded) chg.push(r);
+  });
+  el.style.display = '';
+  el.innerHTML = '<b>브라우저 계산 참고값</b>(실제 판정은 다음 수집에서 서버 스크립트가 합니다): 이번 스캔 ' + NO.rows.length + '행 → 자동 포함 ' + aIn + ' / 자동 제외 ' + aOut +
+    ' → <b>내 설정 적용 시 포함 ' + fIn + '건</b>(학생 노출 가능 ' + vis + '건)' +
+    (chg.length ? '<br>규칙 변경으로 자동 판정이 바뀌는 글 <b>' + chg.length + '건</b>: ' + chg.slice(0, 5).map(r => esc(r.origTitle)).join(', ') + (chg.length > 5 ? ' 외 ' + (chg.length - 5) + '건' : '') : '');
+}
+
+// 공지 목록 · 부서 칩 · 제목 제외어 버튼 클릭 처리(위임)
+document.addEventListener('click', function (e) {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const actBtn = t.closest('#no-list [data-act]');
+  if (actBtn) {
+    const rowEl = actBtn.closest('.nrow'); const id = rowEl && rowEl.getAttribute('data-id');
+    if (!id) return;
+    const act = actBtn.getAttribute('data-act');
+    if (act === 'st') setNoticeState(id, actBtn.getAttribute('data-st'));
+    else if (act === 'edit') openNoticeEdit(id);
+    else if (act === 'push') noticeToPush(id);
+    return;
+  }
+  const dBtn = t.closest('#no-depts [data-dact]');
+  if (dBtn) { setDeptState(dBtn.getAttribute('data-dept'), dBtn.getAttribute('data-dact')); return; }
+  const rBtn = t.closest('#no-rx-list [data-rxact]');
+  if (rBtn) { rxAction(rBtn.getAttribute('data-rxact'), rBtn.getAttribute('data-p')); return; }
+});
 
 authStart();
 </script>

@@ -19,6 +19,39 @@
 <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<!-- 🔔 Campus notifications (OneSignal web push) · When ONESIGNAL_APP_ID is empty, the SDK is not initialised and the card only shows "notification setup in progress".
+     The App ID is a public identifier. Never put the REST API Key here or anywhere in the repository — it stays in the Apps Script script properties only. -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+const ONESIGNAL_APP_ID = '';   // ← paste the App ID (UUID) from OneSignal Settings > Keys & IDs to enable notifications.
+(function () {
+  function pushBoot() {
+    var appId = String(ONESIGNAL_APP_ID || '').trim();
+    if (!appId) { if (typeof window.initPushUI === 'function') window.initPushUI(); return; }   // empty-id safe mode: no auto prompt, no external call
+    if (typeof window.OneSignal === 'undefined' && typeof window.OneSignalDeferred === 'undefined') {
+      if (typeof window.initPushUI === 'function') window.initPushUI();
+      return;
+    }
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(function (OneSignal) {
+      return OneSignal.init({
+        appId: appId,
+        serviceWorkerPath: '2026-Yuhan-Guide/push/OneSignalSDKWorker.js',   // relative to the origin root (no leading /)
+        serviceWorkerParam: { scope: '/2026-Yuhan-Guide/push/' },           // does not overlap the existing sw.js scope (/2026-Yuhan-Guide/)
+        autoResubscribe: true,
+        promptOptions: { slidedown: { prompts: [{ type: 'push', autoPrompt: false }] } },   // no automatic prompt on first visit
+        welcomeNotification: { title: 'Yuhan notices', message: 'Notifications are on. We will let you know when a new notice is posted.' }
+      }).then(function () {
+        window.__os = OneSignal;
+        if (/[?&]push_test=1/.test(location.search)) { try { OneSignal.User.addTag('push_test', '1'); } catch (e) {} }
+        if (typeof window.initPushUI === 'function') window.initPushUI();
+      }).catch(function () { if (typeof window.initPushUI === 'function') window.initPushUI(); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pushBoot);
+  else pushBoot();
+})();
+</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
 
@@ -525,6 +558,12 @@
   /* While the chatbot tab is open, hide the install banner / iOS guide so they do not cover the input bar (body.cb-open toggled in showTab) */
   body.cb-open .install-banner,
   body.cb-open .ios-guide { display: none !important; }
+  /* 🔔 Campus notifications card (top of the Notices tab) */
+  #pushNoticeCard { border: 1px solid #dbe4ff; background: linear-gradient(135deg, #f8faff, #eef3ff); }
+  #pushNoticeCard .push-btn { flex-shrink: 0; background: var(--blue); color: #fff; border: none; border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 800; font-family: 'Noto Sans KR', sans-serif; cursor: pointer; }
+  #pushNoticeCard .push-btn:active { opacity: .8; }
+  #pushNoticeCard .push-btn.off { background: #fff; color: var(--blue); border: 1px solid #c9d6ff; }
+  .on-hi { display: inline-block; padding: 1px 6px; border-radius: 6px; background: #fff3cd; color: #8a5a00; font-size: 10.5px; font-weight: 800; margin-left: 4px; }
 
   /* ══ 웰니스스테이션 섹션 CSS ══ */
   .wellness-hero {
@@ -2706,6 +2745,18 @@
   <div class="section-title">
     <span class="icon" style="background:#fde8ef;color:var(--pink);">📢</span>
     Notices
+  </div>
+
+  <!-- 🔔 Campus notifications (OneSignal web push) — on/off/status. Shows "setup in progress" while ONESIGNAL_APP_ID is empty -->
+  <div class="card" id="pushNoticeCard" style="padding:12px 14px;display:none;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="font-size:22px;flex-shrink:0;">🔔</div>
+      <div style="flex:1;min-width:0;">
+        <div id="pushCardTitle" style="font-size:13.5px;font-weight:800;color:var(--blue);">Campus notifications</div>
+        <div id="pushCardDesc" style="font-size:11.5px;color:var(--text-muted);line-height:1.5;margin-top:2px;">Get a phone notification when a new notice is posted.</div>
+      </div>
+      <button type="button" id="pushCardBtn" class="push-btn" style="display:none;">Turn on</button>
+    </div>
   </div>
 
   <!-- 🏫 Official university notices (official-notices.json) — main content of this tab -->
@@ -6483,6 +6534,64 @@ if('serviceWorker' in navigator){
   });
 }
 
+// ═══════════ 🔔 Campus notifications (OneSignal web push) ═══════════
+//  · Permission is requested only when the user taps the button (inside the user gesture).
+//  · window.__os is set only after OneSignal.init resolves — without it the card is hidden.
+function pushEnv(){
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches));
+  var ua = navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  return { standalone: !!standalone, isIOS: isIOS };
+}
+function initPushUI(){
+  updatePushCard();
+  var os = window.__os; if (!os) return;
+  try {
+    os.Notifications.addEventListener('permissionChange', updatePushCard);
+    os.User.PushSubscription.addEventListener('change', updatePushCard);
+  } catch (e) {}
+}
+function updatePushCard(){
+  var card = document.getElementById('pushNoticeCard'); if (!card) return;
+  var t = document.getElementById('pushCardTitle'), d = document.getElementById('pushCardDesc'), b = document.getElementById('pushCardBtn');
+  if (!t || !d || !b) return;
+  function show(title, desc, btnText, fn, off){
+    t.textContent = title; d.textContent = desc;
+    if (btnText) { b.style.display = ''; b.textContent = btnText; b.className = 'push-btn' + (off ? ' off' : ''); b.onclick = fn; }
+    else { b.style.display = 'none'; b.onclick = null; }
+    card.style.display = '';
+  }
+  var appId = String((typeof ONESIGNAL_APP_ID !== 'undefined' ? ONESIGNAL_APP_ID : window.ONESIGNAL_APP_ID) || '').trim();
+  if (!appId) {   // ① App ID not registered yet — no auto prompt, no error: setup in progress only
+    return show('🔔 Campus notifications', 'Notification setup is in progress. We are getting things ready so new notices can reach your phone.', null, null);
+  }
+  var env = pushEnv();
+  if (env.isIOS && !env.standalone) {          // ② iPhone Safari tab → install guide only
+    return show('🔔 iPhone notifications work in the Home Screen app only',
+      'Tap Share (□↑) → Add to Home Screen → open the 유한대학교 icon → tap Turn on.',
+      'How to install', function(){ var g = document.getElementById('ios-guide'); if (g) g.style.display = 'block'; });
+  }
+  var os = window.__os;
+  if (!os || !os.Notifications || !os.Notifications.isPushSupported || !os.Notifications.isPushSupported()) { card.style.display = 'none'; return; }
+  var perm = os.Notifications.permission;          // boolean (browser permission)
+  var native = os.Notifications.permissionNative;  // 'default' | 'granted' | 'denied'
+  if (os.User.PushSubscription.optedIn) {          // ③ on
+    return show('🔔 School notices are on', 'We will notify you when a new notice is posted.',
+      'Turn off', function(){ os.User.PushSubscription.optOut(); }, true);
+  }
+  if (native === 'denied') {                       // ④ blocked
+    return show('🔕 Notifications are blocked', 'Allow notifications for this app in your browser (or phone) settings, then turn them on again.', null, null);
+  }
+  if (perm) {                                      // ⑤ permitted but paused
+    return show('🔔 Get school notices', 'Notifications are paused. Turn them back on to hear about new notices.',
+      'Turn on again', function(){ os.User.PushSubscription.optIn(); });
+  }
+  return show('🔔 Get school notices', 'Get a phone notification when a new notice is posted. (You can turn it off anytime.)',  // ⑥ first time
+    'Turn on notifications', function(){ os.Notifications.requestPermission(); });  // call directly inside the tap (keeps the user gesture)
+}
+window.addEventListener('load', function(){ setTimeout(function(){ if (!window.__os) updatePushCard(); }, 0); });
+
 let deferredPrompt;
 const installBanner=document.getElementById('install-banner');
 const installBtn=document.getElementById('install-btn');
@@ -7144,6 +7253,7 @@ function officialNoticesFreshness(data, nowMs) {
 }
 function _offSortItems(list) {
   return list.slice().sort((a, b) => {
+    if (!!b.highlight !== !!a.highlight) return b.highlight ? 1 : -1;   // ⭐ Important (admin highlight/pin) → board pinned → newest → number
     if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
     const d = String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
     if (d !== 0) return d;
@@ -7193,10 +7303,11 @@ function officialTabItemHtml(n, fr) {
   const meta = [n.department || '', n.publishedAt || ''].filter(Boolean).join(' · ');
   const old = fr.level === 'stale' ? 'color:#555;' : '';
   const pin = n.pinned ? '<span class="on-pin">Pinned</span>' : '';
+  const hi = n.highlight ? '<span class="on-hi">⭐ Important</span>' : '';
   const att = n.hasAttachment ? '<span title="Has attachment" style="font-size:11.5px;color:#7a5b00;margin-left:5px;">📎</span>' : '';
   return '<div class="on-item" data-cat="' + escNotice(cat) + '">' +
     '<div style="margin-bottom:4px;">' +
-      '<span class="on-tag" style="background:' + _offCatCss(cat) + '">' + escNotice(_offCatEn(cat)) + '</span>' + pin + att +
+      '<span class="on-tag" style="background:' + _offCatCss(cat) + '">' + escNotice(_offCatEn(cat)) + '</span>' + hi + pin + att +
     '</div>' +
     '<div style="font-weight:700;font-size:13px;line-height:1.5;color:var(--text,#1f2937);">' +
       '<a href="' + escNotice(n.url || NOTICE_SITE) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;' + old + '">' + escNotice(n.title) + '</a>' +
