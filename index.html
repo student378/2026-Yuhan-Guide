@@ -28,10 +28,6 @@ const ONESIGNAL_APP_ID = 'b9cc1f63-21e1-490d-9c0f-712d1992a96f';   // ← OneSig
   function pushBoot() {
     var appId = String(ONESIGNAL_APP_ID || '').trim();
     if (!appId) { if (typeof window.initPushUI === 'function') window.initPushUI(); return; }   // 빈 값 안전 모드: 자동 팝업·외부 요청 없음
-    if (typeof window.OneSignal === 'undefined' && typeof window.OneSignalDeferred === 'undefined') {
-      if (typeof window.initPushUI === 'function') window.initPushUI();
-      return;
-    }
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     window.OneSignalDeferred.push(function (OneSignal) {
       return OneSignal.init({

@@ -28,10 +28,6 @@ const ONESIGNAL_APP_ID = 'b9cc1f63-21e1-490d-9c0f-712d1992a96f';   // ← paste 
   function pushBoot() {
     var appId = String(ONESIGNAL_APP_ID || '').trim();
     if (!appId) { if (typeof window.initPushUI === 'function') window.initPushUI(); return; }   // empty-id safe mode: no auto prompt, no external call
-    if (typeof window.OneSignal === 'undefined' && typeof window.OneSignalDeferred === 'undefined') {
-      if (typeof window.initPushUI === 'function') window.initPushUI();
-      return;
-    }
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     window.OneSignalDeferred.push(function (OneSignal) {
       return OneSignal.init({
