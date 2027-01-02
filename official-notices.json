@@ -1,7 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2027-01-02T00:33:51+09:00",
+  "generatedAt": "2027-01-02T23:14:42+09:00",
   "filterVersion": "2027-01-01.2",
+  "overridesUpdatedAt": "",
+  "overridesHash": "",
   "source": {
     "id": "home",
     "name": "유한대학교 홈페이지 공지사항",
@@ -23,16 +25,21 @@
     "rowsParsed": 44,
     "rowParseErrors": 0,
     "invalidDates": 0,
+    "autoIncluded": 33,
+    "overrideIncluded": 0,
+    "overrideExcluded": 0,
     "included": 33,
     "excluded": 11,
     "newItems": 33,
     "carriedOver": 0,
     "searchable": 32,
     "expired": 1,
-    "pinnedIncluded": 13
+    "pinnedIncluded": 13,
+    "highlighted": 0,
+    "edited": 0
   },
   "validationWarnings": [],
-  "contentHash": "sha256:3a9737130feb76ccfca2027da2d4e42b227029a9081e3bb94b8daaa6f77a7d9b",
+  "contentHash": "sha256:f72a2e7190a40e25798ade9318dcff7eb2f241dfe5d6e6b320895b50492e0c52",
   "items": [
     {
       "id": "home-BD0000010365",
@@ -48,7 +55,7 @@
       "ttlExpiresAt": "2027-03-31",
       "retentionExpiresAt": "2027-06-29",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -65,7 +72,7 @@
       "ttlExpiresAt": "2027-03-31",
       "retentionExpiresAt": "2027-06-29",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -82,7 +89,7 @@
       "ttlExpiresAt": "2027-03-17",
       "retentionExpiresAt": "2027-06-15",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -99,7 +106,7 @@
       "ttlExpiresAt": "2027-03-16",
       "retentionExpiresAt": "2027-06-14",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -116,7 +123,7 @@
       "ttlExpiresAt": "2027-03-14",
       "retentionExpiresAt": "2027-06-12",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -133,7 +140,7 @@
       "ttlExpiresAt": "2027-03-07",
       "retentionExpiresAt": "2027-06-05",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -150,7 +157,7 @@
       "ttlExpiresAt": "2027-02-23",
       "retentionExpiresAt": "2027-05-24",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -167,7 +174,7 @@
       "ttlExpiresAt": "2027-02-23",
       "retentionExpiresAt": "2027-05-24",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -184,7 +191,7 @@
       "ttlExpiresAt": "2027-02-16",
       "retentionExpiresAt": "2027-05-17",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -201,7 +208,7 @@
       "ttlExpiresAt": "2027-02-01",
       "retentionExpiresAt": "2027-05-02",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -218,7 +225,7 @@
       "ttlExpiresAt": "2027-01-28",
       "retentionExpiresAt": "2027-04-28",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -235,7 +242,7 @@
       "ttlExpiresAt": "2027-01-14",
       "retentionExpiresAt": "2027-04-14",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -252,7 +259,7 @@
       "ttlExpiresAt": "2026-12-31",
       "retentionExpiresAt": "2027-03-31",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -269,7 +276,7 @@
       "ttlExpiresAt": "2027-03-31",
       "retentionExpiresAt": "2027-06-29",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -286,7 +293,7 @@
       "ttlExpiresAt": "2027-03-30",
       "retentionExpiresAt": "2027-06-28",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -303,7 +310,7 @@
       "ttlExpiresAt": "2027-03-30",
       "retentionExpiresAt": "2027-06-28",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -320,7 +327,7 @@
       "ttlExpiresAt": "2027-03-28",
       "retentionExpiresAt": "2027-06-26",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -337,7 +344,7 @@
       "ttlExpiresAt": "2027-03-28",
       "retentionExpiresAt": "2027-06-26",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -354,7 +361,7 @@
       "ttlExpiresAt": "2027-03-28",
       "retentionExpiresAt": "2027-06-26",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -371,7 +378,7 @@
       "ttlExpiresAt": "2027-03-24",
       "retentionExpiresAt": "2027-06-22",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -388,7 +395,7 @@
       "ttlExpiresAt": "2027-03-23",
       "retentionExpiresAt": "2027-06-21",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -405,7 +412,7 @@
       "ttlExpiresAt": "2027-03-23",
       "retentionExpiresAt": "2027-06-21",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -422,7 +429,7 @@
       "ttlExpiresAt": "2027-03-21",
       "retentionExpiresAt": "2027-06-19",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -439,7 +446,7 @@
       "ttlExpiresAt": "2027-03-16",
       "retentionExpiresAt": "2027-06-14",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -456,7 +463,7 @@
       "ttlExpiresAt": "2027-03-16",
       "retentionExpiresAt": "2027-06-14",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -473,7 +480,7 @@
       "ttlExpiresAt": "2027-03-10",
       "retentionExpiresAt": "2027-06-08",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -490,7 +497,7 @@
       "ttlExpiresAt": "2027-03-05",
       "retentionExpiresAt": "2027-06-03",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -507,7 +514,7 @@
       "ttlExpiresAt": "2027-03-04",
       "retentionExpiresAt": "2027-06-02",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -524,7 +531,7 @@
       "ttlExpiresAt": "2027-03-02",
       "retentionExpiresAt": "2027-05-31",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -541,7 +548,7 @@
       "ttlExpiresAt": "2027-03-01",
       "retentionExpiresAt": "2027-05-30",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -558,7 +565,7 @@
       "ttlExpiresAt": "2027-02-24",
       "retentionExpiresAt": "2027-05-25",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -575,7 +582,7 @@
       "ttlExpiresAt": "2027-02-24",
       "retentionExpiresAt": "2027-05-25",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     },
     {
@@ -592,7 +599,7 @@
       "ttlExpiresAt": "2027-02-24",
       "retentionExpiresAt": "2027-05-25",
       "firstSeenAt": "2027-01-01T08:43:29+09:00",
-      "lastSeenAt": "2027-01-02T00:33:51+09:00",
+      "lastSeenAt": "2027-01-02T23:14:42+09:00",
       "seenInLastScan": true
     }
   ]
